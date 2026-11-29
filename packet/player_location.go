@@ -30,7 +30,11 @@ func (*PlayerLocation) ID() uint32 {
 
 func (pk *PlayerLocation) Marshal(io protocol.IO) {
 	io.ActorUniqueID(&pk.EntityUniqueID)
+	// BDS writes the location as a variant: the case index, then the case's own copy of the type as a
+	// varint, then the case's fields. The index decides the case; the copy is read and dropped.
 	protocol.IntegerFunc(&pk.Type, io.Varuint32)
+	packetType := pk.Type
+	io.Varint32(&packetType)
 
 	switch pk.Type {
 	case PlayerLocationTypeCoordinates:

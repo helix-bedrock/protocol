@@ -3,8 +3,8 @@ package packet
 import "github.com/helix-bedrock/protocol"
 
 const (
-	AudioContentPlaybackMusic = "Music"
-	AudioContentPlaybackSound = "Sound"
+	AudioContentPlaybackMusic = "music"
+	AudioContentPlaybackSound = "sound"
 )
 
 // ClientboundPlayAudioContent is sent by the server to play registered audio content. The metadata and

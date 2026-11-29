@@ -474,6 +474,7 @@ var rewrittenFields = []struct {
 	{"ItemStackResponse.container_info", "the optional is present when there are slots"},
 	{"Skin.trusted", "Trusted is a bool sent as a string"},
 	{"MaterialReducer.mix", "the reader splits mix into ID and metadata lossily (reader.go MaterialReducer)"},
+	{"packet_player_location.packet_type", "the case's type is written from the case index and not read back"},
 	{"PlayerListEntry.legacy_action", "the legacy action byte is written from the action and not read back"},
 }
 

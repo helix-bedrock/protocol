@@ -357,11 +357,8 @@
                       "type": "bool"
                     },
                     {
-                      "name": "bool_operation",
-                      "type": [
-                        "option",
-                        "li32"
-                      ]
+                      "name": "name",
+                      "type": "string"
                     }
                   ]
                 ],
@@ -373,11 +370,8 @@
                       "type": "lf32"
                     },
                     {
-                      "name": "float_operation",
-                      "type": [
-                        "option",
-                        "li32"
-                      ]
+                      "name": "name",
+                      "type": "string"
                     },
                     {
                       "name": "float_constraint_min",
@@ -403,11 +397,8 @@
                       "type": "li32"
                     },
                     {
-                      "name": "colour_operation",
-                      "type": [
-                        "option",
-                        "li32"
-                      ]
+                      "name": "name",
+                      "type": "string"
                     }
                   ]
                 ]
@@ -11995,8 +11986,12 @@
           "type": "bool"
         },
         {
-          "name": "payload",
-          "type": "nbt"
+          "name": "raw_variant_name",
+          "type": "string"
+        },
+        {
+          "name": "raw_variant_data",
+          "type": "string"
         }
       ]
     ],
@@ -12695,16 +12690,54 @@
                   [
                     {
                       "name": "frame_rate",
-                      "type": "li32"
+                      "type": "lu32"
                     },
                     {
                       "name": "file_prefix",
                       "type": "string"
                     }
                   ]
-                ]
-              },
-              "default": "void"
+                ],
+                "stop": "void"
+              }
+            }
+          ]
+        },
+        {
+          "name": "action_2",
+          "type": [
+            "mapper",
+            {
+              "type": "varint",
+              "mappings": {
+                "0": "start",
+                "1": "stop"
+              }
+            }
+          ]
+        },
+        {
+          "anon": true,
+          "type": [
+            "switch",
+            {
+              "compareTo": "action_2",
+              "fields": {
+                "start": [
+                  "container",
+                  [
+                    {
+                      "name": "frame_rate_2",
+                      "type": "lu32"
+                    },
+                    {
+                      "name": "file_prefix_2",
+                      "type": "string"
+                    }
+                  ]
+                ],
+                "stop": "void"
+              }
             }
           ]
         }
@@ -12793,6 +12826,10 @@
               }
             }
           ]
+        },
+        {
+          "name": "packet_type",
+          "type": "zigzag32"
         },
         {
           "name": "position",

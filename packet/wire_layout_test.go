@@ -55,17 +55,25 @@ func TestPlayAudioContentPlaybackTypeLayout(t *testing.T) {
 	var written bytes.Buffer
 	pk := &ClientboundPlayAudioContent{PlaybackType: AudioContentPlaybackMusic}
 	pk.Marshal(protocol.NewWriter(&written, 0))
-	want := []byte{0x00, 0x00, 0x05, 'M', 'u', 's', 'i', 'c'}
+	want := []byte{0x00, 0x00, 0x05, 'm', 'u', 's', 'i', 'c'}
 	if got := written.Bytes(); len(got) < len(want) || !bytes.Equal(got[:len(want)], want) {
 		t.Fatalf("wrote % x, want it to start with % x", got, want)
 	}
 }
 
-// TestPlayerVideoCaptureLayout pins the action as a varuint variant index, with start first: 300 needs two
-// varuint bytes, and only start carries the frame rate and prefix.
+// TestPlayerVideoCaptureLayout pins BDS's two always-written actions: each a varuint case index, and only a
+// start case carries the frame rate (four fixed bytes) and prefix.
 func TestPlayerVideoCaptureLayout(t *testing.T) {
-	start := &PlayerVideoCapture{Action: PlayerVideoCaptureActionStart, FrameRate: 30, FilePrefix: "f"}
-	assertLayout(t, start, &PlayerVideoCapture{}, []byte{0x00, 0x1E, 0x00, 0x00, 0x00, 0x01, 'f'})
-	assertLayout(t, &PlayerVideoCapture{Action: PlayerVideoCaptureActionStop}, &PlayerVideoCapture{}, []byte{0x01})
-	assertLayout(t, &PlayerVideoCapture{Action: 300}, &PlayerVideoCapture{}, []byte{0xAC, 0x02})
+	pk := &PlayerVideoCapture{
+		StartVideoCapture: VideoCaptureAction{Action: PlayerVideoCaptureActionStart, FrameRate: 30, FilePrefix: "f"},
+		StopVideoCapture:  VideoCaptureAction{Action: PlayerVideoCaptureActionStop},
+	}
+	assertLayout(t, pk, &PlayerVideoCapture{}, []byte{0x00, 0x1E, 0x00, 0x00, 0x00, 0x01, 'f', 0x01})
+}
+
+// TestPlayerLocationLayout pins the location variant: the case index, then the case's own type as a zigzag
+// varint, then the position for coordinates.
+func TestPlayerLocationLayout(t *testing.T) {
+	pk := &PlayerLocation{Type: PlayerLocationTypeHide, EntityUniqueID: 1}
+	assertLayout(t, pk, &PlayerLocation{}, []byte{0x02, 0x01, 0x02})
 }

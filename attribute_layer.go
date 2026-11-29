@@ -42,26 +42,88 @@ const (
 	AttributeColourOperationMultiply
 )
 
+// The operation names BDS writes, by operation value: the lowercase enum names. BDS always writes the
+// operation of an attribute, as this name.
+var (
+	boolOperationNames   = [...]string{"override", "alpha_blend", "and", "nand", "or", "nor", "xor", "xnor"}
+	floatOperationNames  = [...]string{"override", "alpha_blend", "add", "subtract", "multiply", "minimum", "maximum"}
+	colourOperationNames = [...]string{"override", "alpha_blend", "add", "subtract", "multiply"}
+)
+
+// operationName returns the name of operation x in names, or "" if it has none.
+func operationName(x int32, names []string) string {
+	if x < 0 || int(x) >= len(names) {
+		return ""
+	}
+	return names[x]
+}
+
+// boolOperation encodes/decodes the operation of a boolean attribute.
+func boolOperation(r IO, x *int32) {
+	name := operationName(*x, boolOperationNames[:])
+	r.String(&name)
+	switch name {
+	case "override", "alpha_blend", "and", "nand", "or", "nor", "xor", "xnor":
+		*x = operationIndex(name, boolOperationNames[:])
+	default:
+		r.UnknownEnumOption(name, "bool attribute operation")
+	}
+}
+
+// floatOperation encodes/decodes the operation of a float attribute.
+func floatOperation(r IO, x *int32) {
+	name := operationName(*x, floatOperationNames[:])
+	r.String(&name)
+	switch name {
+	case "override", "alpha_blend", "add", "subtract", "multiply", "minimum", "maximum":
+		*x = operationIndex(name, floatOperationNames[:])
+	default:
+		r.UnknownEnumOption(name, "float attribute operation")
+	}
+}
+
+// colourOperation encodes/decodes the operation of a colour attribute.
+func colourOperation(r IO, x *int32) {
+	name := operationName(*x, colourOperationNames[:])
+	r.String(&name)
+	switch name {
+	case "override", "alpha_blend", "add", "subtract", "multiply":
+		*x = operationIndex(name, colourOperationNames[:])
+	default:
+		r.UnknownEnumOption(name, "colour attribute operation")
+	}
+}
+
+// operationIndex returns the value of the operation called name in names, which holds it.
+func operationIndex(name string, names []string) int32 {
+	for i, n := range names {
+		if n == name {
+			return int32(i) //nolint:gosec // i is below len(names), which is small
+		}
+	}
+	return 0
+}
+
 // AttributeData represents a polymorphic attribute value.
 type AttributeData struct {
 	// Type is the attribute data type. It is one of the AttributeDataType constants.
 	Type uint32
 	// BoolValue is the boolean value if Type is AttributeDataTypeBool.
 	BoolValue bool
-	// BoolOperation is the optional operation for boolean attributes.
-	BoolOperation Optional[int32]
+	// BoolOperation is the operation for boolean attributes, one of the AttributeBoolOperation constants.
+	BoolOperation int32
 	// FloatValue is the float value if Type is AttributeDataTypeFloat.
 	FloatValue float32
-	// FloatOperation is the optional operation for float attributes.
-	FloatOperation Optional[int32]
+	// FloatOperation is the operation for float attributes, one of the AttributeFloatOperation constants.
+	FloatOperation int32
 	// FloatConstraintMin is the optional minimum constraint for float attributes.
 	FloatConstraintMin Optional[float32]
 	// FloatConstraintMax is the optional maximum constraint for float attributes.
 	FloatConstraintMax Optional[float32]
 	// ColourValue is the colour value if Type is AttributeDataTypeColour.
 	ColourValue int32
-	// ColourOperation is the optional operation for colour attributes.
-	ColourOperation Optional[int32]
+	// ColourOperation is the operation for colour attributes, one of the AttributeColourOperation constants.
+	ColourOperation int32
 }
 
 // Marshal encodes/decodes an AttributeData.
@@ -70,15 +132,15 @@ func (x *AttributeData) Marshal(r IO) {
 	switch x.Type {
 	case AttributeDataTypeBool:
 		r.Bool(&x.BoolValue)
-		OptionalFunc(r, &x.BoolOperation, r.Int32)
+		boolOperation(r, &x.BoolOperation)
 	case AttributeDataTypeFloat:
 		r.Float32(&x.FloatValue)
-		OptionalFunc(r, &x.FloatOperation, r.Int32)
+		floatOperation(r, &x.FloatOperation)
 		OptionalFunc(r, &x.FloatConstraintMin, r.Float32)
 		OptionalFunc(r, &x.FloatConstraintMax, r.Float32)
 	case AttributeDataTypeColour:
 		r.Int32(&x.ColourValue)
-		OptionalFunc(r, &x.ColourOperation, r.Int32)
+		colourOperation(r, &x.ColourOperation)
 	default:
 		r.UnknownEnumOption(x.Type, "attribute data type")
 	}
