@@ -43,7 +43,7 @@ type Skin struct {
 	// such as bones, uv, pivot etc.
 	SkinGeometry []byte
 	// TODO: Find out what value AnimationData holds and when it does hold something.
-	AnimationData []byte
+	AnimationData             []byte
 	GeometryDataEngineVersion []byte
 	// PremiumSkin specifies if this is a skin that was purchased from the marketplace.
 	PremiumSkin bool
@@ -52,7 +52,7 @@ type Skin struct {
 	// PersonaCapeOnClassicSkin specifies if the skin had a Persona cape (in-game skin creator cape) equipped
 	// on a classic skin.
 	PersonaCapeOnClassicSkin bool
-	PrimaryUser bool
+	PrimaryUser              bool
 	// CapeID is a unique identifier that identifies the cape. It usually holds a UUID in it.
 	CapeID string
 	// FullID is an ID that represents the skin in full. The actual functionality is unknown: The client

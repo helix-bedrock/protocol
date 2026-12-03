@@ -12,6 +12,7 @@ type ClientCheatAbility struct {
 	AbilityData protocol.AbilityData
 }
 
+// ID returns the packet's ID.
 func (*ClientCheatAbility) ID() uint32 {
 	return IDClientCheatAbility
 }

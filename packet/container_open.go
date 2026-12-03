@@ -24,6 +24,7 @@ type ContainerOpen struct {
 	ContainerEntityUniqueID int64
 }
 
+// ID returns the packet's ID.
 func (*ContainerOpen) ID() uint32 {
 	return IDContainerOpen
 }

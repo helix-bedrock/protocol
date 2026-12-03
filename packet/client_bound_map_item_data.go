@@ -53,6 +53,7 @@ type ClientBoundMapItemData struct {
 	Pixels protocol.Optional[[]color.RGBA]
 }
 
+// ID returns the packet's ID.
 func (*ClientBoundMapItemData) ID() uint32 {
 	return IDClientBoundMapItemData
 }

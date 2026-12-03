@@ -38,6 +38,7 @@ type UpdateTrade struct {
 	SerialisedOffers []byte
 }
 
+// ID returns the packet's ID.
 func (*UpdateTrade) ID() uint32 {
 	return IDUpdateTrade
 }

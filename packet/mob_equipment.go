@@ -25,6 +25,7 @@ type MobEquipment struct {
 	WindowID byte
 }
 
+// ID returns the packet's ID.
 func (*MobEquipment) ID() uint32 {
 	return IDMobEquipment
 }

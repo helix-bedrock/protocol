@@ -14,6 +14,7 @@ type ItemStackRequest struct {
 	Requests []protocol.ItemStackRequest
 }
 
+// ID returns the packet's ID.
 func (*ItemStackRequest) ID() uint32 {
 	return IDItemStackRequest
 }

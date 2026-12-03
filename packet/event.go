@@ -16,6 +16,7 @@ type Event struct {
 	Event protocol.Event
 }
 
+// ID returns the packet's ID.
 func (*Event) ID() uint32 {
 	return IDEvent
 }

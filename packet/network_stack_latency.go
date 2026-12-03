@@ -17,6 +17,7 @@ type NetworkStackLatency struct {
 	NeedsResponse bool
 }
 
+// ID returns the packet's ID.
 func (*NetworkStackLatency) ID() uint32 {
 	return IDNetworkStackLatency
 }

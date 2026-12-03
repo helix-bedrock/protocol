@@ -20,6 +20,7 @@ type UpdateClientOptions struct {
 	FilterProfanity protocol.Optional[bool]
 }
 
+// ID returns the packet's ID.
 func (*UpdateClientOptions) ID() uint32 {
 	return IDUpdateClientOptions
 }

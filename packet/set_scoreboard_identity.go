@@ -23,6 +23,7 @@ type SetScoreboardIdentity struct {
 	Entries []protocol.ScoreboardIdentityEntry
 }
 
+// ID returns the packet's ID.
 func (*SetScoreboardIdentity) ID() uint32 {
 	return IDSetScoreboardIdentity
 }

@@ -29,6 +29,7 @@ type ResourcePackStack struct {
 	IncludeEditorPacks bool
 }
 
+// ID returns the packet's ID.
 func (*ResourcePackStack) ID() uint32 {
 	return IDResourcePackStack
 }

@@ -37,6 +37,7 @@ type RequestAbility struct {
 	Value any
 }
 
+// ID returns the packet's ID.
 func (*RequestAbility) ID() uint32 {
 	return IDRequestAbility
 }

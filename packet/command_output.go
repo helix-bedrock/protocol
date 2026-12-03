@@ -37,6 +37,7 @@ type CommandOutput struct {
 	DataSet protocol.Optional[string]
 }
 
+// ID returns the packet's ID.
 func (*CommandOutput) ID() uint32 {
 	return IDCommandOutput
 }

@@ -28,6 +28,7 @@ type SetSpawnPosition struct {
 	SpawnPosition protocol.BlockPos
 }
 
+// ID returns the packet's ID.
 func (*SetSpawnPosition) ID() uint32 {
 	return IDSetSpawnPosition
 }

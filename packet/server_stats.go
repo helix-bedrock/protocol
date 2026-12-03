@@ -5,10 +5,11 @@ import "github.com/helix-bedrock/protocol"
 // ServerStats is a packet sent from the server to the client to update the client on server statistics. It is purely
 // used for telemetry.
 type ServerStats struct {
-	ServerTime float32
+	ServerTime  float32
 	NetworkTime float32
 }
 
+// ID returns the packet's ID.
 func (pk *ServerStats) ID() uint32 {
 	return IDServerStats
 }

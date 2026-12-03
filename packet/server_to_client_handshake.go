@@ -13,6 +13,7 @@ type ServerToClientHandshake struct {
 	JWT []byte
 }
 
+// ID returns the packet's ID.
 func (*ServerToClientHandshake) ID() uint32 {
 	return IDServerToClientHandshake
 }

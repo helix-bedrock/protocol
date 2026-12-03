@@ -18,6 +18,7 @@ type PlayerToggleCrafterSlotRequest struct {
 	Disabled bool
 }
 
+// ID returns the packet's ID.
 func (*PlayerToggleCrafterSlotRequest) ID() uint32 {
 	return IDPlayerToggleCrafterSlotRequest
 }

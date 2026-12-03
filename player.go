@@ -148,6 +148,7 @@ func PlayerMoveSettings(r IO, x *PlayerMovementSettings) {
 	r.Bool(&x.ServerAuthoritativeBlockBreaking)
 }
 
+// PlayerBlockAction is a block action a client sends with its input.
 type PlayerBlockAction struct {
 	// Action is the action to be performed, and is one of the constants listed above.
 	Action int32

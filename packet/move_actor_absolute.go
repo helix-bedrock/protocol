@@ -29,6 +29,7 @@ type MoveActorAbsolute struct {
 	Rotation mgl32.Vec3
 }
 
+// ID returns the packet's ID.
 func (*MoveActorAbsolute) ID() uint32 {
 	return IDMoveActorAbsolute
 }

@@ -28,6 +28,7 @@ type UpdateSoftEnum struct {
 	ActionType byte
 }
 
+// ID returns the packet's ID.
 func (*UpdateSoftEnum) ID() uint32 {
 	return IDUpdateSoftEnum
 }

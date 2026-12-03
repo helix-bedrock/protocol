@@ -15,6 +15,7 @@ func (x *EducationSharedResourceURI) Marshal(r IO) {
 	r.String(&x.LinkURI)
 }
 
+// EducationExternalLinkSettings is an external link shown in Education Edition.
 type EducationExternalLinkSettings struct {
 	// URL is the external link URL.
 	URL string

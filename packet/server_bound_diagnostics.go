@@ -44,6 +44,7 @@ type ServerBoundDiagnostics struct {
 	WhiskerScopes []protocol.WhiskerScopeDataSummary
 }
 
+// ID returns the packet's ID.
 func (*ServerBoundDiagnostics) ID() uint32 {
 	return IDServerBoundDiagnostics
 }

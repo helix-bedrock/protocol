@@ -57,6 +57,7 @@ type Text struct {
 	FilteredMessage protocol.Optional[string]
 }
 
+// ID returns the packet's ID.
 func (*Text) ID() uint32 {
 	return IDText
 }

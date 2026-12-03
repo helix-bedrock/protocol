@@ -15,6 +15,7 @@ type Camera struct {
 	TargetPlayerUniqueID int64
 }
 
+// ID returns the packet's ID.
 func (*Camera) ID() uint32 {
 	return IDCamera
 }

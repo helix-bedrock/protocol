@@ -11,6 +11,7 @@ type AwardAchievement struct {
 	AchievementID int32
 }
 
+// ID returns the packet's ID.
 func (*AwardAchievement) ID() uint32 {
 	return IDAwardAchievement
 }

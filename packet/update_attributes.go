@@ -18,6 +18,7 @@ type UpdateAttributes struct {
 	Tick uint64
 }
 
+// ID returns the packet's ID.
 func (*UpdateAttributes) ID() uint32 {
 	return IDUpdateAttributes
 }

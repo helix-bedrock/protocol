@@ -15,6 +15,7 @@ type ClientCacheBlobStatus struct {
 	HitHashes []uint64
 }
 
+// ID returns the packet's ID.
 func (pk *ClientCacheBlobStatus) ID() uint32 {
 	return IDClientCacheBlobStatus
 }

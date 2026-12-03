@@ -17,6 +17,7 @@ type BlockPickRequest struct {
 	HotBarSlot byte
 }
 
+// ID returns the packet's ID.
 func (*BlockPickRequest) ID() uint32 {
 	return IDBlockPickRequest
 }

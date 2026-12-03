@@ -66,6 +66,7 @@ func (w *Writer) Bool(x *bool) {
 	_ = w.w.WriteByte(*(*byte)(unsafe.Pointer(x)))
 }
 
+// StringUTF writes a string prefixed with its length as an int16.
 func (w *Writer) StringUTF(x *string) {
 	l := int16(len(*x))
 	w.Int16(&l)

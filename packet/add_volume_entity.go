@@ -27,6 +27,7 @@ type AddVolumeEntity struct {
 	EngineVersion string
 }
 
+// ID returns the packet's ID.
 func (*AddVolumeEntity) ID() uint32 {
 	return IDAddVolumeEntity
 }

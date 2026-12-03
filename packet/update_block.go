@@ -27,6 +27,7 @@ type UpdateBlock struct {
 	Layer uint32
 }
 
+// ID returns the packet's ID.
 func (*UpdateBlock) ID() uint32 {
 	return IDUpdateBlock
 }

@@ -22,6 +22,7 @@ type UnlockedRecipes struct {
 	Recipes []string
 }
 
+// ID returns the packet's ID.
 func (*UnlockedRecipes) ID() uint32 {
 	return IDUnlockedRecipes
 }

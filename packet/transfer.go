@@ -17,6 +17,7 @@ type Transfer struct {
 	GatheringJoinInfo protocol.Optional[protocol.GatheringJoinInfo]
 }
 
+// ID returns the packet's ID.
 func (*Transfer) ID() uint32 {
 	return IDTransfer
 }

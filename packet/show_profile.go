@@ -11,6 +11,7 @@ type ShowProfile struct {
 	XUID string
 }
 
+// ID returns the packet's ID.
 func (*ShowProfile) ID() uint32 {
 	return IDShowProfile
 }

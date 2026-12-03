@@ -25,6 +25,7 @@ type MovementEffect struct {
 	Tick uint64
 }
 
+// ID returns the packet's ID.
 func (*MovementEffect) ID() uint32 {
 	return IDMovementEffect
 }

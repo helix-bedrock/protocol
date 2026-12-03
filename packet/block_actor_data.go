@@ -17,6 +17,7 @@ type BlockActorData struct {
 	NBTData map[string]any
 }
 
+// ID returns the packet's ID.
 func (*BlockActorData) ID() uint32 {
 	return IDBlockActorData
 }

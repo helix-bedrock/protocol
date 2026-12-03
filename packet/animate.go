@@ -34,7 +34,7 @@ type Animate struct {
 	// ID is unique for each world session, and entities are generally identified in packets using this
 	// runtime ID.
 	EntityRuntimeID uint64
-	Data float32
+	Data            float32
 	// SwingSource is the source for swing actions. It is one of the action type constants that
 	// may be found above.
 	SwingSource uint8
@@ -42,6 +42,7 @@ type Animate struct {
 	Hand byte
 }
 
+// ID returns the packet's ID.
 func (*Animate) ID() uint32 {
 	return IDAnimate
 }

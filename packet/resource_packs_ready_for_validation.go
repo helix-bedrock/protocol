@@ -8,6 +8,7 @@ import (
 // loading resource packs and is ready for validation.
 type ResourcePacksReadyForValidation struct{}
 
+// ID returns the packet's ID.
 func (*ResourcePacksReadyForValidation) ID() uint32 {
 	return IDResourcePacksReadyForValidation
 }

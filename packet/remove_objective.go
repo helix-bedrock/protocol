@@ -12,6 +12,7 @@ type RemoveObjective struct {
 	ObjectiveName string
 }
 
+// ID returns the packet's ID.
 func (*RemoveObjective) ID() uint32 {
 	return IDRemoveObjective
 }

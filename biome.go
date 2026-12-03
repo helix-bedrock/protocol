@@ -676,7 +676,7 @@ type BiomeReplacementData struct {
 	// TargetBiomes is a list of target biome IDs for the replacement.
 	TargetBiomes []int16
 	// Amount is the amount of replacement to apply.
-	Amount float32
+	Amount              float32
 	NoiseFrequencyScale float32
 	// ReplacementIndex is the index of the replacement.
 	ReplacementIndex uint32

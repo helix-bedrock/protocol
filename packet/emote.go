@@ -30,6 +30,7 @@ type Emote struct {
 	Flags byte
 }
 
+// ID returns the packet's ID.
 func (*Emote) ID() uint32 {
 	return IDEmote
 }

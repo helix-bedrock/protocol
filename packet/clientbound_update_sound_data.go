@@ -11,6 +11,7 @@ type ClientboundUpdateSoundData struct {
 	Update protocol.SoundDataUpdate
 }
 
+// ID returns the packet's ID.
 func (*ClientboundUpdateSoundData) ID() uint32 {
 	return IDClientboundUpdateSoundData
 }

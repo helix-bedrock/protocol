@@ -16,6 +16,7 @@ type SubChunk struct {
 	SubChunkEntries []protocol.SubChunkEntry
 }
 
+// ID returns the packet's ID.
 func (*SubChunk) ID() uint32 {
 	return IDSubChunk
 }

@@ -12,6 +12,7 @@ type ClientStartItemCooldown struct {
 	Duration int32
 }
 
+// ID returns the packet's ID.
 func (*ClientStartItemCooldown) ID() uint32 {
 	return IDClientStartItemCooldown
 }

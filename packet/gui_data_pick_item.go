@@ -17,6 +17,7 @@ type GUIDataPickItem struct {
 	HotBarSlot int32
 }
 
+// ID returns the packet's ID.
 func (*GUIDataPickItem) ID() uint32 {
 	return IDGUIDataPickItem
 }

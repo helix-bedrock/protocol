@@ -20,6 +20,7 @@ type ChangeMobProperty struct {
 	FloatValue float32
 }
 
+// ID returns the packet's ID.
 func (*ChangeMobProperty) ID() uint32 {
 	return IDChangeMobProperty
 }

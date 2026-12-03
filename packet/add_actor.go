@@ -54,6 +54,7 @@ type AddActor struct {
 	PassengerOfBlock protocol.Optional[protocol.PassengerOfBlockData]
 }
 
+// ID returns the packet's ID.
 func (*AddActor) ID() uint32 {
 	return IDAddActor
 }

@@ -20,6 +20,7 @@ type UpdateAdventureSettings struct {
 	AutoJump bool
 }
 
+// ID returns the packet's ID.
 func (*UpdateAdventureSettings) ID() uint32 {
 	return IDUpdateAdventureSettings
 }

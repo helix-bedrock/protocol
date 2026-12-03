@@ -13,6 +13,7 @@ type SetLocalPlayerAsInitialised struct {
 	EntityRuntimeID uint64
 }
 
+// ID returns the packet's ID.
 func (*SetLocalPlayerAsInitialised) ID() uint32 {
 	return IDSetLocalPlayerAsInitialised
 }

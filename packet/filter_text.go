@@ -16,6 +16,7 @@ type FilterText struct {
 	FromServer bool
 }
 
+// ID returns the packet's ID.
 func (*FilterText) ID() uint32 {
 	return IDFilterText
 }

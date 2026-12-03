@@ -10,6 +10,7 @@ type SyncActorProperty struct {
 	PropertyData map[string]any
 }
 
+// ID returns the packet's ID.
 func (*SyncActorProperty) ID() uint32 {
 	return IDSyncActorProperty
 }

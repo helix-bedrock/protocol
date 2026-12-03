@@ -16,6 +16,7 @@ type BiomeDefinitionList struct {
 	StringList []string
 }
 
+// ID returns the packet's ID.
 func (*BiomeDefinitionList) ID() uint32 {
 	return IDBiomeDefinitionList
 }

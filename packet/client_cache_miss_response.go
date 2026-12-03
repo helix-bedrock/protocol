@@ -13,6 +13,7 @@ type ClientCacheMissResponse struct {
 	Blobs []protocol.CacheBlob
 }
 
+// ID returns the packet's ID.
 func (pk *ClientCacheMissResponse) ID() uint32 {
 	return IDClientCacheMissResponse
 }

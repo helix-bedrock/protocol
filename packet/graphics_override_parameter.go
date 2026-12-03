@@ -23,6 +23,7 @@ type GraphicsOverrideParameter struct {
 	Reset bool
 }
 
+// ID returns the packet's ID.
 func (*GraphicsOverrideParameter) ID() uint32 {
 	return IDGraphicsOverrideParameter
 }

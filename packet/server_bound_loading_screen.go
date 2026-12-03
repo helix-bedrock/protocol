@@ -20,6 +20,7 @@ type ServerBoundLoadingScreen struct {
 	LoadingScreenID protocol.Optional[uint32]
 }
 
+// ID returns the packet's ID.
 func (*ServerBoundLoadingScreen) ID() uint32 {
 	return IDServerBoundLoadingScreen
 }

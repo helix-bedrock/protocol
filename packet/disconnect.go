@@ -175,6 +175,7 @@ type Disconnect struct {
 	FilteredMessage string
 }
 
+// ID returns the packet's ID.
 func (*Disconnect) ID() uint32 {
 	return IDDisconnect
 }

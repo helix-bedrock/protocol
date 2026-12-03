@@ -259,6 +259,7 @@ type LevelEvent struct {
 	EventData int32
 }
 
+// ID returns the packet's ID.
 func (*LevelEvent) ID() uint32 {
 	return IDLevelEvent
 }

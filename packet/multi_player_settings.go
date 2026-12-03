@@ -20,6 +20,7 @@ type MultiPlayerSettings struct {
 	ActionType int32
 }
 
+// ID returns the packet's ID.
 func (*MultiPlayerSettings) ID() uint32 {
 	return IDMultiPlayerSettings
 }

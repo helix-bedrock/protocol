@@ -13,6 +13,7 @@ type ClientCacheStatus struct {
 	Enabled bool
 }
 
+// ID returns the packet's ID.
 func (pk *ClientCacheStatus) ID() uint32 {
 	return IDClientCacheStatus
 }

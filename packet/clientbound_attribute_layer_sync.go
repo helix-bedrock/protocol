@@ -22,6 +22,7 @@ type ClientBoundAttributeLayerSync struct {
 	RemoveAttributeNames []string
 }
 
+// ID returns the packet's ID.
 func (*ClientBoundAttributeLayerSync) ID() uint32 {
 	return IDClientBoundAttributeLayerSync
 }

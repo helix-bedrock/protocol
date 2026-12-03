@@ -11,6 +11,7 @@ type ClientBoundDataDrivenUICloseScreen struct {
 	FormID protocol.Optional[uint32]
 }
 
+// ID returns the packet's ID.
 func (*ClientBoundDataDrivenUICloseScreen) ID() uint32 {
 	return IDClientBoundDataDrivenUICloseScreen
 }

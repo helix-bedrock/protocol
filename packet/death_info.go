@@ -13,6 +13,7 @@ type DeathInfo struct {
 	Messages []string
 }
 
+// ID returns the packet's ID.
 func (*DeathInfo) ID() uint32 {
 	return IDDeathInfo
 }

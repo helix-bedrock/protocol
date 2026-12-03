@@ -16,6 +16,7 @@ type SettingsCommand struct {
 	SuppressOutput bool
 }
 
+// ID returns the packet's ID.
 func (*SettingsCommand) ID() uint32 {
 	return IDSettingsCommand
 }

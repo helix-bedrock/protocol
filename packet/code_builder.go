@@ -15,6 +15,7 @@ type CodeBuilder struct {
 	ShouldOpenCodeBuilder bool
 }
 
+// ID returns the packet's ID.
 func (*CodeBuilder) ID() uint32 {
 	return IDCodeBuilder
 }

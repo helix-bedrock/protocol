@@ -24,6 +24,7 @@ type PlayerAction struct {
 	BlockFace int32
 }
 
+// ID returns the packet's ID.
 func (*PlayerAction) ID() uint32 {
 	return IDPlayerAction
 }

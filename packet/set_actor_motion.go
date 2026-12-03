@@ -18,6 +18,7 @@ type SetActorMotion struct {
 	Tick uint64
 }
 
+// ID returns the packet's ID.
 func (*SetActorMotion) ID() uint32 {
 	return IDSetActorMotion
 }

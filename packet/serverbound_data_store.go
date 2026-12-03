@@ -10,6 +10,7 @@ type ServerBoundDataStore struct {
 	Update protocol.DataStoreUpdate
 }
 
+// ID returns the packet's ID.
 func (*ServerBoundDataStore) ID() uint32 {
 	return IDServerBoundDataStore
 }

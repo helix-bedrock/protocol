@@ -15,6 +15,7 @@ type MapInfoRequest struct {
 	ClientPixels []protocol.PixelRequest
 }
 
+// ID returns the packet's ID.
 func (*MapInfoRequest) ID() uint32 {
 	return IDMapInfoRequest
 }

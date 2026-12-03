@@ -23,6 +23,7 @@ type PositionTrackingDBClientRequest struct {
 	TrackingID int32
 }
 
+// ID returns the packet's ID.
 func (*PositionTrackingDBClientRequest) ID() uint32 {
 	return IDPositionTrackingDBClientRequest
 }

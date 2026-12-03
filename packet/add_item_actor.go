@@ -33,6 +33,7 @@ type AddItemActor struct {
 	FromFishing bool
 }
 
+// ID returns the packet's ID.
 func (*AddItemActor) ID() uint32 {
 	return IDAddItemActor
 }

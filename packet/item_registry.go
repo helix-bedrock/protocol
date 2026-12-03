@@ -14,6 +14,7 @@ type ItemRegistry struct {
 	Items []protocol.ItemEntry
 }
 
+// ID returns the packet's ID.
 func (*ItemRegistry) ID() uint32 {
 	return IDItemRegistry
 }

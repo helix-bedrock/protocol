@@ -35,6 +35,7 @@ type SetHud struct {
 	Visibility int32
 }
 
+// ID returns the packet's ID.
 func (*SetHud) ID() uint32 {
 	return IDSetHud
 }

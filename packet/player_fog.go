@@ -12,6 +12,7 @@ type PlayerFog struct {
 	Stack []string
 }
 
+// ID returns the packet's ID.
 func (*PlayerFog) ID() uint32 {
 	return IDPlayerFog
 }

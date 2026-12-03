@@ -8,6 +8,7 @@ type TickingAreasLoadStatus struct {
 	Preload bool
 }
 
+// ID returns the packet's ID.
 func (*TickingAreasLoadStatus) ID() uint32 {
 	return IDTickingAreasLoadStatus
 }

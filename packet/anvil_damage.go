@@ -11,6 +11,7 @@ type AnvilDamage struct {
 	AnvilPosition protocol.BlockPos
 }
 
+// ID returns the packet's ID.
 func (*AnvilDamage) ID() uint32 {
 	return IDAnvilDamage
 }

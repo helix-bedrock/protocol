@@ -15,6 +15,7 @@ type GameRulesChanged struct {
 	GameRules []protocol.GameRule
 }
 
+// ID returns the packet's ID.
 func (*GameRulesChanged) ID() uint32 {
 	return IDGameRulesChanged
 }

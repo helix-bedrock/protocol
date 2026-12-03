@@ -21,6 +21,7 @@ type BlockEvent struct {
 	EventData int32
 }
 
+// ID returns the packet's ID.
 func (*BlockEvent) ID() uint32 {
 	return IDBlockEvent
 }

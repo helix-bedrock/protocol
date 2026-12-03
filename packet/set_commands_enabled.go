@@ -11,6 +11,7 @@ type SetCommandsEnabled struct {
 	Enabled bool
 }
 
+// ID returns the packet's ID.
 func (*SetCommandsEnabled) ID() uint32 {
 	return IDSetCommandsEnabled
 }

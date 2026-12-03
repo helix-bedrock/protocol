@@ -38,6 +38,7 @@ type CreativeContent struct {
 	Items []protocol.CreativeItem
 }
 
+// ID returns the packet's ID.
 func (*CreativeContent) ID() uint32 {
 	return IDCreativeContent
 }

@@ -10,6 +10,7 @@ type ServerPresenceInfo struct {
 	PresenceInfo protocol.Optional[protocol.PresenceInfo]
 }
 
+// ID returns the packet's ID.
 func (*ServerPresenceInfo) ID() uint32 {
 	return IDServerPresenceInfo
 }

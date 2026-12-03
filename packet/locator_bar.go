@@ -10,6 +10,7 @@ type LocatorBar struct {
 	Waypoints []protocol.LocatorBarWaypoint
 }
 
+// ID returns the packet's ID.
 func (*LocatorBar) ID() uint32 {
 	return IDLocatorBar
 }

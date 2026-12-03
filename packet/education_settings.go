@@ -14,18 +14,19 @@ type EducationSettings struct {
 	CodeBuilderTitle string
 	// CanResizeCodeBuilder specifies if clients connected to the world should be able to resize the code
 	// builder when it is opened.
-	CanResizeCodeBuilder bool
+	CanResizeCodeBuilder  bool
 	DisableLegacyTitleBar bool
-	PostProcessFilter string
-	ScreenshotBorderPath string
+	PostProcessFilter     string
+	ScreenshotBorderPath  string
 	// AgentCapabilities holds what the Code Builder agent is allowed to do.
 	AgentCapabilities protocol.Optional[protocol.EducationAgentCapabilities]
-	OverrideURI protocol.Optional[string]
+	OverrideURI       protocol.Optional[string]
 	// HasQuiz specifies if the world has a quiz connected to it.
-	HasQuiz bool
+	HasQuiz              bool
 	ExternalLinkSettings protocol.Optional[protocol.EducationExternalLinkSettings]
 }
 
+// ID returns the packet's ID.
 func (*EducationSettings) ID() uint32 {
 	return IDEducationSettings
 }

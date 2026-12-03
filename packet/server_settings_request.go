@@ -10,6 +10,7 @@ type ServerSettingsRequest struct {
 	// ServerSettingsRequest has no fields.
 }
 
+// ID returns the packet's ID.
 func (*ServerSettingsRequest) ID() uint32 {
 	return IDServerSettingsRequest
 }

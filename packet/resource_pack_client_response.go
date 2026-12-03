@@ -22,6 +22,7 @@ type ResourcePackClientResponse struct {
 	PacksToDownload []string
 }
 
+// ID returns the packet's ID.
 func (*ResourcePackClientResponse) ID() uint32 {
 	return IDResourcePackClientResponse
 }

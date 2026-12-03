@@ -11,6 +11,7 @@ type ServerStoreInfo struct {
 	StoreInfo protocol.Optional[protocol.StoreEntryPointInfo]
 }
 
+// ID returns the packet's ID.
 func (*ServerStoreInfo) ID() uint32 {
 	return IDServerStoreInfo
 }

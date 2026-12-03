@@ -18,6 +18,7 @@ type MotionPredictionHints struct {
 	OnGround bool
 }
 
+// ID returns the packet's ID.
 func (*MotionPredictionHints) ID() uint32 {
 	return IDMotionPredictionHints
 }

@@ -14,6 +14,7 @@ type ServerBoundPackSettingChange struct {
 	PackSetting protocol.PackSetting
 }
 
+// ID returns the packet's ID.
 func (*ServerBoundPackSettingChange) ID() uint32 {
 	return IDServerBoundPackSettingChange
 }

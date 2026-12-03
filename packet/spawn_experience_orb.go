@@ -17,6 +17,7 @@ type SpawnExperienceOrb struct {
 	ExperienceAmount int32
 }
 
+// ID returns the packet's ID.
 func (*SpawnExperienceOrb) ID() uint32 {
 	return IDSpawnExperienceOrb
 }

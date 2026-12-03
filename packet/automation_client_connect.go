@@ -13,6 +13,7 @@ type AutomationClientConnect struct {
 	ServerURI string
 }
 
+// ID returns the packet's ID.
 func (*AutomationClientConnect) ID() uint32 {
 	return IDAutomationClientConnect
 }

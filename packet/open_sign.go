@@ -15,6 +15,7 @@ type OpenSign struct {
 	FrontSide bool
 }
 
+// ID returns the packet's ID.
 func (*OpenSign) ID() uint32 {
 	return IDOpenSign
 }

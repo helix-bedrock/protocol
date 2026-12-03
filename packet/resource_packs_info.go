@@ -34,6 +34,7 @@ type ResourcePacksInfo struct {
 	TexturePacks []protocol.TexturePackInfo
 }
 
+// ID returns the packet's ID.
 func (*ResourcePacksInfo) ID() uint32 {
 	return IDResourcePacksInfo
 }

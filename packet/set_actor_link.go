@@ -13,6 +13,7 @@ type SetActorLink struct {
 	EntityLink protocol.EntityLink
 }
 
+// ID returns the packet's ID.
 func (*SetActorLink) ID() uint32 {
 	return IDSetActorLink
 }

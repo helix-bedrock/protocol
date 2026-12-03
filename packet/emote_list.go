@@ -18,6 +18,7 @@ type EmoteList struct {
 	EmotePieces []uuid.UUID
 }
 
+// ID returns the packet's ID.
 func (*EmoteList) ID() uint32 {
 	return IDEmoteList
 }

@@ -18,6 +18,7 @@ type SimpleEvent struct {
 	EventType uint16
 }
 
+// ID returns the packet's ID.
 func (*SimpleEvent) ID() uint32 {
 	return IDSimpleEvent
 }

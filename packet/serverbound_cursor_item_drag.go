@@ -13,6 +13,7 @@ type ServerboundCursorItemDrag struct {
 	State uint8
 }
 
+// ID returns the packet's ID.
 func (*ServerboundCursorItemDrag) ID() uint32 {
 	return IDServerboundCursorItemDrag
 }

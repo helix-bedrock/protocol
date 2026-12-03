@@ -12,6 +12,7 @@ type PhotoInfoRequest struct {
 	PhotoID int64
 }
 
+// ID returns the packet's ID.
 func (*PhotoInfoRequest) ID() uint32 {
 	return IDPhotoInfoRequest
 }

@@ -11,6 +11,7 @@ type PartyDestinationCookieResponse struct {
 	Accepted bool
 }
 
+// ID returns the packet's ID.
 func (*PartyDestinationCookieResponse) ID() uint32 {
 	return IDPartyDestinationCookieResponse
 }

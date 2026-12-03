@@ -23,6 +23,7 @@ type NetworkChunkPublisherUpdate struct {
 	SavedChunks []protocol.ChunkPos
 }
 
+// ID returns the packet's ID.
 func (*NetworkChunkPublisherUpdate) ID() uint32 {
 	return IDNetworkChunkPublisherUpdate
 }

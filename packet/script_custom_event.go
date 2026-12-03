@@ -16,6 +16,7 @@ type ScriptCustomEvent struct {
 	EventData []byte
 }
 
+// ID returns the packet's ID.
 func (*ScriptCustomEvent) ID() uint32 {
 	return IDScriptCustomEvent
 }

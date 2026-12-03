@@ -11,6 +11,7 @@ type AddBehaviourTree struct {
 	BehaviourTree string
 }
 
+// ID returns the packet's ID.
 func (*AddBehaviourTree) ID() uint32 {
 	return IDAddBehaviourTree
 }

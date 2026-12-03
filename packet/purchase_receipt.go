@@ -12,6 +12,7 @@ type PurchaseReceipt struct {
 	Receipts []string
 }
 
+// ID returns the packet's ID.
 func (*PurchaseReceipt) ID() uint32 {
 	return IDPurchaseReceipt
 }

@@ -13,6 +13,7 @@ type CreatePhoto struct {
 	ItemName string
 }
 
+// ID returns the packet's ID.
 func (*CreatePhoto) ID() uint32 {
 	return IDCreatePhoto
 }

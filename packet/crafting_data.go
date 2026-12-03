@@ -30,6 +30,7 @@ type CraftingData struct {
 	ClearRecipes bool
 }
 
+// ID returns the packet's ID.
 func (*CraftingData) ID() uint32 {
 	return IDCraftingData
 }

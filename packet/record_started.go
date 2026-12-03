@@ -14,6 +14,7 @@ type RecordStarted struct {
 	Handle uint64
 }
 
+// ID returns the packet's ID.
 func (*RecordStarted) ID() uint32 {
 	return IDRecordStarted
 }

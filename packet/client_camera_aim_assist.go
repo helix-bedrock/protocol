@@ -21,6 +21,7 @@ type ClientCameraAimAssist struct {
 	AllowAimAssist bool
 }
 
+// ID returns the packet's ID.
 func (*ClientCameraAimAssist) ID() uint32 {
 	return IDClientCameraAimAssist
 }

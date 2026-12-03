@@ -10,10 +10,11 @@ import (
 // Since 1.2, the packet has been re-purposed, but its new functionality is not clear.
 type PlayerHotBar struct {
 	SelectedHotBarSlot uint32
-	WindowID byte
-	SelectHotBarSlot bool
+	WindowID           byte
+	SelectHotBarSlot   bool
 }
 
+// ID returns the packet's ID.
 func (*PlayerHotBar) ID() uint32 {
 	return IDPlayerHotBar
 }

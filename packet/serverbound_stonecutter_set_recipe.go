@@ -10,6 +10,7 @@ type ServerboundStonecutterSetRecipe struct {
 	RecipeIndex int32
 }
 
+// ID returns the packet's ID.
 func (*ServerboundStonecutterSetRecipe) ID() uint32 {
 	return IDServerboundStonecutterSetRecipe
 }

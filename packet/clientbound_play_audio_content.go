@@ -20,6 +20,7 @@ type ClientboundPlayAudioContent struct {
 	Sound PlaySound
 }
 
+// ID returns the packet's ID.
 func (*ClientboundPlayAudioContent) ID() uint32 {
 	return IDClientboundPlayAudioContent
 }

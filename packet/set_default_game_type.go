@@ -13,6 +13,7 @@ type SetDefaultGameType struct {
 	GameType int32
 }
 
+// ID returns the packet's ID.
 func (*SetDefaultGameType) ID() uint32 {
 	return IDSetDefaultGameType
 }

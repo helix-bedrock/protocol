@@ -40,6 +40,7 @@ type InventoryTransaction struct {
 	TransactionData protocol.InventoryTransactionData
 }
 
+// ID returns the packet's ID.
 func (*InventoryTransaction) ID() uint32 {
 	return IDInventoryTransaction
 }

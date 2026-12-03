@@ -29,6 +29,7 @@ type AnimateEntity struct {
 	EntityRuntimeIDs []uint64
 }
 
+// ID returns the packet's ID.
 func (*AnimateEntity) ID() uint32 {
 	return IDAnimateEntity
 }

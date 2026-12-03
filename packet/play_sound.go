@@ -33,6 +33,7 @@ type PlaySound struct {
 	PlaybackPositionSeconds protocol.Optional[float32]
 }
 
+// ID returns the packet's ID.
 func (*PlaySound) ID() uint32 {
 	return IDPlaySound
 }

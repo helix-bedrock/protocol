@@ -25,6 +25,7 @@ type InventorySlot struct {
 	NewItem protocol.ItemInstance
 }
 
+// ID returns the packet's ID.
 func (*InventorySlot) ID() uint32 {
 	return IDInventorySlot
 }

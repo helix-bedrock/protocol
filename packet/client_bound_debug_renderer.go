@@ -42,6 +42,7 @@ func (x *DebugMarkerData) Marshal(io protocol.IO) {
 	io.Uint64(&x.Duration)
 }
 
+// ID returns the packet's ID.
 func (*ClientBoundDebugRenderer) ID() uint32 {
 	return IDClientBoundDebugRenderer
 }

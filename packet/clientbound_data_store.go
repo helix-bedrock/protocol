@@ -10,6 +10,7 @@ type ClientBoundDataStore struct {
 	Updates []protocol.DataStoreChangeEntry
 }
 
+// ID returns the packet's ID.
 func (*ClientBoundDataStore) ID() uint32 {
 	return IDClientBoundDataStore
 }

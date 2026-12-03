@@ -44,6 +44,7 @@ type SetPlayerInventoryOptions struct {
 	CraftingLayout int32
 }
 
+// ID returns the packet's ID.
 func (*SetPlayerInventoryOptions) ID() uint32 {
 	return IDSetPlayerInventoryOptions
 }

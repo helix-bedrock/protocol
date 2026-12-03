@@ -30,6 +30,7 @@ type ClientBoundControlSchemeSet struct {
 	ControlScheme byte
 }
 
+// ID returns the packet's ID.
 func (*ClientBoundControlSchemeSet) ID() uint32 {
 	return IDClientBoundControlSchemeSet
 }

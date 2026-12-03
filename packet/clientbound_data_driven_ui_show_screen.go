@@ -14,6 +14,7 @@ type ClientBoundDataDrivenUIShowScreen struct {
 	DataInstanceID protocol.Optional[uint32]
 }
 
+// ID returns the packet's ID.
 func (*ClientBoundDataDrivenUIShowScreen) ID() uint32 {
 	return IDClientBoundDataDrivenUIShowScreen
 }

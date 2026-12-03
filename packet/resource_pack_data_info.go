@@ -43,6 +43,7 @@ type ResourcePackDataInfo struct {
 	PackType byte
 }
 
+// ID returns the packet's ID.
 func (*ResourcePackDataInfo) ID() uint32 {
 	return IDResourcePackDataInfo
 }

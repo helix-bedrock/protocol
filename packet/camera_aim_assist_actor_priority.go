@@ -10,6 +10,7 @@ type CameraAimAssistActorPriority struct {
 	PriorityData []protocol.CameraAimAssistActorPriorityData
 }
 
+// ID returns the packet's ID.
 func (*CameraAimAssistActorPriority) ID() uint32 {
 	return IDCameraAimAssistActorPriority
 }

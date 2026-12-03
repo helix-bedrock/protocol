@@ -35,6 +35,7 @@ type PhotoTransfer struct {
 	NewPhotoName string
 }
 
+// ID returns the packet's ID.
 func (*PhotoTransfer) ID() uint32 {
 	return IDPhotoTransfer
 }

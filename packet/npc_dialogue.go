@@ -24,6 +24,7 @@ type NPCDialogue struct {
 	ActionJSON string
 }
 
+// ID returns the packet's ID.
 func (*NPCDialogue) ID() uint32 {
 	return IDNPCDialogue
 }

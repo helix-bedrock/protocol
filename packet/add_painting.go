@@ -25,6 +25,7 @@ type AddPainting struct {
 	Title string
 }
 
+// ID returns the packet's ID.
 func (*AddPainting) ID() uint32 {
 	return IDAddPainting
 }

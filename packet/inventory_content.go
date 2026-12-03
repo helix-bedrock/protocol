@@ -22,6 +22,7 @@ type InventoryContent struct {
 	StorageItem protocol.ItemInstance
 }
 
+// ID returns the packet's ID.
 func (*InventoryContent) ID() uint32 {
 	return IDInventoryContent
 }

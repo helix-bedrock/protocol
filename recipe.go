@@ -104,7 +104,7 @@ type ShapelessRecipe struct {
 	// - blast_furnace
 	// - smoker
 	// - campfire
-	Block string
+	Block             string
 	Priority          int32
 	UnlockRequirement Optional[RecipeUnlockRequirement]
 	// RecipeNetworkID is a unique ID used to identify the recipe over network. Each recipe must have a unique
@@ -146,7 +146,7 @@ type ShapedRecipe struct {
 	UUID uuid.UUID
 	// Block is the block name that is required to craft the output of the recipe. The block is not prefixed
 	// with 'minecraft:', so it will look like 'crafting_table' as an example.
-	Block string
+	Block    string
 	Priority int32
 	// AssumeSymmetry specifies if the recipe is symmetrical. If this is set to true, the recipe will be
 	// mirrored along the diagonal axis. This means that the recipe will be the same if rotated 180 degrees.

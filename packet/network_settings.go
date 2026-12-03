@@ -31,6 +31,7 @@ type NetworkSettings struct {
 	ClientThrottleScalar float32
 }
 
+// ID returns the packet's ID.
 func (*NetworkSettings) ID() uint32 {
 	return IDNetworkSettings
 }

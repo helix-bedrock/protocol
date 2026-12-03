@@ -8,6 +8,7 @@ type ServerboundRegisterAudioContent struct {
 	Registrations []protocol.AudioContentRegistration
 }
 
+// ID returns the packet's ID.
 func (*ServerboundRegisterAudioContent) ID() uint32 {
 	return IDServerboundRegisterAudioContent
 }

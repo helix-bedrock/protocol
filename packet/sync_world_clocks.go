@@ -22,6 +22,7 @@ type SyncWorldClocks struct {
 	RemoveTimeMarkerIDs []uint64
 }
 
+// ID returns the packet's ID.
 func (*SyncWorldClocks) ID() uint32 {
 	return IDSyncWorldClocks
 }

@@ -16,6 +16,7 @@ type SubClientLogin struct {
 	ConnectionRequest []byte
 }
 
+// ID returns the packet's ID.
 func (*SubClientLogin) ID() uint32 {
 	return IDSubClientLogin
 }

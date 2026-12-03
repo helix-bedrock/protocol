@@ -129,7 +129,7 @@ type StartGame struct {
 	RainLevel float32
 	// LightningLevel is the level specifying the intensity of the thunder. This may actually be set
 	// independently from the RainLevel, meaning dark clouds can be produced without rain.
-	LightningLevel float32
+	LightningLevel                 float32
 	ConfirmedPlatformLockedContent bool
 	// MultiPlayerGame specifies if the world is a multi-player game. This should always be set to true for
 	// servers.
@@ -226,7 +226,7 @@ type StartGame struct {
 	TemplateContentIdentity string
 	// Trial specifies if the world was a trial world, meaning features are limited and there is a time limit
 	// on the world.
-	Trial bool
+	Trial                  bool
 	PlayerMovementSettings protocol.PlayerMovementSettings
 	// Time is the total time that has elapsed since the start of the world.
 	Time int64
@@ -279,6 +279,7 @@ type StartGame struct {
 	OwnerID string
 }
 
+// ID returns the packet's ID.
 func (*StartGame) ID() uint32 {
 	return IDStartGame
 }

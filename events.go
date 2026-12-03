@@ -254,11 +254,11 @@ func (a *AchievementAwardedEvent) Marshal(r IO) {
 
 // EntityInteractEvent is the event data sent for entity interactions.
 type EntityInteractEvent struct {
-	InteractedEntityID int64
-	InteractionType uint8
+	InteractedEntityID    int64
+	InteractionType       uint8
 	InteractionEntityType int32
-	EntityVariant int32
-	EntityColour uint8
+	EntityVariant         int32
+	EntityColour          uint8
 }
 
 func (e *EntityInteractEvent) Marshal(r IO) {
@@ -281,7 +281,7 @@ func (p *PortalBuiltEvent) Marshal(r IO) {
 // PortalUsedEvent is the event data sent when a portal is used.
 type PortalUsedEvent struct {
 	FromDimensionID int32
-	ToDimensionID int32
+	ToDimensionID   int32
 }
 
 func (p *PortalUsedEvent) Marshal(r IO) {
@@ -293,8 +293,8 @@ func (p *PortalUsedEvent) Marshal(r IO) {
 type MobKilledEvent struct {
 	KillerEntityUniqueID int64
 	VictimEntityUniqueID int64
-	KillerEntityType int32
-	EntityDamageCause int32
+	KillerEntityType     int32
+	EntityDamageCause    int32
 	// VillagerTradeTier -1 if not a trading actor.
 	VillagerTradeTier int32
 	// VillagerDisplayName Empty if not a trading actor.
@@ -312,8 +312,8 @@ func (m *MobKilledEvent) Marshal(r IO) {
 
 // CauldronUsedEvent is the event data sent when a cauldron is used.
 type CauldronUsedEvent struct {
-	Colour uint32
-	PotionID int16
+	Colour    uint32
+	PotionID  int16
 	FillLevel int16
 }
 
@@ -325,10 +325,10 @@ func (c *CauldronUsedEvent) Marshal(r IO) {
 
 // PlayerDiedEvent is the event data sent when a player dies.
 type PlayerDiedEvent struct {
-	AttackerEntityID int32
-	AttackerVariant int32
+	AttackerEntityID  int32
+	AttackerVariant   int32
 	EntityDamageCause int32
-	InRaid bool
+	InRaid            bool
 }
 
 func (p *PlayerDiedEvent) Marshal(r IO) {
@@ -340,8 +340,8 @@ func (p *PlayerDiedEvent) Marshal(r IO) {
 
 // BossKilledEvent is the event data sent when a boss dies.
 type BossKilledEvent struct {
-	BossEntityUniqueID int64
-	PlayerPartySize int32
+	BossEntityUniqueID    int64
+	PlayerPartySize       int32
 	InteractionEntityType int32
 }
 
@@ -354,10 +354,10 @@ func (b *BossKilledEvent) Marshal(r IO) {
 // AgentCommandEvent is an event used in Education Edition.
 type AgentCommandEvent struct {
 	AgentResult int32
-	DataValue int32
-	Command string
-	DataKey string
-	Output string
+	DataValue   int32
+	Command     string
+	DataKey     string
+	Output      string
 }
 
 func (a *AgentCommandEvent) Marshal(r IO) {
@@ -383,7 +383,7 @@ type SlashCommandExecutedEvent struct {
 	SuccessCount int32
 	// MessageCount indicates the amount of OutputMessages present.
 	MessageCount int32
-	CommandName string
+	CommandName  string
 	// OutputMessages is a list of messages joint with ;.
 	OutputMessages string
 }
@@ -403,8 +403,8 @@ func (f *FishBucketedEvent) Marshal(r IO) {}
 // MobBornEvent is the event data sent when a mob is born.
 type MobBornEvent struct {
 	EntityType int32
-	Variant int32
-	Colour uint8
+	Variant    int32
+	Colour     uint8
 }
 
 func (m *MobBornEvent) Marshal(r IO) {
@@ -421,7 +421,7 @@ func (p *PetDiedEvent) Marshal(r IO) {}
 // CauldronInteractEvent is the event data sent when a cauldron is interacted with.
 type CauldronInteractEvent struct {
 	BlockInteractionType uint8
-	ItemID int16
+	ItemID               int16
 }
 
 func (c *CauldronInteractEvent) Marshal(r IO) {
@@ -432,7 +432,7 @@ func (c *CauldronInteractEvent) Marshal(r IO) {
 // ComposterInteractEvent is the event data sent when a composter is interacted with.
 type ComposterInteractEvent struct {
 	BlockInteractionType uint8
-	ItemID int16
+	ItemID               int16
 }
 
 func (c *ComposterInteractEvent) Marshal(r IO) {
@@ -461,8 +461,8 @@ func (e *EntityDefinitionTriggerEvent) Marshal(r IO) {
 // RaidUpdateEvent is an event used to update a raids progress client side.
 type RaidUpdateEvent struct {
 	CurrentRaidWave int32
-	TotalRaidWaves int32
-	WonRaid bool
+	TotalRaidWaves  int32
+	WonRaid         bool
 }
 
 func (ra *RaidUpdateEvent) Marshal(r IO) {
@@ -497,7 +497,7 @@ func (t *TargetBlockHitEvent) Marshal(r IO) {
 
 // PiglinBarterEvent is called when a player drops gold ingots to a piglin to initiate a trade for an item.
 type PiglinBarterEvent struct {
-	ItemID int32
+	ItemID                      int32
 	WasTargetingBarteringPlayer bool
 }
 
@@ -538,7 +538,7 @@ func (c *CodeBuilderRuntimeActionEvent) Marshal(r IO) {
 // CodeBuilderScoreboardEvent is an event sent by the server when a code builder scoreboard is updated.
 type CodeBuilderScoreboardEvent struct {
 	ObjectiveName string
-	Score int32
+	Score         int32
 }
 
 func (c *CodeBuilderScoreboardEvent) Marshal(r IO) {

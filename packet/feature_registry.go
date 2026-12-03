@@ -12,6 +12,7 @@ type FeatureRegistry struct {
 	Features []protocol.GenerationFeature
 }
 
+// ID returns the packet's ID.
 func (pk *FeatureRegistry) ID() uint32 {
 	return IDFeatureRegistry
 }

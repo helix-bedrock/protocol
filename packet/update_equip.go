@@ -26,6 +26,7 @@ type UpdateEquip struct {
 	SerialisedInventoryData []byte
 }
 
+// ID returns the packet's ID.
 func (*UpdateEquip) ID() uint32 {
 	return IDUpdateEquip
 }

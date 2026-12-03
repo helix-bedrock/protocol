@@ -12,6 +12,7 @@ type SetHealth struct {
 	Health int32
 }
 
+// ID returns the packet's ID.
 func (*SetHealth) ID() uint32 {
 	return IDSetHealth
 }

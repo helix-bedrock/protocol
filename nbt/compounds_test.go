@@ -2,6 +2,7 @@ package nbt
 
 import (
 	"bytes"
+	"errors"
 	"io"
 	"strings"
 	"testing"
@@ -60,7 +61,7 @@ func TestCompoundReader(t *testing.T) {
 		}
 		off += len(c)
 	}
-	if _, err := r.Next(); err != io.EOF {
+	if _, err := r.Next(); !errors.Is(err, io.EOF) {
 		t.Fatalf("want EOF, got %v", err)
 	}
 	if _, err := NewCompoundReader(bytes.NewReader(all[:50]), 50, LittleEndian).Next(); err == nil {

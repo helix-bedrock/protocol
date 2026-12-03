@@ -51,6 +51,7 @@ type MovePlayer struct {
 	Tick uint64
 }
 
+// ID returns the packet's ID.
 func (*MovePlayer) ID() uint32 {
 	return IDMovePlayer
 }

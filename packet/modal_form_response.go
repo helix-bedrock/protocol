@@ -24,6 +24,7 @@ type ModalFormResponse struct {
 	CancelReason protocol.Optional[uint8]
 }
 
+// ID returns the packet's ID.
 func (*ModalFormResponse) ID() uint32 {
 	return IDModalFormResponse
 }

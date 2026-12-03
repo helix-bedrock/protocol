@@ -26,6 +26,7 @@ type StructureTemplateDataResponse struct {
 	StructureTemplate map[string]any
 }
 
+// ID returns the packet's ID.
 func (pk *StructureTemplateDataResponse) ID() uint32 {
 	return IDStructureTemplateDataResponse
 }

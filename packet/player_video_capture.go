@@ -39,6 +39,7 @@ func NewVideoCaptureStart() VideoCaptureAction {
 	return VideoCaptureAction{Action: PlayerVideoCaptureActionStart, FrameRate: 30, FilePrefix: "Frame_"}
 }
 
+// ID returns the packet's ID.
 func (*PlayerVideoCapture) ID() uint32 {
 	return IDPlayerVideoCapture
 }

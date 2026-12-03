@@ -21,6 +21,7 @@ type SetActorData struct {
 	Tick uint64
 }
 
+// ID returns the packet's ID.
 func (*SetActorData) ID() uint32 {
 	return IDSetActorData
 }

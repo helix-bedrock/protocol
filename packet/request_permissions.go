@@ -17,6 +17,7 @@ type RequestPermissions struct {
 	RequestedPermissions uint16
 }
 
+// ID returns the packet's ID.
 func (*RequestPermissions) ID() uint32 {
 	return IDRequestPermissions
 }

@@ -18,6 +18,7 @@ type UpdatePlayerGameType struct {
 	Tick uint64
 }
 
+// ID returns the packet's ID.
 func (*UpdatePlayerGameType) ID() uint32 {
 	return IDUpdatePlayerGameType
 }

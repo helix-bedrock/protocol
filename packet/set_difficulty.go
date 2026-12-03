@@ -11,6 +11,7 @@ type SetDifficulty struct {
 	Difficulty uint32
 }
 
+// ID returns the packet's ID.
 func (*SetDifficulty) ID() uint32 {
 	return IDSetDifficulty
 }

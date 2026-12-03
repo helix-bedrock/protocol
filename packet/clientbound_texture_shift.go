@@ -32,6 +32,7 @@ type ClientBoundTextureShift struct {
 	Enabled bool
 }
 
+// ID returns the packet's ID.
 func (*ClientBoundTextureShift) ID() uint32 {
 	return IDClientBoundTextureShift
 }

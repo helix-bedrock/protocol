@@ -11,6 +11,7 @@ type RequestNetworkSettings struct {
 	ClientProtocol int32
 }
 
+// ID returns the packet's ID.
 func (pk *RequestNetworkSettings) ID() uint32 {
 	return IDRequestNetworkSettings
 }

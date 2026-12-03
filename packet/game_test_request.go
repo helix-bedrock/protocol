@@ -10,6 +10,7 @@ const (
 	GameTestRequestRotation360
 )
 
+// GameTestRequest asks the server to run game tests.
 type GameTestRequest struct {
 	// Name represents the name of the test.
 	Name string
@@ -20,11 +21,12 @@ type GameTestRequest struct {
 	// Position is the position at which the test will be performed.
 	Position protocol.BlockPos
 	// StopOnError indicates whether the test should immediately stop when an error is encountered.
-	StopOnError bool
-	TestsPerRow int32
+	StopOnError      bool
+	TestsPerRow      int32
 	MaxTestsPerBatch int32
 }
 
+// ID returns the packet's ID.
 func (pk *GameTestRequest) ID() uint32 {
 	return IDGameTestRequest
 }

@@ -46,6 +46,7 @@ type BookEdit struct {
 	XUID string
 }
 
+// ID returns the packet's ID.
 func (*BookEdit) ID() uint32 {
 	return IDBookEdit
 }

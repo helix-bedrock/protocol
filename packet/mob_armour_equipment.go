@@ -25,6 +25,7 @@ type MobArmourEquipment struct {
 	Body protocol.ItemInstance
 }
 
+// ID returns the packet's ID.
 func (*MobArmourEquipment) ID() uint32 {
 	return IDMobArmourEquipment
 }

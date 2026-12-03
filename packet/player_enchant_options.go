@@ -16,6 +16,7 @@ type PlayerEnchantOptions struct {
 	Options []protocol.EnchantmentOption
 }
 
+// ID returns the packet's ID.
 func (*PlayerEnchantOptions) ID() uint32 {
 	return IDPlayerEnchantOptions
 }

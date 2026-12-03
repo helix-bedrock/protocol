@@ -19,6 +19,7 @@ type ContainerClose struct {
 	ServerSide bool
 }
 
+// ID returns the packet's ID.
 func (*ContainerClose) ID() uint32 {
 	return IDContainerClose
 }

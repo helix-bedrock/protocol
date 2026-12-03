@@ -35,6 +35,7 @@ type ChangeDimension struct {
 	LoadingScreenID protocol.Optional[uint32]
 }
 
+// ID returns the packet's ID.
 func (*ChangeDimension) ID() uint32 {
 	return IDChangeDimension
 }

@@ -12,6 +12,7 @@ type UpdateSubChunkBlocks struct {
 	Extra []protocol.BlockChangeEntry
 }
 
+// ID returns the packet's ID.
 func (*UpdateSubChunkBlocks) ID() uint32 {
 	return IDUpdateSubChunkBlocks
 }

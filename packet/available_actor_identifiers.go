@@ -12,6 +12,7 @@ type AvailableActorIdentifiers struct {
 	SerialisedEntityIdentifiers []byte
 }
 
+// ID returns the packet's ID.
 func (*AvailableActorIdentifiers) ID() uint32 {
 	return IDAvailableActorIdentifiers
 }

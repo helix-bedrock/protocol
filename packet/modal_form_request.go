@@ -15,6 +15,7 @@ type ModalFormRequest struct {
 	FormData []byte
 }
 
+// ID returns the packet's ID.
 func (*ModalFormRequest) ID() uint32 {
 	return IDModalFormRequest
 }

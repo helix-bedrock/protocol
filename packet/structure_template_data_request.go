@@ -25,6 +25,7 @@ type StructureTemplateDataRequest struct {
 	RequestType byte
 }
 
+// ID returns the packet's ID.
 func (pk *StructureTemplateDataRequest) ID() uint32 {
 	return IDStructureTemplateDataRequest
 }

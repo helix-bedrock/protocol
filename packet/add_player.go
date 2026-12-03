@@ -66,6 +66,7 @@ type AddPlayer struct {
 	BuildPlatform int32
 }
 
+// ID returns the packet's ID.
 func (*AddPlayer) ID() uint32 {
 	return IDAddPlayer
 }

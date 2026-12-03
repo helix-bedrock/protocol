@@ -15,6 +15,7 @@ type TrimData struct {
 	Materials []protocol.TrimMaterial
 }
 
+// ID returns the packet's ID.
 func (*TrimData) ID() uint32 {
 	return IDTrimData
 }

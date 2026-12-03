@@ -14,6 +14,7 @@ type VoxelShapes struct {
 	CustomShapeCount uint16
 }
 
+// ID returns the packet's ID.
 func (*VoxelShapes) ID() uint32 {
 	return IDVoxelShapes
 }

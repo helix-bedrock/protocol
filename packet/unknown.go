@@ -16,6 +16,7 @@ type Unknown struct {
 	Payload []byte
 }
 
+// ID returns the packet's ID.
 func (pk *Unknown) ID() uint32 {
 	return pk.PacketID
 }

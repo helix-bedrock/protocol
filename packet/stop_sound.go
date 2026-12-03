@@ -17,6 +17,7 @@ type StopSound struct {
 	StopMusicLegacy bool
 }
 
+// ID returns the packet's ID.
 func (*StopSound) ID() uint32 {
 	return IDStopSound
 }

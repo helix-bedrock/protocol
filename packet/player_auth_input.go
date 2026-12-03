@@ -174,6 +174,7 @@ func (pk *PlayerAuthInput) Reset() {
 	pk.InputData, pk.BlockActions = flags, actions
 }
 
+// ID returns the packet's ID.
 func (pk *PlayerAuthInput) ID() uint32 {
 	return IDPlayerAuthInput
 }

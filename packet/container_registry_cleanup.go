@@ -12,6 +12,7 @@ type ContainerRegistryCleanup struct {
 	RemovedContainers []protocol.FullContainerName
 }
 
+// ID returns the packet's ID.
 func (*ContainerRegistryCleanup) ID() uint32 {
 	return IDContainerRegistryCleanup
 }

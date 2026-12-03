@@ -17,6 +17,7 @@ type Login struct {
 	ConnectionRequest []byte
 }
 
+// ID returns the packet's ID.
 func (*Login) ID() uint32 {
 	return IDLogin
 }

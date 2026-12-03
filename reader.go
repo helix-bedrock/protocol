@@ -78,6 +78,7 @@ func (r *Reader) Bool(x *bool) {
 // errStringTooLong is an error set if a string decoded using the String method has a length that is too long.
 var errStringTooLong = errors.New("string length overflows a 32-bit integer")
 
+// StringUTF reads a string prefixed with its length as an int16.
 func (r *Reader) StringUTF(x *string) {
 	var length int16
 	r.Int16(&length)

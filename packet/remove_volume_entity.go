@@ -7,9 +7,10 @@ import (
 // RemoveVolumeEntity indicates a volume entity to be removed from server to client.
 type RemoveVolumeEntity struct {
 	EntityRuntimeID uint32
-	Dimension int32
+	Dimension       int32
 }
 
+// ID returns the packet's ID.
 func (*RemoveVolumeEntity) ID() uint32 {
 	return IDRemoveVolumeEntity
 }

@@ -18,6 +18,7 @@ type ServerSettingsResponse struct {
 	FormData []byte
 }
 
+// ID returns the packet's ID.
 func (*ServerSettingsResponse) ID() uint32 {
 	return IDServerSettingsResponse
 }

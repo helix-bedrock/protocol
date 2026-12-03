@@ -25,6 +25,7 @@ type LabTable struct {
 	ReactionType byte
 }
 
+// ID returns the packet's ID.
 func (*LabTable) ID() uint32 {
 	return IDLabTable
 }

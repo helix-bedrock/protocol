@@ -13,6 +13,7 @@ type ChunkRadiusUpdated struct {
 	ChunkRadius int32
 }
 
+// ID returns the packet's ID.
 func (*ChunkRadiusUpdated) ID() uint32 {
 	return IDChunkRadiusUpdated
 }

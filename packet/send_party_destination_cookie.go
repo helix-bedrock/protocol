@@ -18,6 +18,7 @@ type SendPartyDestinationCookie struct {
 	DestinationName string
 }
 
+// ID returns the packet's ID.
 func (*SendPartyDestinationCookie) ID() uint32 {
 	return IDSendPartyDestinationCookie
 }

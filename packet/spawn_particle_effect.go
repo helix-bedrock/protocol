@@ -28,6 +28,7 @@ type SpawnParticleEffect struct {
 	MoLangVariables protocol.Optional[[]byte]
 }
 
+// ID returns the packet's ID.
 func (*SpawnParticleEffect) ID() uint32 {
 	return IDSpawnParticleEffect
 }

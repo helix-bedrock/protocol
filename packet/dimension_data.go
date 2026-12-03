@@ -12,6 +12,7 @@ type DimensionData struct {
 	Definitions []protocol.DimensionDefinition
 }
 
+// ID returns the packet's ID.
 func (*DimensionData) ID() uint32 {
 	return IDDimensionData
 }

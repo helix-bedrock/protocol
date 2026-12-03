@@ -11,6 +11,7 @@ type ToastRequest struct {
 	Message string
 }
 
+// ID returns the packet's ID.
 func (*ToastRequest) ID() uint32 {
 	return IDToastRequest
 }

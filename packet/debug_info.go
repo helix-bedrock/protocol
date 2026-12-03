@@ -13,6 +13,7 @@ type DebugInfo struct {
 	Data []byte
 }
 
+// ID returns the packet's ID.
 func (*DebugInfo) ID() uint32 {
 	return IDDebugInfo
 }

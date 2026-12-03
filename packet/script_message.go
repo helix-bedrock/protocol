@@ -14,6 +14,7 @@ type ScriptMessage struct {
 	Data []byte
 }
 
+// ID returns the packet's ID.
 func (pk *ScriptMessage) ID() uint32 {
 	return IDScriptMessage
 }

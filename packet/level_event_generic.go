@@ -83,6 +83,7 @@ type LevelEventGeneric struct {
 	SerialisedEventData []byte
 }
 
+// ID returns the packet's ID.
 func (pk *LevelEventGeneric) ID() uint32 {
 	return IDLevelEventGeneric
 }

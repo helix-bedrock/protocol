@@ -21,6 +21,7 @@ type SetPlayerFurnaceOptions struct {
 	FurnaceOptions protocol.FurnaceOptions
 }
 
+// ID returns the packet's ID.
 func (*SetPlayerFurnaceOptions) ID() uint32 {
 	return IDSetPlayerFurnaceOptions
 }

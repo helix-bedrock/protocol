@@ -11,6 +11,7 @@ type SetPassengerOfBlock struct {
 	PassengerOfBlock protocol.Optional[protocol.PassengerOfBlockData]
 }
 
+// ID returns the packet's ID.
 func (*SetPassengerOfBlock) ID() uint32 {
 	return IDSetPassengerOfBlock
 }

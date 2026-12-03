@@ -23,6 +23,7 @@ type SetPlayerGameType struct {
 	GameType int32
 }
 
+// ID returns the packet's ID.
 func (*SetPlayerGameType) ID() uint32 {
 	return IDSetPlayerGameType
 }

@@ -20,6 +20,7 @@ type ServerBoundDataDrivenScreenClosed struct {
 	CloseReason string
 }
 
+// ID returns the packet's ID.
 func (*ServerBoundDataDrivenScreenClosed) ID() uint32 {
 	return IDServerBoundDataDrivenScreenClosed
 }

@@ -24,7 +24,7 @@ type TexturePackInfo struct {
 	Size uint64
 	// ContentKey is the key used to decrypt the behaviour pack if it is encrypted. This is generally the case
 	// for marketplace texture packs.
-	ContentKey string
+	ContentKey  string
 	SubPackName string
 	// ContentIdentity is another UUID for the resource pack, and is generally set for marketplace texture
 	// packs. It is also required for client-side validations when the resource pack is encrypted.
@@ -64,7 +64,7 @@ type StackResourcePack struct {
 	// Version is the version of the resource pack. The client will cache resource packs sent by the server as
 	// long as they carry the same version. Sending a resource pack with a different version than previously
 	// will force the client to re-download it.
-	Version string
+	Version     string
 	SubPackName string
 }
 

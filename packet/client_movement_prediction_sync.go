@@ -40,6 +40,7 @@ type ClientMovementPredictionSync struct {
 	Flying bool
 }
 
+// ID returns the packet's ID.
 func (*ClientMovementPredictionSync) ID() uint32 {
 	return IDClientMovementPredictionSync
 }

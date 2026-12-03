@@ -7,6 +7,7 @@ import (
 // RefreshEntitlements is sent by the client to the server to refresh the entitlements of the player.
 type RefreshEntitlements struct{}
 
+// ID returns the packet's ID.
 func (*RefreshEntitlements) ID() uint32 {
 	return IDRefreshEntitlements
 }

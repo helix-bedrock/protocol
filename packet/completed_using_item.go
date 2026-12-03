@@ -35,6 +35,7 @@ type CompletedUsingItem struct {
 	UseMethod int32
 }
 
+// ID returns the packet's ID.
 func (*CompletedUsingItem) ID() uint32 {
 	return IDCompletedUsingItem
 }

@@ -12,6 +12,7 @@ type SetLastHurtBy struct {
 	EntityType int32
 }
 
+// ID returns the packet's ID.
 func (*SetLastHurtBy) ID() uint32 {
 	return IDSetLastHurtBy
 }

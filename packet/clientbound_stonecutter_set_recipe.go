@@ -13,6 +13,7 @@ type ClientboundStonecutterSetRecipe struct {
 	RecipeIndex int32
 }
 
+// ID returns the packet's ID.
 func (*ClientboundStonecutterSetRecipe) ID() uint32 {
 	return IDClientboundStonecutterSetRecipe
 }

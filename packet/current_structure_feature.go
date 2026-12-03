@@ -12,6 +12,7 @@ type CurrentStructureFeature struct {
 	CurrentFeature string
 }
 
+// ID returns the packet's ID.
 func (*CurrentStructureFeature) ID() uint32 {
 	return IDCurrentStructureFeature
 }

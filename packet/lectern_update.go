@@ -16,6 +16,7 @@ type LecternUpdate struct {
 	Position protocol.BlockPos
 }
 
+// ID returns the packet's ID.
 func (*LecternUpdate) ID() uint32 {
 	return IDLecternUpdate
 }

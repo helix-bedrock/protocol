@@ -40,6 +40,7 @@ type AvailableCommands struct {
 	Constraints []protocol.CommandEnumConstraint
 }
 
+// ID returns the packet's ID.
 func (*AvailableCommands) ID() uint32 {
 	return IDAvailableCommands
 }

@@ -24,6 +24,7 @@ type PlayerLocation struct {
 	Position mgl32.Vec3
 }
 
+// ID returns the packet's ID.
 func (*PlayerLocation) ID() uint32 {
 	return IDPlayerLocation
 }

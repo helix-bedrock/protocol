@@ -32,6 +32,7 @@ type CorrectPlayerMovePrediction struct {
 	Tick uint64
 }
 
+// ID returns the packet's ID.
 func (*CorrectPlayerMovePrediction) ID() uint32 {
 	return IDCorrectPlayerMovePrediction
 }

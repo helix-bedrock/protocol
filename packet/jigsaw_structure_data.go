@@ -12,6 +12,7 @@ type JigsawStructureData struct {
 	StructureData map[string]any
 }
 
+// ID returns the packet's ID.
 func (*JigsawStructureData) ID() uint32 {
 	return IDJigsawStructureData
 }

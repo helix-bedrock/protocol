@@ -21,6 +21,7 @@ type CommandRequest struct {
 	Version string
 }
 
+// ID returns the packet's ID.
 func (*CommandRequest) ID() uint32 {
 	return IDCommandRequest
 }

@@ -13,6 +13,7 @@ type RemoveActor struct {
 	EntityUniqueID int64
 }
 
+// ID returns the packet's ID.
 func (*RemoveActor) ID() uint32 {
 	return IDRemoveActor
 }

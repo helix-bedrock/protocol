@@ -10,6 +10,7 @@ type CameraSpline struct {
 	Splines []protocol.CameraSplineDefinition
 }
 
+// ID returns the packet's ID.
 func (*CameraSpline) ID() uint32 {
 	return IDCameraSpline
 }

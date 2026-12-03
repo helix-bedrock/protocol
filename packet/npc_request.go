@@ -32,6 +32,7 @@ type NPCRequest struct {
 	SceneName string
 }
 
+// ID returns the packet's ID.
 func (*NPCRequest) ID() uint32 {
 	return IDNPCRequest
 }

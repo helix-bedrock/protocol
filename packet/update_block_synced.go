@@ -35,6 +35,7 @@ type UpdateBlockSynced struct {
 	TransitionType uint64
 }
 
+// ID returns the packet's ID.
 func (*UpdateBlockSynced) ID() uint32 {
 	return IDUpdateBlockSynced
 }

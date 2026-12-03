@@ -68,6 +68,7 @@ type BossEvent struct {
 	Overlay uint8
 }
 
+// ID returns the packet's ID.
 func (*BossEvent) ID() uint32 {
 	return IDBossEvent
 }

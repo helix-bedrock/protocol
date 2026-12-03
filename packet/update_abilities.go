@@ -11,6 +11,7 @@ type UpdateAbilities struct {
 	AbilityData protocol.AbilityData
 }
 
+// ID returns the packet's ID.
 func (*UpdateAbilities) ID() uint32 {
 	return IDUpdateAbilities
 }

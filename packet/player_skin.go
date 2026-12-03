@@ -21,6 +21,7 @@ type PlayerSkin struct {
 	OldSkinName string
 }
 
+// ID returns the packet's ID.
 func (*PlayerSkin) ID() uint32 {
 	return IDPlayerSkin
 }

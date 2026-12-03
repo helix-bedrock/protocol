@@ -29,6 +29,7 @@ type PlayerUpdateEntityOverrides struct {
 	FloatValue float32
 }
 
+// ID returns the packet's ID.
 func (*PlayerUpdateEntityOverrides) ID() uint32 {
 	return IDPlayerUpdateEntityOverrides
 }

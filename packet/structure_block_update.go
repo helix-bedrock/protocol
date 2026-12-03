@@ -57,6 +57,7 @@ type StructureBlockUpdate struct {
 	Waterlogged bool
 }
 
+// ID returns the packet's ID.
 func (*StructureBlockUpdate) ID() uint32 {
 	return IDStructureBlockUpdate
 }

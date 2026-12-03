@@ -25,6 +25,7 @@ type ClientboundMatchmakingState struct {
 	Options protocol.Optional[protocol.MatchmakingStateOptions]
 }
 
+// ID returns the packet's ID.
 func (*ClientboundMatchmakingState) ID() uint32 {
 	return IDClientboundMatchmakingState
 }

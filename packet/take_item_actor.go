@@ -15,6 +15,7 @@ type TakeItemActor struct {
 	TakerEntityRuntimeID uint64
 }
 
+// ID returns the packet's ID.
 func (*TakeItemActor) ID() uint32 {
 	return IDTakeItemActor
 }

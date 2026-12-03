@@ -21,6 +21,7 @@ type ResourcePackChunkData struct {
 	Data []byte
 }
 
+// ID returns the packet's ID.
 func (*ResourcePackChunkData) ID() uint32 {
 	return IDResourcePackChunkData
 }

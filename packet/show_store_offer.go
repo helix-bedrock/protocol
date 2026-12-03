@@ -25,6 +25,7 @@ type ShowStoreOffer struct {
 	Type byte
 }
 
+// ID returns the packet's ID.
 func (*ShowStoreOffer) ID() uint32 {
 	return IDShowStoreOffer
 }

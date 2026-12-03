@@ -15,6 +15,7 @@ type EditorNetwork struct {
 	RawVariantData string
 }
 
+// ID returns the packet's ID.
 func (*EditorNetwork) ID() uint32 {
 	return IDEditorNetwork
 }

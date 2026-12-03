@@ -8,6 +8,7 @@ type EducationResourceURI struct {
 	Resource protocol.EducationSharedResourceURI
 }
 
+// ID returns the packet's ID.
 func (*EducationResourceURI) ID() uint32 {
 	return IDEducationResourceURI
 }

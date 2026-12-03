@@ -19,6 +19,7 @@ type PlayerArmourDamage struct {
 	List []protocol.PlayerArmourDamageEntry
 }
 
+// ID returns the packet's ID.
 func (pk *PlayerArmourDamage) ID() uint32 {
 	return IDPlayerArmourDamage
 }

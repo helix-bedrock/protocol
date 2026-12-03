@@ -9,6 +9,7 @@ type PartyChanged struct {
 	PartyInfo protocol.Optional[PartyInfo]
 }
 
+// ID returns the packet's ID.
 func (*PartyChanged) ID() uint32 {
 	return IDPartyChanged
 }

@@ -27,6 +27,7 @@ type Respawn struct {
 	EntityRuntimeID uint64
 }
 
+// ID returns the packet's ID.
 func (*Respawn) ID() uint32 {
 	return IDRespawn
 }

@@ -21,6 +21,7 @@ type LessonProgress struct {
 	Score int32
 }
 
+// ID returns the packet's ID.
 func (*LessonProgress) ID() uint32 {
 	return IDLessonProgress
 }

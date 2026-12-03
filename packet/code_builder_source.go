@@ -38,6 +38,7 @@ type CodeBuilderSource struct {
 	CodeStatus byte
 }
 
+// ID returns the packet's ID.
 func (pk *CodeBuilderSource) ID() uint32 {
 	return IDCodeBuilderSource
 }

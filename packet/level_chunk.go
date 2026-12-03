@@ -37,6 +37,7 @@ type LevelChunk struct {
 	ClientBiomeUpdate bool
 }
 
+// ID returns the packet's ID.
 func (*LevelChunk) ID() uint32 {
 	return IDLevelChunk
 }

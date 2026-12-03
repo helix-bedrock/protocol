@@ -36,6 +36,7 @@ type AgentAction struct {
 	Response []byte
 }
 
+// ID returns the packet's ID.
 func (*AgentAction) ID() uint32 {
 	return IDAgentAction
 }

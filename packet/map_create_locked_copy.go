@@ -15,6 +15,7 @@ type MapCreateLockedCopy struct {
 	NewMapID int64
 }
 
+// ID returns the packet's ID.
 func (*MapCreateLockedCopy) ID() uint32 {
 	return IDMapCreateLockedCopy
 }

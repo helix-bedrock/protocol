@@ -17,6 +17,7 @@ type ActorPickRequest struct {
 	WithData bool
 }
 
+// ID returns the packet's ID.
 func (*ActorPickRequest) ID() uint32 {
 	return IDActorPickRequest
 }

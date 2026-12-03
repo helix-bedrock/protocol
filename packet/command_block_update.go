@@ -59,6 +59,7 @@ type CommandBlockUpdate struct {
 	ExecuteOnFirstTick bool
 }
 
+// ID returns the packet's ID.
 func (*CommandBlockUpdate) ID() uint32 {
 	return IDCommandBlockUpdate
 }

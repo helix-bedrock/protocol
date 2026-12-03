@@ -15,6 +15,7 @@ type GameTestResults struct {
 	Error string
 }
 
+// ID returns the packet's ID.
 func (pk *GameTestResults) ID() uint32 {
 	return IDGameTestResults
 }

@@ -34,6 +34,7 @@ type MoveActorDelta struct {
 	Ticks uint64
 }
 
+// ID returns the packet's ID.
 func (*MoveActorDelta) ID() uint32 {
 	return IDMoveActorDelta
 }

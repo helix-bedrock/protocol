@@ -13,6 +13,7 @@ type SetTime struct {
 	Time int32
 }
 
+// ID returns the packet's ID.
 func (*SetTime) ID() uint32 {
 	return IDSetTime
 }

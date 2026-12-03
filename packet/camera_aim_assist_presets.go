@@ -20,6 +20,7 @@ type CameraAimAssistPresets struct {
 	Operation byte
 }
 
+// ID returns the packet's ID.
 func (*CameraAimAssistPresets) ID() uint32 {
 	return IDCameraAimAssistPresets
 }

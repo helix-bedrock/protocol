@@ -16,6 +16,7 @@ type RequestChunkRadius struct {
 	MaxChunkRadius uint8
 }
 
+// ID returns the packet's ID.
 func (*RequestChunkRadius) ID() uint32 {
 	return IDRequestChunkRadius
 }

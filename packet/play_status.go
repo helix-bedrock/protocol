@@ -24,6 +24,7 @@ type PlayStatus struct {
 	Status int32
 }
 
+// ID returns the packet's ID.
 func (*PlayStatus) ID() uint32 {
 	return IDPlayStatus
 }

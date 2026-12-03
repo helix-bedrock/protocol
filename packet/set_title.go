@@ -44,6 +44,7 @@ type SetTitle struct {
 	FilteredMessage string
 }
 
+// ID returns the packet's ID.
 func (*SetTitle) ID() uint32 {
 	return IDSetTitle
 }

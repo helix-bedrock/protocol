@@ -15,6 +15,7 @@ type SimulationType struct {
 	SimulationType byte
 }
 
+// ID returns the packet's ID.
 func (*SimulationType) ID() uint32 {
 	return IDSimulationType
 }

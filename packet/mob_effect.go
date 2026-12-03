@@ -68,6 +68,7 @@ type MobEffect struct {
 	Ambient bool
 }
 
+// ID returns the packet's ID.
 func (*MobEffect) ID() uint32 {
 	return IDMobEffect
 }

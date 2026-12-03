@@ -15,6 +15,7 @@ type SubChunkRequest struct {
 	Position protocol.SubChunkPos
 }
 
+// ID returns the packet's ID.
 func (*SubChunkRequest) ID() uint32 {
 	return IDSubChunkRequest
 }

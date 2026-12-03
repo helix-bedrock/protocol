@@ -35,6 +35,7 @@ type SetDisplayObjective struct {
 	SortOrder int32
 }
 
+// ID returns the packet's ID.
 func (*SetDisplayObjective) ID() uint32 {
 	return IDSetDisplayObjective
 }

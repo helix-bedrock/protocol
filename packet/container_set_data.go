@@ -32,6 +32,7 @@ type ContainerSetData struct {
 	Value int32
 }
 
+// ID returns the packet's ID.
 func (*ContainerSetData) ID() uint32 {
 	return IDContainerSetData
 }

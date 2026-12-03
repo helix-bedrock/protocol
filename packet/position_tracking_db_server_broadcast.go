@@ -44,6 +44,7 @@ type PositionTrackingDBServerBroadcast struct {
 	Payload map[string]any
 }
 
+// ID returns the packet's ID.
 func (*PositionTrackingDBServerBroadcast) ID() uint32 {
 	return IDPositionTrackingDBServerBroadcast
 }

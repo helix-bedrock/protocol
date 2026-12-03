@@ -15,6 +15,7 @@ type PlayerList struct {
 	Entries []protocol.PlayerListEntry
 }
 
+// ID returns the packet's ID.
 func (*PlayerList) ID() uint32 {
 	return IDPlayerList
 }
