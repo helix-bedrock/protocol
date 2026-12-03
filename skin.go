@@ -112,17 +112,26 @@ func (x *Skin) Marshal(r IO) {
 	r.String(&x.ProfileHash)
 }
 
+// MaxSkinImageSide is the largest width or height of a skin, cape or animation image. It is far
+// above any real one and only keeps sizes from overflowing.
+const MaxSkinImageSide = 4096
+
+// imageFits reports whether data is an RGBA image of width by height.
+func imageFits(width, height uint32, data []byte) bool {
+	return width <= MaxSkinImageSide && height <= MaxSkinImageSide && uint64(width)*uint64(height)*4 == uint64(len(data))
+}
+
 // validate checks the skin and makes sure every one of its values are correct. It checks the image dimensions
 // and makes sure they match the image size of the skin, cape and the skin's animations.
 func (x Skin) validate() error {
-	if x.SkinImageHeight*x.SkinImageWidth*4 != uint32(len(x.SkinData)) {
+	if !imageFits(x.SkinImageWidth, x.SkinImageHeight, x.SkinData) {
 		return fmt.Errorf("expected size of skin is %vx%v (%v bytes total), but got %v bytes", x.SkinImageWidth, x.SkinImageHeight, x.SkinImageHeight*x.SkinImageWidth*4, len(x.SkinData))
 	}
-	if x.CapeImageHeight*x.CapeImageWidth*4 != uint32(len(x.CapeData)) {
+	if !imageFits(x.CapeImageWidth, x.CapeImageHeight, x.CapeData) {
 		return fmt.Errorf("expected size of cape is %vx%v (%v bytes total), but got %v bytes", x.CapeImageWidth, x.CapeImageHeight, x.CapeImageHeight*x.CapeImageWidth*4, len(x.CapeData))
 	}
 	for i, animation := range x.Animations {
-		if animation.ImageHeight*animation.ImageWidth*4 != uint32(len(animation.ImageData)) {
+		if !imageFits(animation.ImageWidth, animation.ImageHeight, animation.ImageData) {
 			return fmt.Errorf("expected size of animation %v is %vx%v (%v bytes total), but got %v bytes", i, animation.ImageWidth, animation.ImageHeight, animation.ImageHeight*animation.ImageWidth*4, len(animation.ImageData))
 		}
 	}

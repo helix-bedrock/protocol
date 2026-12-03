@@ -14,6 +14,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/google/uuid"
 	"github.com/helix-bedrock/protocol"
@@ -63,11 +65,21 @@ var checkOfflineUsername = regexp.MustCompile(`[ \p{L}]`).MatchString
 // end with a space."
 var checkOnlineUsername = regexp.MustCompile("[A-Za-z0-9 ]").MatchString
 
+// badNameRune reports the runes no name may have: control and formatting characters, the section
+// sign that colours text, and bytes that are not UTF-8.
+func badNameRune(r rune) bool {
+	return r == '§' || r == utf8.RuneError || unicode.IsControl(r) || unicode.Is(unicode.Cf, r) || unicode.Is(unicode.Zl, r) || unicode.Is(unicode.Zp, r)
+}
+
 // Validate validates the identity data. It returns an error if any data contained in the IdentityData is
 // invalid.
 func (data IdentityData) Validate() error {
-	if _, err := strconv.ParseInt(data.XUID, 10, 64); err != nil && len(data.XUID) != 0 {
-		return fmt.Errorf("XUID must be parseable as an int64, but got %v", data.XUID)
+	// One way to write each XUID, as it names the player's saved data.
+	if n, err := strconv.ParseUint(data.XUID, 10, 64); data.XUID != "" && (err != nil || strconv.FormatUint(n, 10) != data.XUID) {
+		return fmt.Errorf("XUID must be a plain number, but got %.32q", data.XUID)
+	}
+	if strings.ContainsFunc(data.DisplayName, badNameRune) {
+		return fmt.Errorf("DisplayName has a character no name may have: %.32q", data.DisplayName)
 	}
 	if id, err := uuid.Parse(data.Identity); err != nil || id == uuid.Nil {
 		return fmt.Errorf("UUID must be parseable as a valid UUID, but got %v", data.Identity)
@@ -537,11 +549,14 @@ type SkinAnimation struct {
 
 // checkVersion is used to check if a version is an actual valid version. It must only contain numbers and
 // dots.
-var checkVersion = regexp.MustCompile("[0-9.]").MatchString
+var checkVersion = regexp.MustCompile(`^[0-9.]{1,32}$`).MatchString
 
 // Validate validates the client data. It returns an error if any of the fields checked did not carry a valid
 // value.
 func (data ClientData) Validate() error {
+	if err := data.checkLengths(); err != nil {
+		return err
+	}
 	if data.DeviceOS <= 0 || data.DeviceOS > 15 {
 		return fmt.Errorf("DeviceOS must carry a value between 1 and 15, but got %v", data.DeviceOS)
 	}
@@ -572,13 +587,13 @@ func (data ClientData) Validate() error {
 			(u.Scheme != "https" && u.Scheme != "http") {
 			return fmt.Errorf("ServerAddress is invalid: %v", data.ServerAddress)
 		}
-	} else if _, err := net.ResolveUDPAddr("udp", data.ServerAddress); err != nil {
-		return fmt.Errorf("ServerAddress must be resolveable as a UDP address, but got %v", data.ServerAddress)
+	} else if err := checkHostPort(data.ServerAddress); err != nil {
+		return fmt.Errorf("ServerAddress must be host:port: %w", err)
 	}
-	if err := base64DecLength(data.SkinData, data.SkinImageHeight*data.SkinImageWidth*4); err != nil {
+	if err := checkImage(data.SkinData, data.SkinImageWidth, data.SkinImageHeight); err != nil {
 		return fmt.Errorf("SkinData is invalid: %w", err)
 	}
-	if err := base64DecLength(data.CapeData, data.CapeImageHeight*data.CapeImageWidth*4); err != nil {
+	if err := checkImage(data.CapeData, data.CapeImageWidth, data.CapeImageHeight); err != nil {
 		return fmt.Errorf("CapeData is invalid: %w", err)
 	}
 	for _, s := range data.PlayFabID {
@@ -587,7 +602,7 @@ func (data ClientData) Validate() error {
 		}
 	}
 	for _, anim := range data.AnimatedImageData {
-		if err := base64DecLength(anim.Image, anim.ImageHeight*anim.ImageWidth*4); err != nil {
+		if err := checkImage(anim.Image, anim.ImageWidth, anim.ImageHeight); err != nil {
 			return fmt.Errorf("invalid animated image data: %w", err)
 		}
 		if anim.Type < 0 || anim.Type > 3 {
@@ -617,6 +632,66 @@ func (data ClientData) Validate() error {
 		return fmt.Errorf("UIProfile must be between 0-2, but got %v", data.UIProfile)
 	}
 	return nil
+}
+
+// maxClientText is the longest text in client data other than the encoded skin. Real ones are far
+// shorter.
+const maxClientText = 1024
+
+// checkLengths bounds texts before any is parsed, logged or kept.
+func (data ClientData) checkLengths() error {
+	for name, s := range map[string]string{
+		"CapeId": data.CapeID, "DeviceId": string(data.DeviceID), "DeviceModel": data.DeviceModel, "GameVersion": data.GameVersion,
+		"LanguageCode": data.LanguageCode, "PlatformOfflineId": data.PlatformOfflineID, "PlatformOnlineId": data.PlatformOnlineID,
+		"PlayFabId": data.PlayFabID, "SelfSignedId": data.SelfSignedID, "ServerAddress": data.ServerAddress, "SkinId": data.SkinID,
+		"SkinColor": data.SkinColour, "ArmSize": data.ArmSize, "SkinGeometryDataEngineVersion": data.SkinGeometryVersion,
+		"ThirdPartyName": data.ThirdPartyName, "ProfileHash": data.ProfileHash,
+	} {
+		if len(s) > maxClientText {
+			return fmt.Errorf("%s is %d bytes long", name, len(s))
+		}
+	}
+	if len(data.LanguageCode) > 32 {
+		return fmt.Errorf("LanguageCode is %d bytes long", len(data.LanguageCode))
+	}
+	if len(data.AnimatedImageData) > maxClientList || len(data.PersonaPieces) > maxClientList || len(data.PieceTintColours) > maxClientList {
+		return fmt.Errorf("too many skin parts")
+	}
+	return nil
+}
+
+// maxClientList is the most animations, persona pieces or tints client data may have.
+const maxClientList = 256
+
+// maxHostLen is the longest host name DNS allows.
+const maxHostLen = 253
+
+// checkHostPort checks that addr is empty or host:port. It never looks the host up: the client
+// picks it, so a lookup would let anyone make the server query, and wait for, a DNS server of theirs.
+func checkHostPort(addr string) error {
+	if addr == "" {
+		return nil
+	}
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil {
+		return err
+	}
+	if len(host) > maxHostLen {
+		return fmt.Errorf("host is %d bytes long", len(host))
+	}
+	if _, err := strconv.ParseUint(port, 10, 16); err != nil {
+		return fmt.Errorf("port: %w", err)
+	}
+	return nil
+}
+
+// checkImage checks that the base64 data is an RGBA image of width by height, whose sides are in
+// range, so their product cannot overflow into a size that matches.
+func checkImage(data string, width, height int) error {
+	if width < 0 || height < 0 || width > protocol.MaxSkinImageSide || height > protocol.MaxSkinImageSide {
+		return fmt.Errorf("image size %dx%d is out of range", width, height)
+	}
+	return base64DecLength(data, width*height*4)
 }
 
 // base64DecLength decodes the base64 data passed and checks if its length is one of the valid lengths

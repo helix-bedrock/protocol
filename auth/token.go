@@ -166,3 +166,31 @@ func verifyRS256(key *rsa.PublicKey, signed string, sig []byte) bool {
 	sum := sha256.Sum256([]byte(signed))
 	return rsa.VerifyPKCS1v15(key, crypto.SHA256, sum[:], sig) == nil
 }
+
+// VerifySignature checks only that the service issued the token and that it has not expired: "exp",
+// then the key and signature. The audience and issue times are not checked. It is for refusing a
+// fake identity early, before the login's own Verify. Safe for use by many goroutines at once.
+func (s *Service) VerifySignature(token string) error {
+	h, payload, signed, sig, ok := split(token)
+	if !ok {
+		return ErrNotAuthenticated
+	}
+	var c claims
+	if json.Unmarshal(payload, &c) != nil {
+		return ErrNotAuthenticated
+	}
+	st := s.state.Load()
+	if st == nil || len(st.keys) == 0 {
+		s.trySetup()
+		return ErrNoKeys
+	}
+	if exp, err := c.Exp.Int64(); err != nil || s.Now().Unix() > exp {
+		return ErrExpired
+	}
+	key, known := st.keys[h.Kid]
+	if !known || h.Alg != "RS256" || !verifyRS256(key, signed, sig) {
+		s.refreshKeys()
+		return ErrNotAuthenticated
+	}
+	return nil
+}
