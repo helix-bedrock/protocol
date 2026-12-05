@@ -5,8 +5,8 @@ import (
 	"github.com/helix-bedrock/protocol"
 )
 
-// The particle types, in BDS 1.26.60's ParticleType order (its name table,, plus
-// the one value it leaves unnamed).
+// The particle types, in BDS 1.26.60's order (its name table, plus the one value it
+// leaves unnamed).
 const (
 	ParticleTypeUndefined = iota
 	ParticleTypeBubble
