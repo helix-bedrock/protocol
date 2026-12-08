@@ -68,6 +68,8 @@ type ServerJoinInformation struct {
 	StoreEntryPointInfo Optional[StoreEntryPointInfo]
 	// PresenceInfo is optional presence information.
 	PresenceInfo Optional[PresenceInfo]
+	// ManagedChat is optional information about server-managed chat.
+	ManagedChat Optional[ManagedChatJoinInfo]
 }
 
 // Marshal encodes/decodes a ServerJoinInformation.
@@ -75,4 +77,46 @@ func (x *ServerJoinInformation) Marshal(r IO) {
 	OptionalMarshaler(r, &x.GatheringJoinInfo)
 	OptionalMarshaler(r, &x.StoreEntryPointInfo)
 	OptionalMarshaler(r, &x.PresenceInfo)
+	OptionalMarshaler(r, &x.ManagedChat)
+}
+
+// ManagedChatJoinInfo holds information about server-managed chat for the server being joined.
+type ManagedChatJoinInfo struct {
+	// Enabled specifies if server-managed chat is enabled.
+	Enabled bool
+}
+
+// Marshal encodes/decodes a ManagedChatJoinInfo.
+func (x *ManagedChatJoinInfo) Marshal(r IO) {
+	r.Bool(&x.Enabled)
+}
+
+// TransferUIOptions changes the screen the client shows while it is transferred to another server. Every
+// field is optional.
+type TransferUIOptions struct {
+	// TitleText is the title of the screen.
+	TitleText Optional[string]
+	// BodyText is the body text of the screen.
+	BodyText Optional[string]
+	// TitleVisible specifies if the title is shown.
+	TitleVisible Optional[bool]
+	// BodyVisible specifies if the body text is shown.
+	BodyVisible Optional[bool]
+	// CancelButtonText is the text of the cancel button.
+	CancelButtonText Optional[string]
+	// CancelButtonVisible specifies if the cancel button is shown.
+	CancelButtonVisible Optional[bool]
+	// CancelButtonDelaySeconds is the delay, in seconds, before the cancel button is shown.
+	CancelButtonDelaySeconds Optional[float32]
+}
+
+// Marshal encodes/decodes a TransferUIOptions.
+func (x *TransferUIOptions) Marshal(r IO) {
+	OptionalFunc(r, &x.TitleText, r.String)
+	OptionalFunc(r, &x.BodyText, r.String)
+	OptionalFunc(r, &x.TitleVisible, r.Bool)
+	OptionalFunc(r, &x.BodyVisible, r.Bool)
+	OptionalFunc(r, &x.CancelButtonText, r.String)
+	OptionalFunc(r, &x.CancelButtonVisible, r.Bool)
+	OptionalFunc(r, &x.CancelButtonDelaySeconds, r.Float32)
 }

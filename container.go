@@ -68,10 +68,11 @@ const (
 	ContainerRecipeFood
 	ContainerRecipeBlocks
 	ContainerRecipeFurnaceItems
-	ContainerReservedA
-	ContainerReservedB
-	ContainerReservedC
-	ContainerReservedD
+	ContainerDiscPressBlock
+	ContainerDiscPressDye
+	ContainerDiscPressDisc
+	ContainerDiscPressResultPreview
+	ContainerVirtual
 )
 
 const (
@@ -113,8 +114,10 @@ const (
 	ContainerTypeChestBoat
 	ContainerTypeDecoratedPot
 	ContainerTypeCrafter
-	// ContainerTypeReserved is reserved by BDS for a container type that is not used yet.
-	ContainerTypeReserved = 38
+	// ContainerTypeDiscPress is the container type of a disc press.
+	ContainerTypeDiscPress = 38
+	// ContainerTypeVirtualContainer is the container type of a container opened with VirtualContainerOpen.
+	ContainerTypeVirtualContainer = 39
 )
 
 // FullContainerName contains information required to identify a container in a StackRequestSlotInfo.

@@ -583,7 +583,12 @@ const (
 	SoundEventMount                              = "mount"
 	SoundEventDismount                           = "dismount"
 	SoundEventStrawBedBreakLeave                 = "straw_bed.break_leave"
-	SoundEventIceBallBreak                       = "ice_ball.break"
+	SoundEventConvertToFrostbite                 = "convert_to_frostbite"
+	SoundEventConvertToZombie                    = "convert_to_zombie"
+	SoundEventCrack                              = "crack"
+	SoundEventIceBallThrow                       = "ice_ball.throw"
+	SoundEventRecordFlurry                       = "record.flurry"
+	SoundEventImitateFrostbite                   = "imitate.frostbite"
 	SoundEventUndefined                          = "undefined"
 )
 

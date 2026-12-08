@@ -337,7 +337,8 @@
               "mappings": {
                 "0": "bool",
                 "1": "float",
-                "2": "colour"
+                "2": "colour",
+                "3": "string"
               }
             }
           ]
@@ -395,6 +396,19 @@
                     {
                       "name": "colour_value",
                       "type": "li32"
+                    },
+                    {
+                      "name": "name",
+                      "type": "string"
+                    }
+                  ]
+                ],
+                "string": [
+                  "container",
+                  [
+                    {
+                      "name": "string_value",
+                      "type": "string"
                     },
                     {
                       "name": "name",
@@ -2201,6 +2215,39 @@
         }
       ]
     ],
+    "ChatFormatting": [
+      "container",
+      [
+        {
+          "name": "name_prefix",
+          "type": [
+            "option",
+            "string"
+          ]
+        },
+        {
+          "name": "name_postfix",
+          "type": [
+            "option",
+            "string"
+          ]
+        },
+        {
+          "name": "message_prefix",
+          "type": [
+            "option",
+            "string"
+          ]
+        },
+        {
+          "name": "message_postfix",
+          "type": [
+            "option",
+            "string"
+          ]
+        }
+      ]
+    ],
     "CodeBuilderRuntimeActionEvent": [
       "container",
       [
@@ -2345,6 +2392,13 @@
               "type": "string"
             }
           ]
+        },
+        {
+          "name": "raw_message",
+          "type": [
+            "option",
+            "string"
+          ]
         }
       ]
     ],
@@ -2435,7 +2489,7 @@
       "container",
       [
         {
-          "name": "reserved_id",
+          "name": "track_sound_event_id",
           "type": "string"
         },
         {
@@ -2587,6 +2641,23 @@
         }
       ]
     ],
+    "DataStoreChange": [
+      "container",
+      [
+        {
+          "name": "variable_name",
+          "type": "string"
+        },
+        {
+          "name": "update_count",
+          "type": "lu32"
+        },
+        {
+          "name": "new_value",
+          "type": "DataStoreValue"
+        }
+      ]
+    ],
     "DataStoreChangeEntry": [
       "container",
       [
@@ -2624,20 +2695,8 @@
                   "container",
                   [
                     {
-                      "name": "data_store_name",
-                      "type": "string"
-                    },
-                    {
-                      "name": "property",
-                      "type": "string"
-                    },
-                    {
-                      "name": "update_count",
-                      "type": "lu32"
-                    },
-                    {
-                      "name": "new_value",
-                      "type": "MarshalDataStorePropertyValue"
+                      "name": "change",
+                      "type": "DataStoreChange"
                     }
                   ]
                 ],
@@ -2645,7 +2704,7 @@
                   "container",
                   [
                     {
-                      "name": "data_store_name",
+                      "name": "variable_name",
                       "type": "string"
                     }
                   ]
@@ -2660,19 +2719,24 @@
       "container",
       [
         {
-          "name": "data_store_name",
+          "name": "variable_name",
           "type": "string"
         },
         {
-          "name": "property",
-          "type": "string"
+          "name": "value",
+          "type": "DataStoreValue"
         },
         {
-          "name": "path",
-          "type": "string"
-        },
+          "name": "update_count",
+          "type": "lu32"
+        }
+      ]
+    ],
+    "DataStoreValue": [
+      "container",
+      [
         {
-          "name": "control_type",
+          "name": "type",
           "type": [
             "mapper",
             {
@@ -2690,13 +2754,13 @@
           "type": [
             "switch",
             {
-              "compareTo": "control_type",
+              "compareTo": "type",
               "fields": {
                 "double": [
                   "container",
                   [
                     {
-                      "name": "double_value",
+                      "name": "double",
                       "type": "lf64"
                     }
                   ]
@@ -2705,7 +2769,7 @@
                   "container",
                   [
                     {
-                      "name": "bool_value",
+                      "name": "bool",
                       "type": "bool"
                     }
                   ]
@@ -2714,7 +2778,7 @@
                   "container",
                   [
                     {
-                      "name": "string_value",
+                      "name": "string",
                       "type": "string"
                     }
                   ]
@@ -2722,14 +2786,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "property_update_count",
-          "type": "lu32"
-        },
-        {
-          "name": "path_update_count",
-          "type": "lu32"
         }
       ]
     ],
@@ -3972,6 +4028,15 @@
         }
       ]
     ],
+    "ManagedChatJoinInfo": [
+      "container",
+      [
+        {
+          "name": "enabled",
+          "type": "bool"
+        }
+      ]
+    ],
     "MapDecoration": [
       "container",
       [
@@ -4029,119 +4094,6 @@
           "type": [
             "option",
             "BlockCoordinates"
-          ]
-        }
-      ]
-    ],
-    "MarshalDataStorePropertyValue": [
-      "container",
-      [
-        {
-          "name": "type",
-          "type": [
-            "mapper",
-            {
-              "type": "li32",
-              "mappings": {
-                "0": "none",
-                "1": "bool",
-                "2": "int64",
-                "3": "double",
-                "4": "string",
-                "5": "list",
-                "6": "map"
-              }
-            }
-          ]
-        },
-        {
-          "anon": true,
-          "type": [
-            "switch",
-            {
-              "compareTo": "type",
-              "fields": {
-                "none": "void",
-                "bool": [
-                  "container",
-                  [
-                    {
-                      "name": "bool_value",
-                      "type": "bool"
-                    }
-                  ]
-                ],
-                "int64": [
-                  "container",
-                  [
-                    {
-                      "name": "int64_value",
-                      "type": "li64"
-                    }
-                  ]
-                ],
-                "double": [
-                  "container",
-                  [
-                    {
-                      "name": "double_value",
-                      "type": "lf64"
-                    }
-                  ]
-                ],
-                "string": [
-                  "container",
-                  [
-                    {
-                      "name": "string_value",
-                      "type": "string"
-                    }
-                  ]
-                ],
-                "list": [
-                  "container",
-                  [
-                    {
-                      "name": "list_value",
-                      "type": [
-                        "array",
-                        {
-                          "countType": "varint",
-                          "type": "MarshalDataStorePropertyValue"
-                        }
-                      ]
-                    }
-                  ]
-                ],
-                "map": [
-                  "container",
-                  [
-                    {
-                      "name": "map_value",
-                      "type": [
-                        "array",
-                        {
-                          "countType": "varint",
-                          "type": [
-                            "container",
-                            [
-                              {
-                                "name": "key",
-                                "type": "string"
-                              },
-                              {
-                                "name": "value",
-                                "type": "MarshalDataStorePropertyValue"
-                              }
-                            ]
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                ]
-              }
-            }
           ]
         }
       ]
@@ -4311,6 +4263,19 @@
         }
       ]
     ],
+    "MusicPlaybackFailure": [
+      "container",
+      [
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        }
+      ]
+    ],
     "NoiseAlignment": [
       "container",
       [
@@ -4465,6 +4430,14 @@
         {
           "name": "emote_type",
           "type": "u8"
+        },
+        {
+          "name": "block_type",
+          "type": "lu64"
+        },
+        {
+          "name": "pack_uuid",
+          "type": "uuid"
         }
       ]
     ],
@@ -5160,6 +5133,13 @@
             "option",
             "PresenceInfo"
           ]
+        },
+        {
+          "name": "managed_chat",
+          "type": [
+            "option",
+            "ManagedChatJoinInfo"
+          ]
         }
       ]
     ],
@@ -5359,6 +5339,39 @@
         {
           "name": "value",
           "type": "Shapeless"
+        }
+      ]
+    ],
+    "SignedChat": [
+      "container",
+      [
+        {
+          "name": "key_id",
+          "type": "string"
+        },
+        {
+          "name": "sender_id",
+          "type": "string"
+        },
+        {
+          "name": "message_id",
+          "type": "string"
+        },
+        {
+          "name": "scan_text",
+          "type": "string"
+        },
+        {
+          "name": "redacted_text",
+          "type": "string"
+        },
+        {
+          "name": "author_name",
+          "type": "string"
+        },
+        {
+          "name": "signature",
+          "type": "string"
         }
       ]
     ],
@@ -5600,6 +5613,15 @@
     "SneakCloseToSculkSensorEvent": [
       "container",
       []
+    ],
+    "SoundAttachOptions": [
+      "container",
+      [
+        {
+          "name": "entity_runtime_id",
+          "type": "varint64"
+        }
+      ]
     ],
     "SoundDataUpdate": [
       "container",
@@ -6314,6 +6336,60 @@
         }
       ]
     ],
+    "TransferUIOptions": [
+      "container",
+      [
+        {
+          "name": "title_text",
+          "type": [
+            "option",
+            "string"
+          ]
+        },
+        {
+          "name": "body_text",
+          "type": [
+            "option",
+            "string"
+          ]
+        },
+        {
+          "name": "title_visible",
+          "type": [
+            "option",
+            "bool"
+          ]
+        },
+        {
+          "name": "body_visible",
+          "type": [
+            "option",
+            "bool"
+          ]
+        },
+        {
+          "name": "cancel_button_text",
+          "type": [
+            "option",
+            "string"
+          ]
+        },
+        {
+          "name": "cancel_button_visible",
+          "type": [
+            "option",
+            "bool"
+          ]
+        },
+        {
+          "name": "cancel_button_delay_seconds",
+          "type": [
+            "option",
+            "lf32"
+          ]
+        }
+      ]
+    ],
     "TrimMaterial": [
       "container",
       [
@@ -6907,7 +6983,14 @@
                 "357": "set_passenger_of_block",
                 "358": "serverbound_cursor_item_drag",
                 "359": "clientbound_play_audio_content",
-                "360": "serverbound_register_audio_content"
+                "360": "serverbound_register_audio_content",
+                "361": "chat",
+                "362": "serverbound_request_online_music_playback",
+                "363": "clientbound_online_music_playback_response",
+                "364": "player_toggle_armor_visibility_request",
+                "365": "clientbound_music_playback_failure",
+                "366": "virtual_container_open",
+                "367": "virtual_container_close"
               }
             }
           ]
@@ -7162,7 +7245,14 @@
                 "set_passenger_of_block": "packet_set_passenger_of_block",
                 "serverbound_cursor_item_drag": "packet_serverbound_cursor_item_drag",
                 "clientbound_play_audio_content": "packet_clientbound_play_audio_content",
-                "serverbound_register_audio_content": "packet_serverbound_register_audio_content"
+                "serverbound_register_audio_content": "packet_serverbound_register_audio_content",
+                "chat": "packet_chat",
+                "serverbound_request_online_music_playback": "packet_serverbound_request_online_music_playback",
+                "clientbound_online_music_playback_response": "packet_clientbound_online_music_playback_response",
+                "player_toggle_armor_visibility_request": "packet_player_toggle_armor_visibility_request",
+                "clientbound_music_playback_failure": "packet_clientbound_music_playback_failure",
+                "virtual_container_open": "packet_virtual_container_open",
+                "virtual_container_close": "packet_virtual_container_close"
               }
             }
           ]
@@ -7317,8 +7407,8 @@
           "type": "bool"
         },
         {
-          "name": "include_editor_packs",
-          "type": "bool"
+          "name": "editor_pack_types",
+          "type": "u8"
         }
       ]
     ],
@@ -7515,6 +7605,10 @@
                           "type": "string"
                         }
                       ]
+                    },
+                    {
+                      "name": "queue",
+                      "type": "bool"
                     }
                   ]
                 ],
@@ -7534,6 +7628,10 @@
                           "type": "string"
                         }
                       ]
+                    },
+                    {
+                      "name": "queue",
+                      "type": "bool"
                     }
                   ]
                 ],
@@ -7553,6 +7651,10 @@
                           "type": "string"
                         }
                       ]
+                    },
+                    {
+                      "name": "queue",
+                      "type": "bool"
                     }
                   ]
                 ]
@@ -9706,6 +9808,10 @@
         {
           "name": "execute_on_first_tick",
           "type": "bool"
+        },
+        {
+          "name": "last_output_is_raw_message",
+          "type": "bool"
         }
       ]
     ],
@@ -9901,6 +10007,13 @@
             "option",
             "GatheringJoinInfo"
           ]
+        },
+        {
+          "name": "transfer_settings",
+          "type": [
+            "option",
+            "TransferUIOptions"
+          ]
         }
       ]
     ],
@@ -9943,6 +10056,20 @@
           "type": [
             "option",
             "lf32"
+          ]
+        },
+        {
+          "name": "start_delay_seconds",
+          "type": [
+            "option",
+            "lf32"
+          ]
+        },
+        {
+          "name": "attach_options",
+          "type": [
+            "option",
+            "SoundAttachOptions"
           ]
         }
       ]
@@ -10058,6 +10185,10 @@
         },
         {
           "name": "waterlogged",
+          "type": "bool"
+        },
+        {
+          "name": "keep_structure_void",
           "type": "bool"
         }
       ]
@@ -11058,6 +11189,10 @@
         {
           "name": "client_throttle_scalar",
           "type": "lf32"
+        },
+        {
+          "name": "sctp_recovery_profile",
+          "type": "u8"
         }
       ]
     ],
@@ -13550,6 +13685,131 @@
               "type": "AudioContentRegistration"
             }
           ]
+        }
+      ]
+    ],
+    "packet_chat": [
+      "container",
+      [
+        {
+          "name": "signed_chat",
+          "type": "SignedChat"
+        },
+        {
+          "name": "room_id",
+          "type": [
+            "option",
+            "string"
+          ]
+        },
+        {
+          "name": "formatting",
+          "type": [
+            "option",
+            "ChatFormatting"
+          ]
+        }
+      ]
+    ],
+    "packet_serverbound_request_online_music_playback": [
+      "container",
+      [
+        {
+          "name": "request_id",
+          "type": "lu32"
+        },
+        {
+          "name": "sound_event_name",
+          "type": "string"
+        }
+      ]
+    ],
+    "packet_clientbound_online_music_playback_response": [
+      "container",
+      [
+        {
+          "name": "request_id",
+          "type": "lu32"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "shared_metadata",
+          "type": "string"
+        },
+        {
+          "name": "playback_content",
+          "type": "string"
+        }
+      ]
+    ],
+    "packet_player_toggle_armor_visibility_request": [
+      "container",
+      [
+        {
+          "name": "hide_armor",
+          "type": "bool"
+        }
+      ]
+    ],
+    "packet_clientbound_music_playback_failure": [
+      "container",
+      [
+        {
+          "name": "failures",
+          "type": [
+            "array",
+            {
+              "countType": "varint",
+              "type": "MusicPlaybackFailure"
+            }
+          ]
+        }
+      ]
+    ],
+    "packet_virtual_container_open": [
+      "container",
+      [
+        {
+          "name": "container_id",
+          "type": "u8"
+        },
+        {
+          "name": "session_id",
+          "type": "varint64"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "slots",
+          "type": [
+            "array",
+            {
+              "countType": "varint",
+              "type": "ItemInstance"
+            }
+          ]
+        }
+      ]
+    ],
+    "packet_virtual_container_close": [
+      "container",
+      [
+        {
+          "name": "session_id",
+          "type": "varint64"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "cause",
+          "type": "u8"
         }
       ]
     ]

@@ -1,6 +1,9 @@
 package protocol
 
-import "github.com/go-gl/mathgl/mgl32"
+import (
+	"github.com/go-gl/mathgl/mgl32"
+	"github.com/google/uuid"
+)
 
 const (
 	// EntityLinkRemove is set to remove the link between two entities.
@@ -62,6 +65,10 @@ type PassengerOfBlockData struct {
 	RotationLimit float32
 	// EmoteType is the pose of the entity. It is one of the PassengerOfBlockEmote constants above.
 	EmoteType uint8
+	// BlockType is the hash of the block the entity sits on.
+	BlockType uint64
+	// PackUUID is the UUID of the pack that defines the block, or a zero UUID for a vanilla block.
+	PackUUID uuid.UUID
 }
 
 // Marshal encodes/decodes a PassengerOfBlockData.
@@ -71,4 +78,6 @@ func (x *PassengerOfBlockData) Marshal(r IO) {
 	r.Float32(&x.Rotation)
 	r.Float32(&x.RotationLimit)
 	r.Uint8(&x.EmoteType)
+	r.Uint64(&x.BlockType)
+	r.UUID(&x.PackUUID)
 }

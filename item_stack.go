@@ -579,14 +579,14 @@ func (c *CraftLoomRecipeStackRequestAction) Marshal(r IO) {
 
 // CraftDiscPressRecipeStackRequestAction is sent when a disc press recipe is crafted.
 type CraftDiscPressRecipeStackRequestAction struct {
-	// ReservedID is the identifier BDS calls "Reserved Id". Its use is not known yet.
-	ReservedID string
+	// TrackSoundEventID is the sound event of the music track pressed onto the disc.
+	TrackSoundEventID string
 	// TimesCrafted is how many times the recipe was crafted.
 	TimesCrafted byte
 }
 
 func (c *CraftDiscPressRecipeStackRequestAction) Marshal(r IO) {
-	r.String(&c.ReservedID)
+	r.String(&c.TrackSoundEventID)
 	r.Uint8(&c.TimesCrafted)
 }
 

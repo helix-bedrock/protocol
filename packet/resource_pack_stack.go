@@ -24,10 +24,16 @@ type ResourcePackStack struct {
 	// ExperimentsPreviouslyToggled specifies if any experiments were previously toggled in this world. It is
 	// probably used for some kind of metrics.
 	ExperimentsPreviouslyToggled bool
-	// IncludeEditorPacks specifies if vanilla editor packs should be included in the resource pack stack when
-	// connecting to an editor world.
-	IncludeEditorPacks bool
+	// EditorPackTypes is the kind of vanilla editor packs to include in the resource pack stack when
+	// connecting to an editor world. It is one of the EditorPackType constants.
+	EditorPackTypes uint8
 }
+
+const (
+	EditorPackTypeNone uint8 = iota
+	EditorPackTypeCore
+	EditorPackTypeAnnotation
+)
 
 // ID returns the packet's ID.
 func (*ResourcePackStack) ID() uint32 {
@@ -40,5 +46,5 @@ func (pk *ResourcePackStack) Marshal(io protocol.IO) {
 	io.String(&pk.BaseGameVersion)
 	protocol.SliceUint32Length(io, &pk.Experiments)
 	io.Bool(&pk.ExperimentsPreviouslyToggled)
-	io.Bool(&pk.IncludeEditorPacks)
+	io.Uint8(&pk.EditorPackTypes)
 }

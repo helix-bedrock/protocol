@@ -5,6 +5,8 @@ import "github.com/helix-bedrock/protocol"
 const (
 	AudioContentPlaybackMusic = "music"
 	AudioContentPlaybackSound = "sound"
+	// AudioContentPlaybackConcurrentMusic plays music alongside other music instead of replacing it.
+	AudioContentPlaybackConcurrentMusic = "concurrentmusic"
 )
 
 // ClientboundPlayAudioContent is sent by the server to play registered audio content. The metadata and

@@ -11,6 +11,7 @@ const (
 	AttributeDataTypeBool = iota
 	AttributeDataTypeFloat
 	AttributeDataTypeColour
+	AttributeDataTypeString
 )
 
 const (
@@ -35,6 +36,10 @@ const (
 )
 
 const (
+	AttributeStringOperationOverride = iota
+)
+
+const (
 	AttributeColourOperationOverride = iota
 	AttributeColourOperationAlphaBlend
 	AttributeColourOperationAdd
@@ -48,6 +53,7 @@ var (
 	boolOperationNames   = [...]string{"override", "alpha_blend", "and", "nand", "or", "nor", "xor", "xnor"}
 	floatOperationNames  = [...]string{"override", "alpha_blend", "add", "subtract", "multiply", "minimum", "maximum"}
 	colourOperationNames = [...]string{"override", "alpha_blend", "add", "subtract", "multiply"}
+	stringOperationNames = [...]string{"override"}
 )
 
 // operationName returns the name of operation x in names, or "" if it has none.
@@ -94,6 +100,18 @@ func colourOperation(r IO, x *int32) {
 	}
 }
 
+// stringOperation reads or writes the name of a string attribute operation.
+func stringOperation(r IO, x *int32) {
+	name := operationName(*x, stringOperationNames[:])
+	r.String(&name)
+	switch name {
+	case "override":
+		*x = operationIndex(name, stringOperationNames[:])
+	default:
+		r.UnknownEnumOption(name, "string attribute operation")
+	}
+}
+
 // operationIndex returns the value of the operation called name in names, which holds it.
 func operationIndex(name string, names []string) int32 {
 	for i, n := range names {
@@ -124,6 +142,10 @@ type AttributeData struct {
 	ColourValue int32
 	// ColourOperation is the operation for colour attributes, one of the AttributeColourOperation constants.
 	ColourOperation int32
+	// StringValue is the string value if Type is AttributeDataTypeString.
+	StringValue string
+	// StringOperation is the operation for string attributes, one of the AttributeStringOperation constants.
+	StringOperation int32
 }
 
 // Marshal encodes/decodes an AttributeData.
@@ -141,6 +163,9 @@ func (x *AttributeData) Marshal(r IO) {
 	case AttributeDataTypeColour:
 		r.Int32(&x.ColourValue)
 		colourOperation(r, &x.ColourOperation)
+	case AttributeDataTypeString:
+		r.String(&x.StringValue)
+		stringOperation(r, &x.StringOperation)
 	default:
 		r.UnknownEnumOption(x.Type, "attribute data type")
 	}

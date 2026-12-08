@@ -15,6 +15,8 @@ type Transfer struct {
 	ReloadWorld bool
 	// GatheringJoinInfo optionally identifies the gathering being joined on the target server.
 	GatheringJoinInfo protocol.Optional[protocol.GatheringJoinInfo]
+	// TransferSettings optionally changes the screen the client shows while it transfers.
+	TransferSettings protocol.Optional[protocol.TransferUIOptions]
 }
 
 // ID returns the packet's ID.
@@ -27,4 +29,5 @@ func (pk *Transfer) Marshal(io protocol.IO) {
 	io.Uint16(&pk.Port)
 	io.Bool(&pk.ReloadWorld)
 	protocol.OptionalMarshaler(io, &pk.GatheringJoinInfo)
+	protocol.OptionalMarshaler(io, &pk.TransferSettings)
 }

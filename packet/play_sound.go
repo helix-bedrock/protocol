@@ -31,6 +31,10 @@ type PlaySound struct {
 	// PlaybackPositionSeconds is an optional offset, in seconds, into the sound at which playback should
 	// start. If not set, the sound is played from the start.
 	PlaybackPositionSeconds protocol.Optional[float32]
+	// StartDelaySeconds is an optional delay, in seconds, before the sound starts playing.
+	StartDelaySeconds protocol.Optional[float32]
+	// AttachOptions optionally attaches the sound to an entity, so that it follows the entity.
+	AttachOptions protocol.Optional[protocol.SoundAttachOptions]
 }
 
 // ID returns the packet's ID.
@@ -47,4 +51,6 @@ func (pk *PlaySound) Marshal(io protocol.IO) {
 	io.Bool(&pk.BypassListenerRangeCheck)
 	protocol.OptionalFunc(io, &pk.Handle, io.Uint64)
 	protocol.OptionalFunc(io, &pk.PlaybackPositionSeconds, io.Float32)
+	protocol.OptionalFunc(io, &pk.StartDelaySeconds, io.Float32)
+	protocol.OptionalMarshaler(io, &pk.AttachOptions)
 }

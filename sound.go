@@ -48,3 +48,14 @@ func (x *SoundDataUpdate) Marshal(io IO) {
 		io.UnknownEnumOption(x.Type, "sound data update type")
 	}
 }
+
+// SoundAttachOptions attaches a sound to an entity, so that the sound follows it.
+type SoundAttachOptions struct {
+	// EntityRuntimeID is the runtime ID of the entity to attach the sound to.
+	EntityRuntimeID uint64
+}
+
+// Marshal encodes/decodes a SoundAttachOptions.
+func (x *SoundAttachOptions) Marshal(io IO) {
+	io.ActorRuntimeID(&x.EntityRuntimeID)
+}
