@@ -166,8 +166,8 @@ const (
 	IDFilterText
 	IDClientBoundDebugRenderer
 	IDSyncActorProperty
-	IDAddVolumeEntity
-	IDRemoveVolumeEntity
+	_ // AddVolumeEntity, removed in 1.26.70
+	_ // RemoveVolumeEntity, removed in 1.26.70
 	IDSimulationType
 	IDNPCDialogue
 	IDEducationResourceURI

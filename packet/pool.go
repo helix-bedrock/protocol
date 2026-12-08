@@ -205,8 +205,6 @@ func init() {
 		IDFilterText:                        func() Packet { return &FilterText{} },
 		IDClientBoundDebugRenderer:          func() Packet { return &ClientBoundDebugRenderer{} },
 		IDSyncActorProperty:                 func() Packet { return &SyncActorProperty{} },
-		IDAddVolumeEntity:                   func() Packet { return &AddVolumeEntity{} },
-		IDRemoveVolumeEntity:                func() Packet { return &RemoveVolumeEntity{} },
 		IDSimulationType:                    func() Packet { return &SimulationType{} },
 		IDNPCDialogue:                       func() Packet { return &NPCDialogue{} },
 		IDEducationResourceURI:              func() Packet { return &EducationResourceURI{} },

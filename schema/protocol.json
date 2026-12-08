@@ -6892,8 +6892,6 @@
                 "163": "filter_text",
                 "164": "client_bound_debug_renderer",
                 "165": "sync_actor_property",
-                "166": "add_volume_entity",
-                "167": "remove_volume_entity",
                 "168": "simulation_type",
                 "169": "npc_dialogue",
                 "170": "education_resource_uri",
@@ -7154,8 +7152,6 @@
                 "filter_text": "packet_filter_text",
                 "client_bound_debug_renderer": "packet_client_bound_debug_renderer",
                 "sync_actor_property": "packet_sync_actor_property",
-                "add_volume_entity": "packet_add_volume_entity",
-                "remove_volume_entity": "packet_remove_volume_entity",
                 "simulation_type": "packet_simulation_type",
                 "npc_dialogue": "packet_npc_dialogue",
                 "education_resource_uri": "packet_education_resource_uri",
@@ -11682,56 +11678,6 @@
         {
           "name": "property_data",
           "type": "nbt"
-        }
-      ]
-    ],
-    "packet_add_volume_entity": [
-      "container",
-      [
-        {
-          "name": "entity_runtime_id",
-          "type": "varint"
-        },
-        {
-          "name": "entity_metadata",
-          "type": "nbt"
-        },
-        {
-          "name": "encoding_identifier",
-          "type": "string"
-        },
-        {
-          "name": "instance_identifier",
-          "type": "string"
-        },
-        {
-          "name": "bounds_0",
-          "type": "BlockCoordinates"
-        },
-        {
-          "name": "bounds_1",
-          "type": "BlockCoordinates"
-        },
-        {
-          "name": "dimension",
-          "type": "zigzag32"
-        },
-        {
-          "name": "engine_version",
-          "type": "string"
-        }
-      ]
-    ],
-    "packet_remove_volume_entity": [
-      "container",
-      [
-        {
-          "name": "entity_runtime_id",
-          "type": "varint"
-        },
-        {
-          "name": "dimension",
-          "type": "zigzag32"
         }
       ]
     ],
