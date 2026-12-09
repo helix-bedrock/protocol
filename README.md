@@ -7,8 +7,8 @@
   Every packet, NBT, login and connections, matched to BDS
 </p>
 
-[![Minecraft](https://img.shields.io/badge/minecraft-v1.26.60_(Bedrock)-black)](https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs)
-[![Protocol](https://img.shields.io/badge/protocol-2225-black)](info.go)
+[![Minecraft](https://img.shields.io/badge/minecraft-v1.26.70_(Bedrock)-black)](https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs)
+[![Protocol](https://img.shields.io/badge/protocol-2259-black)](info.go)
 [![Go](https://img.shields.io/badge/go-1.26-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-noncommercial-orange)](LICENSE)
 [![Status](https://img.shields.io/badge/status-in_development-orange)](STATUS.md)
@@ -18,7 +18,7 @@
 
 ## How it is checked
 
-Packets are checked against the packet schemas dumped from a running BDS 1.26.60 (every packet, its
+Packets are checked against the packet schemas dumped from a running BDS 1.26.70 (every packet, its
 fields in wire order, enums and their values) and against Mojang's bedrock-protocol-docs. Login and
 token checks follow the decompiled BDS. The decompiled code is **not** in this repo; it was only
 used to read how the game works.
@@ -54,7 +54,7 @@ What works today and what is left is in [STATUS.md](STATUS.md).
 
 | Part | State |
 |---|---|
-| Packets, reader and writer for protocol 2225 | ✅ done |
+| Packets, reader and writer for protocol 2259 (Minecraft 1.26.70) | ✅ done |
 | NBT (network and little-endian) | ✅ done |
 | Login and token verification as BDS does it | ✅ done |
 | Connections over raknet and nethernet | ✅ done |
