@@ -236,6 +236,9 @@ func (shape *ConeShape) Marshal(io IO) {
 	io.Uint8(&shape.NumSegments)
 }
 
+// PrimitiveShapeLine to PrimitiveShapeCone are the values of PrimitiveShape.Type, the kind of
+// shape the client draws. They are not the ShapeData constants, which number the kinds of
+// ExtraShapeData differently.
 const (
 	PrimitiveShapeLine uint8 = iota
 	PrimitiveShapeBox
@@ -259,8 +262,9 @@ type PrimitiveShape struct {
 	// AttachedToEntityID is the optional unique ID of the entity the shape is attached to. Mojang's documentation
 	// describes it as a runtime ID, but the field is an ActorUniqueID and the client resolves it as one.
 	AttachedToEntityID Optional[int64]
-	// Type is the type of the shape.
-	// If not set, the set shape will be cleared.
+	// Type is the type of the shape: one of the PrimitiveShape constants (PrimitiveShapeBox,
+	// PrimitiveShapeArrow, ...), which number the shapes differently from the ShapeData
+	// constants of ExtraShapeData. If not set, the set shape will be cleared.
 	Type Optional[uint8]
 	// Location is the location of the shape.
 	Location Optional[mgl32.Vec3]
