@@ -15,7 +15,9 @@ const (
 	Drop = hook.Drop
 )
 
-// RawEvent describes one packet as raw bytes: its header and payload.
+// RawEvent describes one packet as raw bytes: its header and payload. The
+// Conn reuses the event for its next packet, so a hook must not keep it after
+// it returns.
 type RawEvent struct {
 	// Conn is the connection the packet belongs to.
 	Conn *Conn
@@ -84,11 +86,19 @@ func (c *Conn) runRaw(in bool, b []byte) ([]byte, bool) {
 	if s == nil && own == nil {
 		return b, true
 	}
-	e := &RawEvent{Conn: c, Data: b}
-	if hook.Run(c.log, e, s, own) == Drop {
+	// One event per direction, reused: reads run one at a time and writes under omu.
+	e := &c.rawOut
+	if in {
+		e = &c.rawIn
+	}
+	*e = RawEvent{Conn: c, Data: b}
+	verdict := hook.Run(c.log, e, s, own)
+	data := e.Data
+	*e = RawEvent{}
+	if verdict == Drop {
 		return nil, false
 	}
-	return e.Data, true
+	return data, true
 }
 
 // runPacket runs packet hooks on *pk and stores a replaced packet back. It

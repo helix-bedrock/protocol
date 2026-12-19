@@ -87,6 +87,9 @@ type Conn struct {
 	pendingAll [][]byte
 	payload    bytes.Reader
 	reader     *protocol.Reader
+	// rawIn is the event raw-in hooks get, reused for every packet read (read side
+	// only); rawOut the one raw-out hooks get, reused under omu.
+	rawIn, rawOut RawEvent
 	// reuse is ReusePackets as a set, and free the released packets by ID waiting to be
 	// read into again, under freeMu: Release is called from another goroutine.
 	reuse  map[uint32]bool

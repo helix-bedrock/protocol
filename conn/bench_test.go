@@ -104,6 +104,23 @@ func BenchmarkFlushSharedMoves(b *testing.B) {
 	}
 }
 
+// BenchmarkWriteRawHooked writes raw packets through a raw-out hook, as a proxy or a
+// packet counter does: the hook's event must not allocate per packet.
+func BenchmarkWriteRawHooked(b *testing.B) {
+	t := &discardTransport{}
+	c := serverConn(t)
+	n := 0
+	c.Hooks().OnRawOut(func(e *RawEvent) Verdict { n += len(e.Data); return Allow })
+	raw := encodedMoves(b)
+	b.ReportAllocs()
+	for range b.N {
+		for _, pk := range raw {
+			_ = c.WriteRaw(pk)
+		}
+		_ = c.Flush()
+	}
+}
+
 // BenchmarkEncodeBatch is only the batch step of a flush (length prefixes, flate,
 // encryption) over packets already encoded.
 func BenchmarkEncodeBatch(b *testing.B) {
