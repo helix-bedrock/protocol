@@ -7,10 +7,11 @@ import (
 // Event is sent by the server to send an event with additional data. It is typically sent to the client for
 // telemetry reasons, much like the SimpleEvent packet.
 type Event struct {
-	// EntityRuntimeID is the runtime ID of the player. The runtime ID is unique for each world session, and
-	// entities are generally identified in packets using this runtime ID.
+	// EntityRuntimeID is, despite its name, the unique ID of the player the event is about, or -1 for no
+	// player. The client reads it only when UsePlayerID is true.
 	EntityRuntimeID int64
-	// TODO: Figure out what UsePlayerID is for.
+	// UsePlayerID is if the event is about the player EntityRuntimeID names. When it is false, the client
+	// takes the event as its own local player's.
 	UsePlayerID bool
 	// Event is the event that is transmitted.
 	Event protocol.Event

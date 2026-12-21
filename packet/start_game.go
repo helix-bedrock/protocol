@@ -90,9 +90,10 @@ type StartGame struct {
 	// WorldSpawn is the block on which the world spawn of the world. This coordinate has no effect on the
 	// place that the client spawns, but it does have an effect on the direction that a compass points.
 	WorldSpawn protocol.BlockPos
-	// AchievementsDisabled defines if achievements are disabled in the world. The client crashes if this
-	// value is set to true while the player's or the world's game mode is creative, and it's recommended to
-	// simply always set this to false as a server.
+	// AchievementsDisabled defines if achievements are disabled in the world. For achievements to count,
+	// this and CommandsEnabled must both be false, WorldGameMode must not be creative, the world must not be
+	// an editor world and no SetCommandsEnabled packet may enable commands later. Older clients were
+	// reported to crash when this is true while the player's or the world's game mode is creative.
 	AchievementsDisabled bool
 	// EditorWorldType is a value to dictate the type of editor mode, a special mode recently introduced adding
 	// "powerful tools for editing worlds, intended for experienced creators." It is one of the constants above.

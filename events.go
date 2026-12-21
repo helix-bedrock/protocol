@@ -244,7 +244,8 @@ type Event interface {
 
 // AchievementAwardedEvent is the event data sent for achievements.
 type AchievementAwardedEvent struct {
-	// AchievementID is the ID for the achievement.
+	// AchievementID is the ID of the achievement, one of the Achievement constants. The client takes any ID
+	// here; the ones it expects in an AwardAchievement packet say so.
 	AchievementID uint8
 }
 

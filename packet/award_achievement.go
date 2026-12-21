@@ -6,8 +6,9 @@ import (
 
 // AwardAchievement is sent by the server to award an achievement to a player.
 type AwardAchievement struct {
-	// AchievementID is the ID of the achievement that should be awarded to the player. The values for these
-	// IDs are currently unknown.
+	// AchievementID is the ID of the achievement that should be awarded to the player, one of the
+	// protocol.Achievement constants. The client takes only 110, 111, 117 and 127 from this packet and
+	// ignores any other: those go in an Event packet with a protocol.AchievementAwardedEvent.
 	AchievementID int32
 }
 
