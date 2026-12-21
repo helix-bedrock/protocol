@@ -51,7 +51,13 @@ var (
 	_ Encoding = BigEndian
 )
 
-const maxStringSize = math.MaxInt16
+// maxStringSize is the longest string of the encodings that write its length in 16 bits.
+// maxNetworkStringSize is that of NetworkLittleEndian, whose length has no such limit: it is
+// as long as the data itself may be.
+const (
+	maxStringSize        = math.MaxInt16
+	maxNetworkStringSize = maximumNetworkOffset
+)
 
 type networkLittleEndian struct{ littleEndian }
 
@@ -90,7 +96,7 @@ func (networkLittleEndian) WriteInt64(w *offsetWriter, x int64) error {
 }
 
 func (networkLittleEndian) WriteString(w *offsetWriter, x string) error {
-	if len(x) > maxStringSize {
+	if len(x) > maxNetworkStringSize {
 		return InvalidStringError{Off: w.off, N: uint(len(x)), Err: errStringTooLong}
 	}
 	ux := uint32(len(x))
@@ -153,8 +159,11 @@ func (e networkLittleEndian) String(r *offsetReader) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if length > maxStringSize {
+	if length > maxNetworkStringSize {
 		return "", InvalidStringError{N: uint(length), Off: r.off, Err: errStringTooLong}
+	}
+	if !r.fits(int64(length)) {
+		return "", BufferOverrunError{Op: "String"}
 	}
 	data := make([]byte, length)
 	if _, err := r.Read(data); err != nil {
