@@ -422,8 +422,8 @@ func (d *Decoder) unmarshalTag(val reflect.Value, t tagType, tagName string) err
 				}
 			}
 			val.Set(v)
-			d.depth--
 		}
+		d.depth--
 
 	case tagStruct:
 		d.depth++
