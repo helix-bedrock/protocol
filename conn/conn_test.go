@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/helix-bedrock/protocol/packet"
+	"github.com/helix-bedrock/protocol/version"
 )
 
 // memTransport is one end of an in-memory transport that carries whole
@@ -260,5 +261,28 @@ func BenchmarkWriteFlush(b *testing.B) {
 	for b.Loop() {
 		_ = c.WritePacket(pk)
 		_ = c.Flush()
+	}
+}
+
+// TestBigArenaKeptWhileBusy checks a write buffer grown by a chunk burst is kept while
+// bursts go on and dropped after bigBufferIdle small flushes in a row.
+func TestBigArenaKeptWhileBusy(t *testing.T) {
+	c := New(&discardTransport{}, Config{Pool: version.Latest.Packets(false)})
+	big := make([]byte, 2*maxKeptArena)
+	big[0] = byte(packet.IDLevelChunk)
+	small := []byte{byte(packet.IDLevelChunk), 1, 2}
+	for range 3 {
+		_ = c.WriteRaw(big)
+		_ = c.Flush()
+		if cap(c.arena) <= maxKeptArena {
+			t.Fatal("big arena dropped between bursts")
+		}
+	}
+	for i := range bigBufferIdle {
+		_ = c.WriteRaw(small)
+		_ = c.Flush()
+		if dropped := cap(c.arena) <= maxKeptArena; dropped != (i == bigBufferIdle-1) {
+			t.Fatalf("small flush %d: dropped = %v", i+1, dropped)
+		}
 	}
 }

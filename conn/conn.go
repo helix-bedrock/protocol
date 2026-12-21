@@ -82,7 +82,10 @@ type Conn struct {
 	// returned and pendingAll all of them, payload the reader over the packet being
 	// decoded and reader the decoder for the latest version: all reused, so reading
 	// allocates nothing but the packets themselves. Read side only.
-	batch      []byte
+	batch []byte
+	// batchSmall counts the batches read in a row that fit in maxKeptArena while batch
+	// is bigger, so a big buffer is dropped only once the big batches stop.
+	batchSmall int
 	pending    [][]byte
 	pendingAll [][]byte
 	payload    bytes.Reader
@@ -116,10 +119,13 @@ type Conn struct {
 	// arena holds every packet buffered since the last flush back to back, ends where
 	// each one stops, and buf the views of them handed to the encoder: all reused, so
 	// buffering a packet allocates nothing once they have grown. Under wmu.
-	arena  []byte
-	ends   []int
-	buf    [][]byte
-	closed bool
+	arena []byte
+	// arenaSmall counts the flushes in a row that fit in maxKeptArena while arena is
+	// bigger, so a big buffer is dropped only once the big batches stop.
+	arenaSmall int
+	ends       []int
+	buf        [][]byte
+	closed     bool
 
 	once sync.Once
 	done chan struct{}
@@ -209,11 +215,10 @@ func (c *Conn) EnableEncryption(key [32]byte) {
 func (c *Conn) readBatch() error {
 	clear(c.pendingAll)
 	batch, all, err := c.dec.DecodeAppend(c.batch[:0], c.pendingAll[:0])
-	if cap(batch) > maxKeptArena {
-		// One huge batch (a chunk burst) must not pin its memory for the whole session.
-		c.batch, c.pendingAll = nil, nil
-	} else {
+	if keepBuffer(len(batch), cap(batch), &c.batchSmall) {
 		c.batch, c.pendingAll = batch, all
+	} else {
+		c.batch, c.pendingAll = nil, nil
 	}
 	if err != nil {
 		c.pending = nil
@@ -500,18 +505,40 @@ func (c *Conn) flushLocked() error {
 	err := c.enc.Encode(c.buf)
 	clear(c.buf)
 	c.buf, c.ends = c.buf[:0], c.ends[:0]
+	used := len(c.arena)
 	c.arena = c.arena[:0]
-	if cap(c.arena) > maxKeptArena {
-		// One huge batch (a chunk burst) must not pin its memory for the whole session.
+	if !keepBuffer(used, cap(c.arena), &c.arenaSmall) {
 		c.arena = nil
 	}
 	return err
 }
 
+// keepBuffer reports whether a reused buffer of capacity capacity, just filled to used
+// bytes, is kept for the next batch. A buffer up to maxKeptArena is always kept. A bigger
+// one is kept while big batches keep coming (a player streaming chunks fills it every
+// tick) and dropped after bigBufferIdle small batches in a row, so a burst does not pin
+// its memory for the whole session. small is the count of those small batches.
+func keepBuffer(used, capacity int, small *int) bool {
+	if capacity <= maxKeptArena || used > maxKeptArena {
+		*small = 0
+		return true
+	}
+	*small++
+	if *small < bigBufferIdle {
+		return true
+	}
+	*small = 0
+	return false
+}
+
+// bigBufferIdle is how many small batches in a row free a buffer grown past maxKeptArena:
+// about a second of ticks.
+const bigBufferIdle = 20
+
 // maxKeptArena is the largest buffer a Conn keeps between batches: room for a tick of
 // movement with hundreds of players in view (about 13 KB for 400) and the usual packets.
-// Bigger batches (chunks) use a buffer once and drop it, so hundreds of connections never
-// each hold a chunk burst's worth of memory.
+// A bigger buffer (chunks) is kept only while big batches keep coming (see keepBuffer), so
+// hundreds of idle connections never each hold a chunk burst's worth of memory.
 const maxKeptArena = 64 << 10
 
 func (c *Conn) flushLoop(d time.Duration) {

@@ -227,3 +227,23 @@ func BenchmarkReadAuthInput(b *testing.B) {
 		r.Release(pk)
 	}
 }
+
+// BenchmarkFlushChunkBurst is a player streaming chunks: about 200 KB of raw packets
+// in one flush every tick. The write buffer must be reused between such flushes, not
+// regrown from nothing each time.
+func BenchmarkFlushChunkBurst(b *testing.B) {
+	t := &discardTransport{}
+	c := serverConn(t)
+	pk := make([]byte, 10<<10)
+	pk[0] = byte(packet.IDLevelChunk)
+	for i := range pk[1:] {
+		pk[i+1] = byte(i * 7)
+	}
+	b.ReportAllocs()
+	for range b.N {
+		for range 20 {
+			_ = c.WriteRaw(pk)
+		}
+		_ = c.Flush()
+	}
+}
