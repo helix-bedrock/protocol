@@ -116,15 +116,13 @@ type Conn struct {
 	enc *packet.Encoder
 	// raw encodes one packet for the latest version, reused; under omu.
 	raw *packet.RawWriter
-	// arena holds every packet buffered since the last flush back to back, ends where
-	// each one stops, and buf the views of them handed to the encoder: all reused, so
-	// buffering a packet allocates nothing once they have grown. Under wmu.
+	// arena is the body of the next batch: every packet buffered since the last flush,
+	// each after its length (packet.AppendBatchPacket), handed to the encoder as it is.
+	// Reused, so buffering a packet allocates nothing once it has grown. Under wmu.
 	arena []byte
 	// arenaSmall counts the flushes in a row that fit in maxKeptArena while arena is
 	// bigger, so a big buffer is dropped only once the big batches stop.
 	arenaSmall int
-	ends       []int
-	buf        [][]byte
 	closed     bool
 
 	once sync.Once
@@ -478,10 +476,43 @@ func (c *Conn) writeRaw(b []byte) error {
 	if c.closed {
 		return ErrClosed
 	}
-	c.arena = append(c.arena, b...)
-	c.ends = append(c.ends, len(c.arena))
+	if need := len(c.arena) + len(b) + 5; need > cap(c.arena) && need > maxKeptArena/4 {
+		c.growArena(need)
+	}
+	c.arena = packet.AppendBatchPacket(c.arena, b)
 	return nil
 }
+
+// growArena gives the arena room for need bytes, taking a buffer from bigArenas when it
+// has one big enough, so connections streaming chunks in turn share a few big buffers
+// instead of each growing its own. The buffer outgrown is left to the GC: only buffers a
+// batch filled go to the pool, so it does not fill with the steps of a growth.
+func (c *Conn) growArena(need int) {
+	var next []byte
+	p, ok := bigArenas.Get().(*[]byte)
+	if ok && cap(*p) >= need {
+		next = *p
+	} else {
+		if ok {
+			bigArenas.Put(p) // too small here, still right for a smaller burst elsewhere
+		}
+		next = make([]byte, 0, max(need, 2*cap(c.arena), maxKeptArena*2))
+	}
+	c.arena = append(next[:0], c.arena...)
+}
+
+// releaseArena hands a big arena to bigArenas and leaves the Conn without one.
+func (c *Conn) releaseArena() {
+	if cap(c.arena) > maxKeptArena {
+		a := c.arena[:0]
+		bigArenas.Put(&a)
+	}
+	c.arena = nil
+}
+
+// bigArenas holds write buffers grown past maxKeptArena that their Conn let go. The GC
+// empties it, so it never pins memory for long.
+var bigArenas sync.Pool
 
 // Flush sends every buffered packet as one batch.
 func (c *Conn) Flush() error {
@@ -494,21 +525,14 @@ func (c *Conn) flushLocked() error {
 	if c.closed {
 		return ErrClosed
 	}
-	if len(c.ends) == 0 {
+	if len(c.arena) == 0 {
 		return nil
 	}
-	start := 0
-	for _, end := range c.ends {
-		c.buf = append(c.buf, c.arena[start:end:end])
-		start = end
-	}
-	err := c.enc.Encode(c.buf)
-	clear(c.buf)
-	c.buf, c.ends = c.buf[:0], c.ends[:0]
+	err := c.enc.EncodeBatch(c.arena)
 	used := len(c.arena)
 	c.arena = c.arena[:0]
 	if !keepBuffer(used, cap(c.arena), &c.arenaSmall) {
-		c.arena = nil
+		c.releaseArena()
 	}
 	return err
 }

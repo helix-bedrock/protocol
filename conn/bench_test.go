@@ -66,7 +66,7 @@ func BenchmarkWriteMovePlayer(b *testing.B) {
 	b.ReportAllocs()
 	for range b.N {
 		_ = c.WritePacket(pk)
-		c.arena, c.ends = c.arena[:0], c.ends[:0]
+		c.arena = c.arena[:0]
 	}
 }
 
@@ -242,6 +242,46 @@ func BenchmarkFlushChunkBurst(b *testing.B) {
 	b.ReportAllocs()
 	for range b.N {
 		for range 20 {
+			_ = c.WriteRaw(pk)
+		}
+		_ = c.Flush()
+	}
+}
+
+// BenchmarkFlushChunkBurstGaps is a player whose chunk bursts come more than a second
+// apart: the Conn lets its big buffer go in between, and the next burst must not grow
+// a new one from nothing.
+func BenchmarkFlushChunkBurstGaps(b *testing.B) {
+	t := &discardTransport{}
+	c := serverConn(t)
+	pk := make([]byte, 10<<10)
+	pk[0] = byte(packet.IDLevelChunk)
+	small := []byte{byte(packet.IDLevelChunk), 1, 2}
+	b.ReportAllocs()
+	for range b.N {
+		for range 20 {
+			_ = c.WriteRaw(pk)
+		}
+		_ = c.Flush()
+		for range bigBufferIdle {
+			_ = c.WriteRaw(small)
+			_ = c.Flush()
+		}
+	}
+}
+
+// BenchmarkFlushJoin is one player's join batch: about 2 MB of registries in one flush,
+// on a Conn of its own as every joiner has.
+func BenchmarkFlushJoin(b *testing.B) {
+	pk := make([]byte, 64<<10)
+	pk[0] = byte(packet.IDItemRegistry)
+	for i := range pk[1:] {
+		pk[i+1] = byte(i * 7)
+	}
+	b.ReportAllocs()
+	for range b.N {
+		c := serverConn(&discardTransport{})
+		for range 30 {
 			_ = c.WriteRaw(pk)
 		}
 		_ = c.Flush()

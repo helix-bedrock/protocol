@@ -84,6 +84,26 @@ func (encoder *Encoder) EnableLegacyCompression(compression Compression) {
 // Encode encodes the packets passed. It writes all of them as a single packet which is  compressed and
 // optionally encrypted.
 func (encoder *Encoder) Encode(packets [][]byte) error {
+	return encoder.encode(packets, nil)
+}
+
+// EncodeBatch is Encode for a batch body already built: each packet prefixed with its
+// length as a varuint32 (AppendBatchPacket), back to back. A body that is compressed is
+// read in place, with no copy.
+func (encoder *Encoder) EncodeBatch(body []byte) error {
+	return encoder.encode(nil, body)
+}
+
+// AppendBatchPacket appends packet to a batch body for EncodeBatch: its length as a
+// varuint32, then the packet.
+func AppendBatchPacket(body, packet []byte) []byte {
+	var l [5]byte
+	body = append(body, l[:putVaruint32(&l, uint32(len(packet)))]...) //nolint:gosec // packets are far below 4 GB
+	return append(body, packet...)
+}
+
+// encode is Encode of packets, or EncodeBatch of body when packets is nil.
+func (encoder *Encoder) encode(packets [][]byte, body []byte) error {
 	buf := internal.BufferPool.Get().(*bytes.Buffer)
 	var compressedBuf *bytes.Buffer
 	defer func() {
@@ -107,60 +127,75 @@ func (encoder *Encoder) Encode(packets [][]byte) error {
 	}
 	batchStart := buf.Len()
 
-	var l [5]byte
-	for _, packet := range packets {
-		// Each packet is prefixed with a varuint32 specifying the length of the packet.
-		if _, err := buf.Write(l[:putVaruint32(&l, uint32(len(packet)))]); err != nil {
-			return fmt.Errorf("encode batch: write packet length: %w", err)
+	batch := body
+	if packets != nil {
+		// Room for the whole batch at once: a join's batch of registries is megabytes, and
+		// growing to it step by step copies it several times.
+		size := 0
+		for _, packet := range packets {
+			size += 5 + len(packet)
 		}
-		if _, err := buf.Write(packet); err != nil {
-			return fmt.Errorf("encode batch: write packet payload: %w", err)
+		buf.Grow(size + 8)
+		var l [5]byte
+		for _, packet := range packets {
+			// Each packet is prefixed with a varuint32 specifying the length of the packet.
+			_, _ = buf.Write(l[:putVaruint32(&l, uint32(len(packet)))]) //nolint:gosec // packets are far below 4 GB
+			_, _ = buf.Write(packet)
 		}
+		batch = buf.Bytes()[batchStart:]
+	}
+	// uncompressed is the batch sent as it is, after the header in buf.
+	uncompressed := func() []byte {
+		if packets == nil {
+			buf.Grow(len(body) + 8)
+			_, _ = buf.Write(body)
+		}
+		return buf.Bytes()
 	}
 
-	data := buf.Bytes()
-	if compression != nil {
-		batch := data[batchStart:]
-		switch {
-		case encoder.legacyCompression:
-			compressedBuf = internal.BufferPool.Get().(*bytes.Buffer)
-			_, _ = compressedBuf.Write(encoder.header)
-			var err error
-			if appender, ok := compression.(appendCompression); ok {
-				if n := appender.MaxCompressedLen(len(batch)); n > 0 {
-					compressedBuf.Grow(n)
-				}
-				data, err = appender.CompressAppend(compressedBuf.Bytes(), batch)
-			} else {
-				compressed, compressErr := compression.Compress(batch)
-				err = compressErr
-				data = append(compressedBuf.Bytes(), compressed...)
+	var data []byte
+	switch {
+	case compression == nil:
+		data = uncompressed()
+	case encoder.legacyCompression:
+		compressedBuf = internal.BufferPool.Get().(*bytes.Buffer)
+		_, _ = compressedBuf.Write(encoder.header)
+		var err error
+		if appender, ok := compression.(appendCompression); ok {
+			if n := appender.MaxCompressedLen(len(batch)); n > 0 {
+				compressedBuf.Grow(n)
 			}
-			if err != nil {
-				return fmt.Errorf("compress legacy batch: %w", err)
+			data, err = appender.CompressAppend(compressedBuf.Bytes(), batch)
+		} else {
+			compressed, compressErr := compression.Compress(batch)
+			err = compressErr
+			data = append(compressedBuf.Bytes(), compressed...)
+		}
+		if err != nil {
+			return fmt.Errorf("compress legacy batch: %w", err)
+		}
+	case len(batch) < encoder.compressionThreshold:
+		data = uncompressed()
+		data[len(encoder.header)] = byte(NopCompression.EncodeCompression())
+	default:
+		compressedBuf = internal.BufferPool.Get().(*bytes.Buffer)
+		_, _ = compressedBuf.Write(encoder.header)
+		_ = compressedBuf.WriteByte(byte(compression.EncodeCompression()))
+		var err error
+		if appender, ok := compression.(appendCompression); ok {
+			if n := appender.MaxCompressedLen(len(batch)); n > 0 {
+				compressedBuf.Grow(n)
 			}
-		case len(batch) < encoder.compressionThreshold:
-			data[len(encoder.header)] = byte(NopCompression.EncodeCompression())
-		default:
-			compressedBuf = internal.BufferPool.Get().(*bytes.Buffer)
-			_, _ = compressedBuf.Write(encoder.header)
-			_ = compressedBuf.WriteByte(byte(compression.EncodeCompression()))
-			var err error
-			if appender, ok := compression.(appendCompression); ok {
-				if n := appender.MaxCompressedLen(len(batch)); n > 0 {
-					compressedBuf.Grow(n)
-				}
-				dst := compressedBuf.Bytes()
-				data, err = appender.CompressAppend(dst, batch)
-			} else {
-				dst := compressedBuf.Bytes()
-				var compressed []byte
-				compressed, err = compression.Compress(batch)
-				data = append(dst, compressed...) //nolint:gocritic // dst is reused as data on purpose
-			}
-			if err != nil {
-				return fmt.Errorf("compress batch: %w", err)
-			}
+			dst := compressedBuf.Bytes()
+			data, err = appender.CompressAppend(dst, batch)
+		} else {
+			dst := compressedBuf.Bytes()
+			var compressed []byte
+			compressed, err = compression.Compress(batch)
+			data = append(dst, compressed...) //nolint:gocritic // dst is reused as data on purpose
+		}
+		if err != nil {
+			return fmt.Errorf("compress batch: %w", err)
 		}
 	}
 
