@@ -159,10 +159,10 @@ func (e *Encoder) encode(val reflect.Value, tagName string) error {
 		return e.Encoding.WriteInt64(e.w, val.Int())
 
 	case reflect.Float32:
-		return e.Encoding.WriteFloat32(e.w, float32(val.Float()))
+		return e.Encoding.WriteFloat32(e.w, noNaN(float32(val.Float())))
 
 	case reflect.Float64:
-		return e.Encoding.WriteFloat64(e.w, val.Float())
+		return e.Encoding.WriteFloat64(e.w, noNaN(val.Float()))
 
 	case reflect.Array:
 		switch val.Type().Elem().Kind() {
@@ -347,12 +347,12 @@ func (e *Encoder) marshalAny(v any, tagName string) error {
 		if err := e.writeTag(tagFloat32, tagName); err != nil {
 			return err
 		}
-		return e.Encoding.WriteFloat32(e.w, x)
+		return e.Encoding.WriteFloat32(e.w, noNaN(x))
 	case float64:
 		if err := e.writeTag(tagFloat64, tagName); err != nil {
 			return err
 		}
-		return e.Encoding.WriteFloat64(e.w, x)
+		return e.Encoding.WriteFloat64(e.w, noNaN(x))
 	case string:
 		if err := e.writeTag(tagString, tagName); err != nil {
 			return err
@@ -423,4 +423,13 @@ func (e *Encoder) writeTag(t tagType, tagName string) error {
 		return nil
 	}
 	return e.Encoding.WriteString(e.w, tagName)
+}
+
+// noNaN is x, or 0 when x is not a number. Float tags never hold NaN, written or read, as in
+// BDS.
+func noNaN[T float32 | float64](x T) T {
+	if math.IsNaN(float64(x)) {
+		return 0
+	}
+	return x
 }

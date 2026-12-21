@@ -225,6 +225,7 @@ func (d *Decoder) unmarshalTag(val reflect.Value, t tagType, tagName string) err
 		if err != nil {
 			return err
 		}
+		value = noNaN(value)
 		switch {
 		case k == reflect.Float32:
 			val.SetFloat(float64(value))
@@ -238,6 +239,7 @@ func (d *Decoder) unmarshalTag(val reflect.Value, t tagType, tagName string) err
 		if err != nil {
 			return err
 		}
+		value = noNaN(value)
 		switch {
 		case k == reflect.Float64:
 			val.SetFloat(value)
