@@ -245,7 +245,7 @@ func (s *Service) discover(ctx context.Context) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	u = u.JoinPath("/api/v1.0/discovery", ClientType, "builds", s.conf.Build)
+	u = u.JoinPath("/api/v1.0/discovery", ClientType, "builds", url.PathEscape(s.conf.Build))
 	var res struct {
 		Result struct {
 			ServiceEnvironments map[string]map[string]struct {
