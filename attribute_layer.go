@@ -1,5 +1,7 @@
 package protocol
 
+import "github.com/helix-bedrock/protocol/internal/enumname"
+
 const (
 	AttributeLayerPayloadTypeUpdateLayers = iota
 	AttributeLayerPayloadTypeUpdateSettings
@@ -50,76 +52,45 @@ const (
 // The operation names BDS writes, by operation value: the lowercase enum names. BDS always writes the
 // operation of an attribute, as this name.
 var (
-	boolOperationNames   = [...]string{"override", "alpha_blend", "and", "nand", "or", "nor", "xor", "xnor"}
-	floatOperationNames  = [...]string{"override", "alpha_blend", "add", "subtract", "multiply", "minimum", "maximum"}
-	colourOperationNames = [...]string{"override", "alpha_blend", "add", "subtract", "multiply"}
-	stringOperationNames = [...]string{"override"}
+	boolOperationNames   = enumname.Table{"override", "alpha_blend", "and", "nand", "or", "nor", "xor", "xnor"}
+	floatOperationNames  = enumname.Table{"override", "alpha_blend", "add", "subtract", "multiply", "minimum", "maximum"}
+	colourOperationNames = enumname.Table{"override", "alpha_blend", "add", "subtract", "multiply"}
+	stringOperationNames = enumname.Table{"override"}
 )
 
-// operationName returns the name of operation x in names, or "" if it has none.
-func operationName(x int32, names []string) string {
-	if x < 0 || int(x) >= len(names) {
-		return ""
+// operation encodes/decodes an operation as its word in names; what names the enum in an error.
+func operation(r IO, x *int32, names enumname.Table, what string) {
+	name := ""
+	if x := int(*x); x >= 0 && x < len(names) {
+		name = names[x]
 	}
-	return names[x]
+	r.String(&name)
+	v, ok := names.Value(name)
+	if !ok {
+		r.UnknownEnumOption(name, what)
+		return
+	}
+	*x = int32(v) //nolint:gosec // an index into a short table
 }
 
 // boolOperation encodes/decodes the operation of a boolean attribute.
 func boolOperation(r IO, x *int32) {
-	name := operationName(*x, boolOperationNames[:])
-	r.String(&name)
-	switch name {
-	case "override", "alpha_blend", "and", "nand", "or", "nor", "xor", "xnor":
-		*x = operationIndex(name, boolOperationNames[:])
-	default:
-		r.UnknownEnumOption(name, "bool attribute operation")
-	}
+	operation(r, x, boolOperationNames, "bool attribute operation")
 }
 
 // floatOperation encodes/decodes the operation of a float attribute.
 func floatOperation(r IO, x *int32) {
-	name := operationName(*x, floatOperationNames[:])
-	r.String(&name)
-	switch name {
-	case "override", "alpha_blend", "add", "subtract", "multiply", "minimum", "maximum":
-		*x = operationIndex(name, floatOperationNames[:])
-	default:
-		r.UnknownEnumOption(name, "float attribute operation")
-	}
+	operation(r, x, floatOperationNames, "float attribute operation")
 }
 
 // colourOperation encodes/decodes the operation of a colour attribute.
 func colourOperation(r IO, x *int32) {
-	name := operationName(*x, colourOperationNames[:])
-	r.String(&name)
-	switch name {
-	case "override", "alpha_blend", "add", "subtract", "multiply":
-		*x = operationIndex(name, colourOperationNames[:])
-	default:
-		r.UnknownEnumOption(name, "colour attribute operation")
-	}
+	operation(r, x, colourOperationNames, "colour attribute operation")
 }
 
 // stringOperation reads or writes the name of a string attribute operation.
 func stringOperation(r IO, x *int32) {
-	name := operationName(*x, stringOperationNames[:])
-	r.String(&name)
-	switch name {
-	case "override":
-		*x = operationIndex(name, stringOperationNames[:])
-	default:
-		r.UnknownEnumOption(name, "string attribute operation")
-	}
-}
-
-// operationIndex returns the value of the operation called name in names, which holds it.
-func operationIndex(name string, names []string) int32 {
-	for i, n := range names {
-		if n == name {
-			return int32(i) //nolint:gosec // i is below len(names), which is small
-		}
-	}
-	return 0
+	operation(r, x, stringOperationNames, "string attribute operation")
 }
 
 // AttributeData represents a polymorphic attribute value.

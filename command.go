@@ -2,6 +2,7 @@ package protocol
 
 import (
 	"github.com/google/uuid"
+	"github.com/helix-bedrock/protocol/internal/enumname"
 )
 
 const (
@@ -384,118 +385,58 @@ func (x *CommandOutputMessage) Marshal(r IO) {
 	OptionalFunc(r, &x.RawMessage, r.String)
 }
 
-func commandOriginToString(x uint32) string {
-	switch x {
-	case CommandOriginPlayer:
-		return "player"
-	case CommandOriginBlock:
-		return "commandblock"
-	case CommandOriginMinecartBlock:
-		return "minecartcommandblock"
-	case CommandOriginDevConsole:
-		return "devconsole"
-	case CommandOriginTest:
-		return "test"
-	case CommandOriginAutomationPlayer:
-		return "automationplayer"
-	case CommandOriginClientAutomation:
-		return "clientautomation"
-	case CommandOriginDedicatedServer:
-		return "dedicatedserver"
-	case CommandOriginEntity:
-		return "entity"
-	case CommandOriginVirtual:
-		return "virtual"
-	case CommandOriginGameArgument:
-		return "gameargument"
-	case CommandOriginEntityServer:
-		return "entityserver"
-	case CommandOriginPrecompiled:
-		return "precompiled"
-	case CommandOriginGameDirectorEntityServer:
-		return "gamedirectorentityserver"
-	case CommandOriginScript:
-		return "scripting"
-	case CommandOriginExecutor:
-		return "executecontext"
-	default:
-		return "unknown"
-	}
+// commandOriginNames are the words of the command origins, by value.
+var commandOriginNames = enumname.Table{
+	CommandOriginPlayer:                   "player",
+	CommandOriginBlock:                    "commandblock",
+	CommandOriginMinecartBlock:            "minecartcommandblock",
+	CommandOriginDevConsole:               "devconsole",
+	CommandOriginTest:                     "test",
+	CommandOriginAutomationPlayer:         "automationplayer",
+	CommandOriginClientAutomation:         "clientautomation",
+	CommandOriginDedicatedServer:          "dedicatedserver",
+	CommandOriginEntity:                   "entity",
+	CommandOriginVirtual:                  "virtual",
+	CommandOriginGameArgument:             "gameargument",
+	CommandOriginEntityServer:             "entityserver",
+	CommandOriginPrecompiled:              "precompiled",
+	CommandOriginGameDirectorEntityServer: "gamedirectorentityserver",
+	CommandOriginScript:                   "scripting",
+	CommandOriginExecutor:                 "executecontext",
 }
 
+// commandOriginToString returns the word of value x.
+func commandOriginToString(x uint32) string { return commandOriginNames.Name(int(x)) }
+
+// commandOriginFromString reads the value of word s into x.
 func commandOriginFromString(r IO, x *uint32, s string) {
-	switch s {
-	case "player":
-		*x = CommandOriginPlayer
-	case "commandblock":
-		*x = CommandOriginBlock
-	case "minecartcommandblock":
-		*x = CommandOriginMinecartBlock
-	case "devconsole":
-		*x = CommandOriginDevConsole
-	case "test":
-		*x = CommandOriginTest
-	case "automationplayer":
-		*x = CommandOriginAutomationPlayer
-	case "clientautomation":
-		*x = CommandOriginClientAutomation
-	case "dedicatedserver":
-		*x = CommandOriginDedicatedServer
-	case "entity":
-		*x = CommandOriginEntity
-	case "virtual":
-		*x = CommandOriginVirtual
-	case "gameargument":
-		*x = CommandOriginGameArgument
-	case "entityserver":
-		*x = CommandOriginEntityServer
-	case "precompiled":
-		*x = CommandOriginPrecompiled
-	case "gamedirectorentityserver":
-		*x = CommandOriginGameDirectorEntityServer
-	case "scripting":
-		*x = CommandOriginScript
-	case "executecontext":
-		*x = CommandOriginExecutor
-	default:
+	v, ok := commandOriginNames.Value(s)
+	if !ok {
 		r.InvalidValue(s, "origin", "unknown origin")
+		return
 	}
+	*x = uint32(v) //nolint:gosec // an index into a short table
 }
 
-func commandPermissionToString(x byte) string {
-	switch x {
-	case CommandPermissionLevelAny:
-		return "any"
-	case CommandPermissionLevelGameDirectors:
-		return "gamedirectors"
-	case CommandPermissionLevelAdmin:
-		return "admin"
-	case CommandPermissionLevelHost:
-		return "host"
-	case CommandPermissionLevelOwner:
-		return "owner"
-	case CommandPermissionLevelInternal:
-		return "internal"
-	default:
-		return "unknown"
-	}
+// commandPermissionNames are the words of the command permission levels, by value.
+var commandPermissionNames = enumname.Table{
+	CommandPermissionLevelAny:           "any",
+	CommandPermissionLevelGameDirectors: "gamedirectors",
+	CommandPermissionLevelAdmin:         "admin",
+	CommandPermissionLevelHost:          "host",
+	CommandPermissionLevelOwner:         "owner",
+	CommandPermissionLevelInternal:      "internal",
 }
 
+// commandPermissionToString returns the word of value x.
+func commandPermissionToString(x byte) string { return commandPermissionNames.Name(int(x)) }
+
+// commandPermissionFromString reads the value of word s into x.
 func commandPermissionFromString(r IO, x *byte, s string) {
-	switch s {
-	case "any":
-		*x = CommandPermissionLevelAny
-	case "gamedirectors":
-		*x = CommandPermissionLevelGameDirectors
-	case "admin":
-		*x = CommandPermissionLevelAdmin
-	case "host":
-		*x = CommandPermissionLevelHost
-	case "owner":
-		*x = CommandPermissionLevelOwner
-	case "internal":
-		*x = CommandPermissionLevelInternal
-	default:
+	v, ok := commandPermissionNames.Value(s)
+	if !ok {
 		r.InvalidValue(s, "permissionLevel", "unknown permission level")
+		return
 	}
+	*x = byte(v) //nolint:gosec // an index into a short table
 }

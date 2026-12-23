@@ -2,6 +2,7 @@ package packet
 
 import (
 	"github.com/helix-bedrock/protocol"
+	"github.com/helix-bedrock/protocol/internal/enumname"
 )
 
 const (
@@ -62,52 +63,28 @@ func (pk *Animate) Marshal(io protocol.IO) {
 	io.Uint8(&pk.Hand)
 }
 
+// swingSourceFromString reads the value of word s into x.
 func swingSourceFromString(io protocol.IO, x *uint8, s string) {
-	switch s {
-	case "none":
-		*x = AnimateSwingSourceNone
-	case "build":
-		*x = AnimateSwingSourceBuild
-	case "mine":
-		*x = AnimateSwingSourceMine
-	case "interact":
-		*x = AnimateSwingSourceInteract
-	case "attack":
-		*x = AnimateSwingSourceAttack
-	case "useitem":
-		*x = AnimateSwingSourceUseItem
-	case "throwitem":
-		*x = AnimateSwingSourceThrowItem
-	case "dropitem":
-		*x = AnimateSwingSourceDropItem
-	case "event":
-		*x = AnimateSwingSourceEvent
-	default:
+	v, ok := swingSourceNames.Value(s)
+	if !ok {
 		io.InvalidValue(s, "swingSource", "unknown source")
+		return
 	}
+	*x = uint8(v) //nolint:gosec // an index into a short table
 }
 
-func swingSourceToString(x uint8) string {
-	switch x {
-	case AnimateSwingSourceNone:
-		return "none"
-	case AnimateSwingSourceBuild:
-		return "build"
-	case AnimateSwingSourceMine:
-		return "mine"
-	case AnimateSwingSourceInteract:
-		return "interact"
-	case AnimateSwingSourceAttack:
-		return "attack"
-	case AnimateSwingSourceUseItem:
-		return "useitem"
-	case AnimateSwingSourceThrowItem:
-		return "throwitem"
-	case AnimateSwingSourceDropItem:
-		return "dropitem"
-	case AnimateSwingSourceEvent:
-		return "event"
-	default:
-		return "unknown"
-	}
+// swingSourceNames are the words of the swing sources, by value.
+var swingSourceNames = enumname.Table{
+	AnimateSwingSourceNone:      "none",
+	AnimateSwingSourceBuild:     "build",
+	AnimateSwingSourceMine:      "mine",
+	AnimateSwingSourceInteract:  "interact",
+	AnimateSwingSourceAttack:    "attack",
+	AnimateSwingSourceUseItem:   "useitem",
+	AnimateSwingSourceThrowItem: "throwitem",
+	AnimateSwingSourceDropItem:  "dropitem",
+	AnimateSwingSourceEvent:     "event",
 }
+
+// swingSourceToString returns the word of value x.
+func swingSourceToString(x uint8) string { return swingSourceNames.Name(int(x)) }

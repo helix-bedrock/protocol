@@ -43,7 +43,8 @@ go test -race ./...
   A packet the pool knows but cannot decode comes back from `ReadPacket` as a
   `*conn.DecodeError` with its ID and a copy of its raw payload, so a server can log it.
 - `version`: the `Protocol` interface; `conn` converts every packet through it.
-- `internal`: small shared helpers; `internal/hook` is the hook list.
+- `internal`: small shared helpers; `internal/hook` is the hook list, `internal/enumname`
+  the tables of enums the protocol writes as words (the schema generator reads them).
 - `internal/protodef` and `cmd/protodef`: generate a ProtoDef schema (minecraft-data's
   `protocol.json` format) from the `Marshal` methods. When a packet changes, run
   `go test ./internal/protodef`: it checks the schema against the Reader and Writer, and

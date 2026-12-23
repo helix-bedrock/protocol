@@ -1,6 +1,6 @@
 # What protocol does
 
-Status as of 2026-12-08: **in development**, at protocol 2259 (Minecraft 1.26.70).
+Status as of 2026-12-23: **in development**, at protocol 2259 (Minecraft 1.26.70).
 
 ## What works
 

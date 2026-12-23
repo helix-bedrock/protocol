@@ -39,7 +39,7 @@ func (g *gen) place(x ast.Expr, e *env) (string, bool) {
 		}
 		if v, ok := o.(*types.Var); ok {
 			if v.Parent() == v.Pkg().Scope() {
-				return "G:" + v.Name(), true
+				return globalPlace + v.Name(), true
 			}
 			return fmt.Sprintf("L:%s@%d", v.Name(), v.Pos()), true
 		}
@@ -53,7 +53,7 @@ func (g *gen) place(x ast.Expr, e *env) (string, bool) {
 			return base + "." + x.Sel.Name, true
 		}
 		if o, ok := g.p.info.Uses[x.Sel].(*types.Var); ok {
-			return "G:" + o.Name(), true
+			return globalPlace + o.Name(), true
 		}
 		return "", false
 	case *ast.StarExpr:
@@ -105,7 +105,7 @@ func placeName(place string) string {
 	if place == "" {
 		return ""
 	}
-	if strings.HasPrefix(place, "L:") || strings.HasPrefix(place, "G:") {
+	if strings.HasPrefix(place, "L:") || strings.HasPrefix(place, globalPlace) {
 		place = place[2:]
 		if i := strings.IndexByte(place, '@'); i >= 0 {
 			rest := place[i:]
@@ -197,7 +197,7 @@ func (g *gen) bind(lhs, rhs ast.Expr, e *env, define bool) {
 	// A local taking the address of a value, or copying a reference to it (a pointer or
 	// interface), stands for that value. A copy of a plain value stands for it only
 	// until something is read into the copy (see target).
-	if p, ok := g.place(rhs, e); ok && !strings.HasPrefix(p, "G:") {
+	if p, ok := g.place(rhs, e); ok && !strings.HasPrefix(p, globalPlace) {
 		u, isAddr := unparen(rhs).(*ast.UnaryExpr)
 		if isAddr && u.Op == token.AND || isPlaceExpr(rhs) && isReference(g.p.info.TypeOf(rhs)) {
 			e.vars[o] = &binding{place: p}

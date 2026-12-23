@@ -137,6 +137,7 @@ func (g *gen) call(c *ast.CallExpr, e *env, sc *scope) {
 	}
 	switch f := fun.(type) {
 	case *ast.SelectorExpr:
+		g.tableValues(c, f, e, sc)
 		if g.isIO(f.X, e) {
 			g.ioCall(f.Sel.Name, c, e, sc)
 			return

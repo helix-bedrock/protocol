@@ -3,6 +3,8 @@ package protocol
 import (
 	"image/color"
 
+	"github.com/helix-bedrock/protocol/internal/enumname"
+
 	"github.com/go-gl/mathgl/mgl32"
 )
 
@@ -52,153 +54,55 @@ const (
 	EasingTypeInverseLerp
 )
 
-// easingTypeFromString looks up an easing type from a string and writes the result to x.
+// easingTypeFromString reads the value of word s into x.
 func easingTypeFromString(io IO, x *int32, s string) {
-	switch s {
-	case "linear":
-		*x = EasingTypeLinear
-	case "spring":
-		*x = EasingTypeSpring
-	case "in_quad":
-		*x = EasingTypeInQuad
-	case "out_quad":
-		*x = EasingTypeOutQuad
-	case "in_out_quad":
-		*x = EasingTypeInOutQuad
-	case "in_cubic":
-		*x = EasingTypeInCubic
-	case "out_cubic":
-		*x = EasingTypeOutCubic
-	case "in_out_cubic":
-		*x = EasingTypeInOutCubic
-	case "in_quart":
-		*x = EasingTypeInQuart
-	case "out_quart":
-		*x = EasingTypeOutQuart
-	case "in_out_quart":
-		*x = EasingTypeInOutQuart
-	case "in_quint":
-		*x = EasingTypeInQuint
-	case "out_quint":
-		*x = EasingTypeOutQuint
-	case "in_out_quint":
-		*x = EasingTypeInOutQuint
-	case "in_sine":
-		*x = EasingTypeInSine
-	case "out_sine":
-		*x = EasingTypeOutSine
-	case "in_out_sine":
-		*x = EasingTypeInOutSine
-	case "in_expo":
-		*x = EasingTypeInExpo
-	case "out_expo":
-		*x = EasingTypeOutExpo
-	case "in_out_expo":
-		*x = EasingTypeInOutExpo
-	case "in_circ":
-		*x = EasingTypeInCirc
-	case "out_circ":
-		*x = EasingTypeOutCirc
-	case "in_out_circ":
-		*x = EasingTypeInOutCirc
-	case "in_back":
-		*x = EasingTypeInBack
-	case "out_back":
-		*x = EasingTypeOutBack
-	case "in_out_back":
-		*x = EasingTypeInOutBack
-	case "in_elastic":
-		*x = EasingTypeInElastic
-	case "out_elastic":
-		*x = EasingTypeOutElastic
-	case "in_out_elastic":
-		*x = EasingTypeInOutElastic
-	case "in_bounce":
-		*x = EasingTypeInBounce
-	case "out_bounce":
-		*x = EasingTypeOutBounce
-	case "in_out_bounce":
-		*x = EasingTypeInOutBounce
-	case "inverse_lerp":
-		*x = EasingTypeInverseLerp
-	default:
+	v, ok := easingTypeNames.Value(s)
+	if !ok {
 		io.InvalidValue(s, "easingType", "unknown easing type")
+		return
 	}
+	*x = int32(v) //nolint:gosec // an index into a short table
 }
 
-// easingTypeToString looks up an easing type constant and returns the string representation.
-func easingTypeToString(x int32) string {
-	switch x {
-	case EasingTypeLinear:
-		return "linear"
-	case EasingTypeSpring:
-		return "spring"
-	case EasingTypeInQuad:
-		return "in_quad"
-	case EasingTypeOutQuad:
-		return "out_quad"
-	case EasingTypeInOutQuad:
-		return "in_out_quad"
-	case EasingTypeInCubic:
-		return "in_cubic"
-	case EasingTypeOutCubic:
-		return "out_cubic"
-	case EasingTypeInOutCubic:
-		return "in_out_cubic"
-	case EasingTypeInQuart:
-		return "in_quart"
-	case EasingTypeOutQuart:
-		return "out_quart"
-	case EasingTypeInOutQuart:
-		return "in_out_quart"
-	case EasingTypeInQuint:
-		return "in_quint"
-	case EasingTypeOutQuint:
-		return "out_quint"
-	case EasingTypeInOutQuint:
-		return "in_out_quint"
-	case EasingTypeInSine:
-		return "in_sine"
-	case EasingTypeOutSine:
-		return "out_sine"
-	case EasingTypeInOutSine:
-		return "in_out_sine"
-	case EasingTypeInExpo:
-		return "in_expo"
-	case EasingTypeOutExpo:
-		return "out_expo"
-	case EasingTypeInOutExpo:
-		return "in_out_expo"
-	case EasingTypeInCirc:
-		return "in_circ"
-	case EasingTypeOutCirc:
-		return "out_circ"
-	case EasingTypeInOutCirc:
-		return "in_out_circ"
-	case EasingTypeInBack:
-		return "in_back"
-	case EasingTypeOutBack:
-		return "out_back"
-	case EasingTypeInOutBack:
-		return "in_out_back"
-	case EasingTypeInElastic:
-		return "in_elastic"
-	case EasingTypeOutElastic:
-		return "out_elastic"
-	case EasingTypeInOutElastic:
-		return "in_out_elastic"
-	case EasingTypeInBounce:
-		return "in_bounce"
-	case EasingTypeOutBounce:
-		return "out_bounce"
-	case EasingTypeInOutBounce:
-		return "in_out_bounce"
-	case EasingTypeInverseLerp:
-		return "inverse_lerp"
-	default:
-		return "unknown"
-	}
+// easingTypeNames are the words of the easing types, by value.
+var easingTypeNames = enumname.Table{
+	EasingTypeLinear:       "linear",
+	EasingTypeSpring:       "spring",
+	EasingTypeInQuad:       "in_quad",
+	EasingTypeOutQuad:      "out_quad",
+	EasingTypeInOutQuad:    "in_out_quad",
+	EasingTypeInCubic:      "in_cubic",
+	EasingTypeOutCubic:     "out_cubic",
+	EasingTypeInOutCubic:   "in_out_cubic",
+	EasingTypeInQuart:      "in_quart",
+	EasingTypeOutQuart:     "out_quart",
+	EasingTypeInOutQuart:   "in_out_quart",
+	EasingTypeInQuint:      "in_quint",
+	EasingTypeOutQuint:     "out_quint",
+	EasingTypeInOutQuint:   "in_out_quint",
+	EasingTypeInSine:       "in_sine",
+	EasingTypeOutSine:      "out_sine",
+	EasingTypeInOutSine:    "in_out_sine",
+	EasingTypeInExpo:       "in_expo",
+	EasingTypeOutExpo:      "out_expo",
+	EasingTypeInOutExpo:    "in_out_expo",
+	EasingTypeInCirc:       "in_circ",
+	EasingTypeOutCirc:      "out_circ",
+	EasingTypeInOutCirc:    "in_out_circ",
+	EasingTypeInBack:       "in_back",
+	EasingTypeOutBack:      "out_back",
+	EasingTypeInOutBack:    "in_out_back",
+	EasingTypeInElastic:    "in_elastic",
+	EasingTypeOutElastic:   "out_elastic",
+	EasingTypeInOutElastic: "in_out_elastic",
+	EasingTypeInBounce:     "in_bounce",
+	EasingTypeOutBounce:    "out_bounce",
+	EasingTypeInOutBounce:  "in_out_bounce",
+	EasingTypeInverseLerp:  "inverse_lerp",
 }
+
+// easingTypeToString returns the word of value x.
+func easingTypeToString(x int32) string { return easingTypeNames.Name(int(x)) }
 
 const (
 	SplineTypeCatmullRom = "catmullrom"

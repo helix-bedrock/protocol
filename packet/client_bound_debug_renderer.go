@@ -3,6 +3,8 @@ package packet
 import (
 	"image/color"
 
+	"github.com/helix-bedrock/protocol/internal/enumname"
+
 	"github.com/go-gl/mathgl/mgl32"
 	"github.com/helix-bedrock/protocol"
 )
@@ -54,24 +56,21 @@ func (pk *ClientBoundDebugRenderer) Marshal(io protocol.IO) {
 	protocol.OptionalMarshaler(io, &pk.Data)
 }
 
-func clientBoundDebugRenderToString(x uint32) string {
-	switch x {
-	case ClientBoundDebugRendererClear:
-		return "cleardebugmarkers"
-	case ClientBoundDebugRendererAddCube:
-		return "adddebugmarkercube"
-	default:
-		return "unknown"
-	}
+// debugRendererNames are the words of the debug renderer actions, by value.
+var debugRendererNames = enumname.Table{
+	ClientBoundDebugRendererClear:   "cleardebugmarkers",
+	ClientBoundDebugRendererAddCube: "adddebugmarkercube",
 }
 
+// clientBoundDebugRenderToString returns the word of value x.
+func clientBoundDebugRenderToString(x uint32) string { return debugRendererNames.Name(int(x)) }
+
+// clientBoundDebugRenderFromString reads the value of word s into x.
 func clientBoundDebugRenderFromString(io protocol.IO, x *uint32, s string) {
-	switch s {
-	case "cleardebugmarkers":
-		*x = ClientBoundDebugRendererClear
-	case "adddebugmarkercube":
-		*x = ClientBoundDebugRendererAddCube
-	default:
+	v, ok := debugRendererNames.Value(s)
+	if !ok {
 		io.InvalidValue(s, "type", "unknown type")
+		return
 	}
+	*x = uint32(v) //nolint:gosec // an index into a short table
 }

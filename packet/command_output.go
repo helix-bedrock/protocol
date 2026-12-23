@@ -2,6 +2,7 @@ package packet
 
 import (
 	"github.com/helix-bedrock/protocol"
+	"github.com/helix-bedrock/protocol/internal/enumname"
 )
 
 const (
@@ -52,36 +53,24 @@ func (pk *CommandOutput) Marshal(io protocol.IO) {
 	protocol.OptionalFunc(io, &pk.DataSet, io.String)
 }
 
-func commandOutputTypeToString(x byte) string {
-	switch x {
-	case CommandOutputTypeNone:
-		return "none"
-	case CommandOutputTypeLastOutput:
-		return "lastoutput"
-	case CommandOutputTypeSilent:
-		return "silent"
-	case CommandOutputTypeAllOutput:
-		return "alloutput"
-	case CommandOutputTypeDataSet:
-		return "dataset"
-	default:
-		return "unknown"
-	}
+// commandOutputTypeNames are the words of the command output types, by value.
+var commandOutputTypeNames = enumname.Table{
+	CommandOutputTypeNone:       "none",
+	CommandOutputTypeLastOutput: "lastoutput",
+	CommandOutputTypeSilent:     "silent",
+	CommandOutputTypeAllOutput:  "alloutput",
+	CommandOutputTypeDataSet:    "dataset",
 }
 
+// commandOutputTypeToString returns the word of value x.
+func commandOutputTypeToString(x byte) string { return commandOutputTypeNames.Name(int(x)) }
+
+// commandOutputTypeFromString reads the value of word s into x.
 func commandOutputTypeFromString(io protocol.IO, x *byte, s string) {
-	switch s {
-	case "none":
-		*x = CommandOutputTypeNone
-	case "lastoutput":
-		*x = CommandOutputTypeLastOutput
-	case "silent":
-		*x = CommandOutputTypeSilent
-	case "alloutput":
-		*x = CommandOutputTypeAllOutput
-	case "dataset":
-		*x = CommandOutputTypeDataSet
-	default:
+	v, ok := commandOutputTypeNames.Value(s)
+	if !ok {
 		io.InvalidValue(s, "outputType", "unknown type")
+		return
 	}
+	*x = byte(v) //nolint:gosec // an index into a short table
 }

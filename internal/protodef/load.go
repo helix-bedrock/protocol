@@ -27,6 +27,8 @@ type program struct {
 	files []*ast.File
 	// funcs maps every function and method declared in both packages to its declaration.
 	funcs map[*types.Func]*ast.FuncDecl
+	// tables holds the words of every enumname.Table declared in both packages, by variable name.
+	tables map[string][]string
 }
 
 // load parses and type-checks the root and packet packages of the module in dir.
@@ -36,7 +38,8 @@ func load(dir string) (*program, error) {
 		return nil, err
 	}
 	p := &program{
-		fset: token.NewFileSet(),
+		fset:   token.NewFileSet(),
+		tables: map[string][]string{},
 		info: &types.Info{
 			Types:      map[ast.Expr]types.TypeAndValue{},
 			Defs:       map[*ast.Ident]types.Object{},
@@ -71,6 +74,7 @@ func load(dir string) (*program, error) {
 	}
 	for _, f := range p.files {
 		for _, d := range f.Decls {
+			p.readTables(d)
 			fd, ok := d.(*ast.FuncDecl)
 			if !ok || fd.Body == nil {
 				continue
@@ -145,4 +149,35 @@ func modulePath(goMod string) (string, error) {
 		return "", fmt.Errorf("protodef: read go.mod: %w", err)
 	}
 	return "", fmt.Errorf("protodef: no module line in %s", goMod)
+}
+
+// tableType is the type of the tables between an enum's values and its words.
+const tableType = "/internal/enumname.Table"
+
+// readTables keeps the words of the enumname.Table variables a declaration makes.
+func (p *program) readTables(d ast.Decl) {
+	gd, ok := d.(*ast.GenDecl)
+	if !ok || gd.Tok != token.VAR {
+		return
+	}
+	for _, s := range gd.Specs {
+		vs, ok := s.(*ast.ValueSpec)
+		if !ok || len(vs.Values) != len(vs.Names) {
+			continue
+		}
+		for i, v := range vs.Values {
+			lit, ok := v.(*ast.CompositeLit)
+			if t := p.info.TypeOf(v); !ok || t == nil || !strings.HasSuffix(t.String(), tableType) {
+				continue
+			}
+			for _, el := range lit.Elts {
+				if kv, ok := el.(*ast.KeyValueExpr); ok {
+					el = kv.Value
+				}
+				if w := p.info.Types[el].Value; w != nil {
+					p.tables[vs.Names[i].Name] = append(p.tables[vs.Names[i].Name], constKey(w))
+				}
+			}
+		}
+	}
 }
