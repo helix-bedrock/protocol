@@ -34,9 +34,13 @@ type VideoCaptureAction struct {
 	FilePrefix string
 }
 
-// NewVideoCaptureStart returns BDS's default video capture action: start, 30 frames a second, prefix "Frame_".
+// DefaultFramePrefix is the file name prefix of the frames in BDS's default video capture action.
+const DefaultFramePrefix = "Frame_"
+
+// NewVideoCaptureStart returns BDS's default video capture action: start, 30 frames a second, prefix
+// DefaultFramePrefix.
 func NewVideoCaptureStart() VideoCaptureAction {
-	return VideoCaptureAction{Action: PlayerVideoCaptureActionStart, FrameRate: 30, FilePrefix: "Frame_"}
+	return VideoCaptureAction{Action: PlayerVideoCaptureActionStart, FrameRate: 30, FilePrefix: DefaultFramePrefix}
 }
 
 // ID returns the packet's ID.

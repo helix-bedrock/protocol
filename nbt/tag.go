@@ -21,6 +21,9 @@ const (
 	tagInt64Array
 )
 
+// structTag is the key of the struct tag that gives a field's name in NBT.
+const structTag = "nbt"
+
 // tagType represents the type of NBT tag.
 type tagType byte
 

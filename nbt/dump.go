@@ -40,32 +40,38 @@ func (s *dumpState) indent() string {
 	return strings.Repeat("	", s.currentIndent)
 }
 
+// What a dump shows for a value without a tag.
+const (
+	dumpNil     = "nil"
+	dumpUnknown = "unknown"
+)
+
 // encodeTagType encodes the type of the value passed to an NBT tag name. The way these are translated can be
 // found in the doc.go file.
 func (s *dumpState) encodeTagType(val any) string {
 	if val == nil {
-		return "nil"
+		return dumpNil
 	}
 	switch val.(type) {
 	case byte:
-		return "TAG_Byte"
+		return tagByte.String()
 	case int16:
-		return "TAG_Short"
+		return tagInt16.String()
 	case int32:
-		return "TAG_Int"
+		return tagInt32.String()
 	case int64:
-		return "TAG_Long"
+		return tagInt64.String()
 	case float32:
-		return "TAG_Float"
+		return tagFloat32.String()
 	case float64:
-		return "TAG_Double"
+		return tagFloat64.String()
 	case string:
-		return "TAG_String"
+		return tagString.String()
 	}
 	t := reflect.TypeOf(val)
 	switch t.Kind() {
 	case reflect.Map:
-		return "TAG_Compound"
+		return tagStruct.String()
 	case reflect.Slice:
 		elemType := reflect.New(t.Elem()).Elem().Interface()
 
@@ -73,18 +79,18 @@ func (s *dumpState) encodeTagType(val any) string {
 		if v.Len() != 0 && elemType == nil {
 			elemType = v.Index(0).Elem().Interface()
 		}
-		return "TAG_List<" + s.encodeTagType(elemType) + ">"
+		return tagSlice.String() + "<" + s.encodeTagType(elemType) + ">"
 	case reflect.Array:
 		switch t.Elem().Kind() {
 		case reflect.Uint8, reflect.Bool:
-			return "TAG_ByteArray"
+			return tagByteArray.String()
 		case reflect.Int32:
-			return "TAG_IntArray"
+			return tagInt32Array.String()
 		case reflect.Int64:
-			return "TAG_LongArray"
+			return tagInt64Array.String()
 		}
 	}
-	return "unknown"
+	return dumpUnknown
 }
 
 // encodeTagValue encodes a value passed to a format in which they are displayed in the dump string.
@@ -164,5 +170,5 @@ func (s *dumpState) encodeTagValue(val any) string {
 			return b.String()
 		}
 	}
-	return "unknown"
+	return dumpUnknown
 }

@@ -46,6 +46,33 @@ const ClientType = "MinecraftDedicatedServer"
 // userAgent is sent with every request, as the game does.
 const userAgent = "libhttpclient/1.0.0.0"
 
+// DefaultEnvironment is the service environment of released versions.
+const DefaultEnvironment = "prod"
+
+// Parts of the discovery service: its answer for a build is at discoveryPath/<client type>/buildsPath/<build>,
+// and names the service that signs tokens authService.
+const (
+	discoveryPath = "/api/v1.0/discovery"
+	buildsPath    = "builds"
+	authService   = "auth"
+)
+
+// What a key of the service's key set (RFC 7517) must be to verify a token.
+const (
+	// keyTypeRSA is the type ("kty") of an RSA key.
+	keyTypeRSA = "RSA"
+	// keyUseSignature is the use ("use") of a key that signs.
+	keyUseSignature = "sig"
+)
+
+// HTTP headers and the content type of the services' answers.
+const (
+	headerAccept    = "Accept"
+	headerUserAgent = "User-Agent"
+	headerDate      = "Date"
+	contentTypeJSON = "application/json"
+)
+
 // maxBody bounds every response read from the services.
 const maxBody = 1 << 20
 
@@ -60,7 +87,7 @@ type Config struct {
 	// Build is the game version asked for in discovery. If empty,
 	// protocol.CurrentVersion.
 	Build string
-	// Environment is the discovery environment used. If empty, "prod".
+	// Environment is the discovery environment used. If empty, DefaultEnvironment.
 	Environment string
 	// RefreshInterval is the shortest time between two key set downloads
 	// caused by tokens with unknown keys. If 0, one minute. BDS's own limit
@@ -119,7 +146,7 @@ func New(conf Config) *Service {
 		conf.Build = protocol.CurrentVersion
 	}
 	if conf.Environment == "" {
-		conf.Environment = "prod"
+		conf.Environment = DefaultEnvironment
 	}
 	if conf.RefreshInterval <= 0 {
 		conf.RefreshInterval = time.Minute
@@ -245,7 +272,7 @@ func (s *Service) discover(ctx context.Context) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	u = u.JoinPath("/api/v1.0/discovery", ClientType, "builds", url.PathEscape(s.conf.Build))
+	u = u.JoinPath(discoveryPath, ClientType, buildsPath, url.PathEscape(s.conf.Build))
 	var res struct {
 		Result struct {
 			ServiceEnvironments map[string]map[string]struct {
@@ -256,7 +283,7 @@ func (s *Service) discover(ctx context.Context) (string, error) {
 	if err := s.getJSON(ctx, u.String(), &res); err != nil {
 		return "", err
 	}
-	env, ok := res.Result.ServiceEnvironments["auth"][s.conf.Environment]
+	env, ok := res.Result.ServiceEnvironments[authService][s.conf.Environment]
 	if !ok {
 		return "", fmt.Errorf("no auth service in environment %q", s.conf.Environment)
 	}
@@ -307,7 +334,7 @@ func (s *Service) downloadKeys(ctx context.Context, u string) (map[string]*rsa.P
 	}
 	keys := make(map[string]*rsa.PublicKey, len(set.Keys))
 	for _, k := range set.Keys {
-		if k.KeyType != "RSA" || (k.Use != "" && k.Use != "sig") || k.KeyID == "" {
+		if k.KeyType != keyTypeRSA || (k.Use != "" && k.Use != keyUseSignature) || k.KeyID == "" {
 			continue
 		}
 		pub, err := rsaKey(k.N, k.E)
@@ -349,8 +376,8 @@ func (s *Service) getJSON(ctx context.Context, u string, dst any) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", userAgent)
+	req.Header.Set(headerAccept, contentTypeJSON)
+	req.Header.Set(headerUserAgent, userAgent)
 	resp, err := s.conf.HTTPClient.Do(req)
 	if err != nil {
 		return err
@@ -359,7 +386,7 @@ func (s *Service) getJSON(ctx context.Context, u string, dst any) error {
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("GET %s: %s", u, resp.Status)
 	}
-	s.correctClock(resp.Header.Get("Date"))
+	s.correctClock(resp.Header.Get(headerDate))
 	if err := json.NewDecoder(io.LimitReader(resp.Body, maxBody)).Decode(dst); err != nil {
 		return fmt.Errorf("decode %s: %w", u, err)
 	}

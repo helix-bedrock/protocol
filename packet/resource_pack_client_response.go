@@ -2,6 +2,7 @@ package packet
 
 import (
 	"github.com/helix-bedrock/protocol"
+	"github.com/helix-bedrock/protocol/internal/enumname"
 )
 
 const (
@@ -41,10 +42,18 @@ func (pk *ResourcePackClientResponse) Marshal(io protocol.IO) {
 	}
 }
 
+// packResponseNames are the words of the PackResponse constants.
+var packResponseNames = enumname.Table{
+	PackResponseRefused:            "cancel",
+	PackResponseSendPacks:          "downloading",
+	PackResponseAllPacksDownloaded: "downloadingfinished",
+	PackResponseCompleted:          "resourcepackstackfinished",
+}
+
+// resourcePackResponseToString returns the word of response x; false when there is no such response.
 func resourcePackResponseToString(x uint32) (string, bool) {
-	names := [...]string{"cancel", "downloading", "downloadingfinished", "resourcepackstackfinished"}
-	if x >= uint32(len(names)) {
+	if x >= uint32(len(packResponseNames)) {
 		return "", false
 	}
-	return names[x], true //nolint:gosec // x is bounds-checked above
+	return packResponseNames.Name(int(x)), true
 }

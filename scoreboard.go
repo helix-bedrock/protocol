@@ -1,11 +1,21 @@
 package protocol
 
+import "github.com/helix-bedrock/protocol/internal/enumname"
+
 const (
 	ScoreboardIdentityRemove = iota
 	ScoreboardIdentityPlayer
 	ScoreboardIdentityEntity
 	ScoreboardIdentityFakePlayer
 )
+
+// scoreboardEntryNames are the words of the identity types above.
+var scoreboardEntryNames = enumname.Table{
+	ScoreboardIdentityRemove:     "remove",
+	ScoreboardIdentityPlayer:     "changeplayer",
+	ScoreboardIdentityEntity:     "changeentity",
+	ScoreboardIdentityFakePlayer: "changefakeplayer",
+}
 
 // ScoreboardEntry represents a single entry that may be found on a scoreboard. These entries represent a
 // line on the scoreboard each.
@@ -41,12 +51,11 @@ func (x *ScoreboardEntry) Marshal(r IO) {
 	r.Varuint32(&variant)
 	x.IdentityType = byte(variant)
 
-	typeNames := [...]string{"remove", "changeplayer", "changeentity", "changefakeplayer"}
-	if variant >= uint32(len(typeNames)) {
+	if variant >= uint32(len(scoreboardEntryNames)) {
 		r.UnknownEnumOption(variant, "scoreboard entry variant")
 		return
 	}
-	typeName := typeNames[variant]
+	typeName := scoreboardEntryNames.Name(int(variant))
 	r.String(&typeName)
 	r.Varint64(&x.EntryID)
 	switch x.IdentityType {

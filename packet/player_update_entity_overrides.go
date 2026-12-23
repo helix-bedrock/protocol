@@ -2,6 +2,7 @@ package packet
 
 import (
 	"github.com/helix-bedrock/protocol"
+	"github.com/helix-bedrock/protocol/internal/enumname"
 )
 
 const (
@@ -10,6 +11,14 @@ const (
 	PlayerUpdateEntityOverridesTypeInt
 	PlayerUpdateEntityOverridesTypeFloat
 )
+
+// entityOverrideTypeNames are the words of the types above.
+var entityOverrideTypeNames = enumname.Table{
+	PlayerUpdateEntityOverridesTypeClearAll: "clearoverrides",
+	PlayerUpdateEntityOverridesTypeRemove:   "removeoverride",
+	PlayerUpdateEntityOverridesTypeInt:      "setintoverride",
+	PlayerUpdateEntityOverridesTypeFloat:    "setfloatoverride",
+}
 
 // PlayerUpdateEntityOverrides is sent by the server to modify an entity's properties individually.
 type PlayerUpdateEntityOverrides struct {
@@ -38,12 +47,11 @@ func (pk *PlayerUpdateEntityOverrides) Marshal(io protocol.IO) {
 	io.ActorUniqueID(&pk.EntityUniqueID)
 	io.Varuint32(&pk.PropertyIndex)
 	io.Varuint32(&pk.Type)
-	names := [...]string{"clearoverrides", "removeoverride", "setintoverride", "setfloatoverride"}
-	if pk.Type >= uint32(len(names)) {
+	if pk.Type >= uint32(len(entityOverrideTypeNames)) {
 		io.UnknownEnumOption(pk.Type, "entity override type")
 		return
 	}
-	name := names[pk.Type]
+	name := entityOverrideTypeNames.Name(int(pk.Type))
 	io.String(&name)
 	switch pk.Type {
 	case PlayerUpdateEntityOverridesTypeClearAll, PlayerUpdateEntityOverridesTypeRemove:

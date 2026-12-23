@@ -584,7 +584,7 @@ func (data ClientData) Validate() error {
 			return fmt.Errorf("ServerAddress must be a URL, but got %v", data.ServerAddress)
 		}
 		if u.Host == "" || u.Port() == "" || u.Port() != data.ServerAddress[ind+1:] ||
-			(u.Scheme != "https" && u.Scheme != "http") {
+			(u.Scheme != schemeHTTPS && u.Scheme != schemeHTTP) {
 			return fmt.Errorf("ServerAddress is invalid: %v", data.ServerAddress)
 		}
 	} else if err := checkHostPort(data.ServerAddress); err != nil {
@@ -634,14 +634,21 @@ func (data ClientData) Validate() error {
 	return nil
 }
 
+// Schemes a server address that is a URL may have.
+const (
+	schemeHTTP  = "http"
+	schemeHTTPS = "https"
+)
+
 // maxClientText is the longest text in client data other than the encoded skin. Real ones are far
 // shorter.
 const maxClientText = 1024
 
 // checkLengths bounds texts before any is parsed, logged or kept.
 func (data ClientData) checkLengths() error {
+	deviceID := string(data.DeviceID)
 	for name, s := range map[string]string{
-		"CapeId": data.CapeID, "DeviceId": string(data.DeviceID), "DeviceModel": data.DeviceModel, "GameVersion": data.GameVersion,
+		"CapeId": data.CapeID, "DeviceId": deviceID, "DeviceModel": data.DeviceModel, "GameVersion": data.GameVersion,
 		"LanguageCode": data.LanguageCode, "PlatformOfflineId": data.PlatformOfflineID, "PlatformOnlineId": data.PlatformOnlineID,
 		"PlayFabId": data.PlayFabID, "SelfSignedId": data.SelfSignedID, "ServerAddress": data.ServerAddress, "SkinId": data.SkinID,
 		"SkinColor": data.SkinColour, "ArmSize": data.ArmSize, "SkinGeometryDataEngineVersion": data.SkinGeometryVersion,

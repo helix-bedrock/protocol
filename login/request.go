@@ -579,13 +579,16 @@ func (tc tokenClaims) identityData() IdentityData {
 	}
 }
 
+// xuidNamespace comes before the XUID in what the identity UUID is the hash of.
+const xuidNamespace = "pocket-auth-1-xuid:"
+
 // identityFromXUID returns the UUID derived from the player's XUID claimed
 // from the new multiplayer token.
 func identityFromXUID(xuid string) uuid.UUID {
-	// See [github.com/google/uuid.NewHash], This takes 'pocket-auth-1-uuid:' as
+	// See [github.com/google/uuid.NewHash], This takes xuidNamespace as
 	// the name-space instead of UUID and uses the player's XUID to compute a v3 UUID.
 	hash := md5.New() //nolint:gosec // vanilla derives the identity UUID with MD5
-	hash.Write([]byte("pocket-auth-1-xuid:"))
+	hash.Write([]byte(xuidNamespace))
 	hash.Write([]byte(xuid))
 	s := hash.Sum(nil)
 	var id uuid.UUID

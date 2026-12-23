@@ -11,6 +11,9 @@ import (
 	"github.com/helix-bedrock/protocol"
 )
 
+// armSizeSlim is the ArmSize of client data for a skin with slim arms; any other text means wide ones.
+const armSizeSlim = "slim"
+
 // pieceTypeNames maps the persona piece names of the login data to the numbers
 // sent on the wire, in the order of the protocol.PieceType constants.
 var pieceTypeNames = [...]string{
@@ -52,7 +55,7 @@ func (data ClientData) Skin() (protocol.Skin, error) {
 	if s.SkinColour, err = hexColour(data.SkinColour, false); err != nil {
 		return s, fmt.Errorf("skin colour: %w", err)
 	}
-	if data.ArmSize == "slim" {
+	if data.ArmSize == armSizeSlim {
 		s.ArmSize = protocol.ArmSizeSlim
 	} else {
 		s.ArmSize = protocol.ArmSizeWide

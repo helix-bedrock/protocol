@@ -378,7 +378,7 @@ func (e *Encoder) writeStructValues(val reflect.Value) error {
 	for i := 0; i < val.NumField(); i++ {
 		fieldType := val.Type().Field(i)
 		fieldValue := val.Field(i)
-		tag := fieldType.Tag.Get("nbt")
+		tag := fieldType.Tag.Get(structTag)
 		if fieldType.PkgPath != "" || tag == "-" {
 			// Either the PkgPath was not empty, meaning we're dealing with an unexported field, or the
 			// tag was '-', meaning we should skip it.
