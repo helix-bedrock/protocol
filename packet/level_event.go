@@ -5,8 +5,8 @@ import (
 	"github.com/helix-bedrock/protocol"
 )
 
-// The particle types, in BDS 1.26.60's order (its name table, plus the one value it
-// leaves unnamed).
+// The particle types, with the numbers a 1.26.70 server uses. The blank ones are numbers its name
+// table leaves out. Up to WolfArmorCrack they are the same since 1.21.3; later versions only added to the end.
 const (
 	ParticleTypeUndefined = iota
 	ParticleTypeBubble
@@ -82,25 +82,32 @@ const (
 	ParticleTypeCampfireSmokeTall
 	ParticleTypeDragonBreathFire
 	ParticleTypeDragonBreathTrail
+	ParticleTypeBlueFlame
 	ParticleTypeSoul
 	ParticleTypeObsidianTear
 	ParticleTypePortalReverse
 	ParticleTypeSnowflake
+	_
+	_
+	_
+	_
 	ParticleTypeWax
 	ParticleTypeElectricSpark
 	ParticleTypeShriek
 	ParticleTypeSculkSoul
 	ParticleTypeSonicExplosion
+	_
+	_
 	ParticleTypeDustPlume
 	ParticleTypeWhiteSmoke
 	ParticleTypeVaultConnection
 	ParticleTypeWindExplosion
 	ParticleTypeWolfArmorCrack
+	_
 	ParticleTypeCreakingCrumble
 	ParticleTypePaleOakLeaves
 	ParticleTypeEyeblossomOpen
 	ParticleTypeEyeblossomClose
-	ParticleTypeBlueFlame
 	ParticleTypeGreenFlame
 	ParticleTypePauseMobGrowth
 	ParticleTypeResetMobGrowth
