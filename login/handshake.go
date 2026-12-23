@@ -12,6 +12,9 @@ import (
 	"fmt"
 )
 
+// algES384 is the signing algorithm of the handshake token.
+const algES384 = "ES384"
+
 // SaltSize is the size of the salt in the server's handshake token.
 const SaltSize = 16
 
@@ -48,7 +51,7 @@ func ServerHandshake(server *ecdsa.PrivateKey, client *ecdsa.PublicKey) (token [
 	}
 	key = sha256.Sum256(append(salt[:], secret...))
 
-	header, err := json.Marshal(handshakeHeader{Alg: "ES384", X5U: MarshalPublicKey(&server.PublicKey)})
+	header, err := json.Marshal(handshakeHeader{Alg: algES384, X5U: MarshalPublicKey(&server.PublicKey)})
 	if err != nil {
 		return nil, key, err
 	}

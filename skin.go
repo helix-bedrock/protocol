@@ -3,6 +3,7 @@ package protocol
 import (
 	"fmt"
 	"image/color"
+	"strconv"
 	"strings"
 
 	"github.com/google/uuid"
@@ -103,12 +104,9 @@ func (x *Skin) Marshal(r IO) {
 	r.Bool(&x.PersonaCapeOnClassicSkin)
 	r.Bool(&x.PrimaryUser)
 	r.Bool(&x.OverrideAppearance)
-	trusted := "false"
-	if x.Trusted {
-		trusted = "true"
-	}
+	trusted := strconv.FormatBool(x.Trusted)
 	r.String(&trusted)
-	x.Trusted = strings.EqualFold(trusted, "true")
+	x.Trusted = strings.EqualFold(trusted, strconv.FormatBool(true))
 	r.String(&x.ProfileHash)
 }
 
@@ -260,22 +258,30 @@ func (x *PersonaPieceTintColour) Marshal(r IO) {
 	}
 }
 
+// The words of tinted persona pieces that differ between login data and the wire.
+const (
+	loginPiecePrefix     = "persona_"
+	loginPieceHand       = loginPiecePrefix + "hand"
+	wirePieceHands       = "hands"
+	wirePieceUnsupported = "unsupported"
+)
+
 // personaPieceTintWireType converts the persona_* names used in login data to the shorter names used by the
 // v2168 skin codec. The hands type is singular in login data but plural on the wire.
 func personaPieceTintWireType(pieceType string) string {
-	if pieceType == "persona_hand" {
-		return "hands"
+	if pieceType == loginPieceHand {
+		return wirePieceHands
 	}
-	return strings.TrimPrefix(pieceType, "persona_")
+	return strings.TrimPrefix(pieceType, loginPiecePrefix)
 }
 
 // personaPieceTintLoginType converts v2168 wire names back to the persona_* names used in login data.
 func personaPieceTintLoginType(pieceType string) string {
-	if pieceType == "hands" {
-		return "persona_hand"
+	if pieceType == wirePieceHands {
+		return loginPieceHand
 	}
-	if pieceType == "unsupported" {
+	if pieceType == wirePieceUnsupported {
 		return pieceType
 	}
-	return "persona_" + pieceType
+	return loginPiecePrefix + pieceType
 }

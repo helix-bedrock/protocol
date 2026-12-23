@@ -360,7 +360,7 @@ func (w *Writer) StackRequestItem(x *StackRequestItem) {
 	}
 	IntegerFunc(&x.Count, w.Int16)
 	IntegerFunc(&x.BlockRuntimeID, w.Varuint32)
-	w.itemUserData(stackRequestItemUserData(x), hasItem, x.Identifier == "minecraft:shield")
+	w.itemUserData(stackRequestItemUserData(x), hasItem, x.Identifier == shieldName)
 }
 
 func (w *Writer) itemUserData(x itemUserData, present, shield bool) {

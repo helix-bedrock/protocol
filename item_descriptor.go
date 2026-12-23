@@ -57,16 +57,27 @@ func (x *MoLangItemDescriptor) Marshal(r IO) {
 	r.Int16(&x.Version)
 }
 
+// The words that name the kind of an item descriptor.
+const (
+	descriptorWordEmpty   = "empty"
+	descriptorWordDefault = "name"
+	descriptorWordMoLang  = "molang"
+	descriptorWordItemTag = "item_tag"
+)
+
+// shieldName is the item whose user data also holds how long it has been blocking.
+const shieldName = "minecraft:shield"
+
 func itemDescriptorType(x ItemDescriptor) (uint8, string, bool) {
 	switch x.(type) {
 	case nil, *InvalidItemDescriptor:
-		return ItemDescriptorInvalid, "empty", true
+		return ItemDescriptorInvalid, descriptorWordEmpty, true
 	case *DefaultItemDescriptor:
-		return ItemDescriptorDefault, "name", true
+		return ItemDescriptorDefault, descriptorWordDefault, true
 	case *MoLangItemDescriptor:
-		return ItemDescriptorMoLang, "molang", true
+		return ItemDescriptorMoLang, descriptorWordMoLang, true
 	case *ItemTagItemDescriptor:
-		return ItemDescriptorItemTag, "item_tag", true
+		return ItemDescriptorItemTag, descriptorWordItemTag, true
 	default:
 		return 0, "", false
 	}

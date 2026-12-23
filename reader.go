@@ -398,11 +398,11 @@ func (r *Reader) ItemDescriptorCount(i *ItemDescriptorCount) {
 		r.String(&name)
 		var id uint8
 		switch name {
-		case "name":
+		case descriptorWordDefault:
 			id = ItemDescriptorDefault
-		case "molang":
+		case descriptorWordMoLang:
 			id = ItemDescriptorMoLang
-		case "item_tag":
+		case descriptorWordItemTag:
 			id = ItemDescriptorItemTag
 		default:
 			r.UnknownEnumOption(name, "item descriptor type")
@@ -473,7 +473,7 @@ func (r *Reader) StackRequestItem(x *StackRequestItem) {
 	}
 	IntegerFunc(&x.Count, r.Int16)
 	IntegerFunc(&x.BlockRuntimeID, r.Varuint32)
-	data := r.itemUserData(x.Identifier == "minecraft:shield")
+	data := r.itemUserData(x.Identifier == shieldName)
 	x.NBTData, x.CanBePlacedOn, x.CanBreak, x.BlockingTick = data.nbtData, data.canBePlacedOn, data.canBreak, data.blockingTick
 }
 

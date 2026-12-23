@@ -281,9 +281,9 @@ type ClientData struct {
 	ClaimOrder []string `json:"-"`
 }
 
-// clientDataClaimOrder follows the order used by the vanilla Bedrock client. JSON object order does not
+// clientDataClaimNames follows the order used by the vanilla Bedrock client. JSON object order does not
 // affect decoding, but retaining it keeps generated client-data JWTs byte-compatible with vanilla.
-var clientDataClaimOrder = []string{
+var clientDataClaimNames = []string{
 	"AnimatedImageData",
 	"ArmSize",
 	"CapeData",
@@ -338,7 +338,7 @@ var clientDataClaimOrder = []string{
 	"Nonce",
 }
 
-var optionalClientDataClaims = []string{
+var optionalClaimNames = []string{
 	"PlatformUserId",
 	"PlayFabId",
 	"ThirdPartyNameOnly",
@@ -381,7 +381,7 @@ func (data ClientData) MarshalJSON() ([]byte, error) {
 		delete(fields, name)
 		written = true
 	}
-	order := clientDataClaimOrder
+	order := clientDataClaimNames
 	preservePresence := data.ClaimOrder != nil
 	if preservePresence {
 		order = data.ClaimOrder
@@ -390,7 +390,7 @@ func (data ClientData) MarshalJSON() ([]byte, error) {
 		writeField(name)
 	}
 	if preservePresence {
-		for _, name := range optionalClientDataClaims {
+		for _, name := range optionalClaimNames {
 			writeField(name)
 		}
 	}
@@ -427,8 +427,8 @@ func (data *ClientData) UnmarshalJSON(encoded []byte) error {
 	if err := json.Unmarshal(encoded, &fields); err != nil {
 		return err
 	}
-	known := make(map[string]struct{}, len(clientDataClaimOrder))
-	for _, name := range clientDataClaimOrder {
+	known := make(map[string]struct{}, len(clientDataClaimNames))
+	for _, name := range clientDataClaimNames {
 		known[name] = struct{}{}
 	}
 	extra := map[string]json.RawMessage{}

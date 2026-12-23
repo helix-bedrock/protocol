@@ -12,6 +12,9 @@ import (
 	"github.com/helix-bedrock/protocol/packet"
 )
 
+// algRS256 is the only signing algorithm the authentication service uses.
+const algRS256 = "RS256"
+
 // Errors returned by [Service.Verify]. [Reason] gives the disconnect reason
 // BDS sends for each.
 var (
@@ -106,7 +109,7 @@ func (s *Service) Verify(token string) ([]byte, error) {
 		return nil, ErrNotAuthenticated
 	}
 	key, known := st.keys[h.Kid]
-	if !known || h.Alg != "RS256" || !verifyRS256(key, signed, sig) {
+	if !known || h.Alg != algRS256 || !verifyRS256(key, signed, sig) {
 		s.refreshKeys()
 		return nil, ErrNotAuthenticated
 	}
@@ -188,7 +191,7 @@ func (s *Service) VerifySignature(token string) error {
 		return ErrExpired
 	}
 	key, known := st.keys[h.Kid]
-	if !known || h.Alg != "RS256" || !verifyRS256(key, signed, sig) {
+	if !known || h.Alg != algRS256 || !verifyRS256(key, signed, sig) {
 		s.refreshKeys()
 		return ErrNotAuthenticated
 	}
