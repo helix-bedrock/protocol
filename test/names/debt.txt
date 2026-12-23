@@ -1,0 +1,7 @@
+# String literals that have no name yet, by package: "folder count". Counts may only go down.
+. 4
+auth 9
+internal/protodef 345
+login 5
+nbt 16
+packet 9

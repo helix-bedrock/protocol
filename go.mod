@@ -11,3 +11,5 @@ require (
 	golang.org/x/exp v0.0.0-20261011100332-faecfb24eb49
 	golang.org/x/text v0.43.0
 )
+
+require github.com/helix-bedrock/helix-data/namecheck v0.0.0-20261223062906-0de3543666a7
