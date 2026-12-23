@@ -60,17 +60,17 @@ func (g *gen) ioCall(name string, c *ast.CallExpr, e *env, sc *scope) {
 // ioMethodType returns the type that the IO method name reads, for methods in the IO
 // interface. It reports false for Reader methods outside it.
 func (g *gen) ioMethodType(name string, args []ast.Expr, sc *scope, pos token.Pos) (any, bool) {
-	if name == "Bitset" {
+	if name == ioBitset {
 		g.checkBitset(args, sc, pos)
 	}
 	if t, ok := ioPrimitive(name); ok {
 		return t, true
 	}
 	switch name {
-	case "NBT", "NBTList":
+	case ioNBT, ioNBTList:
 		if len(args) < 2 {
 			g.diag(sc, pos, "NBT call without an encoding")
-			return "nbt", true
+			return typeNBT, true
 		}
 		var enc string
 		switch a := unparen(args[1]).(type) {
@@ -80,16 +80,16 @@ func (g *gen) ioMethodType(name string, args []ast.Expr, sc *scope, pos token.Po
 			enc = a.Name
 		}
 		switch enc {
-		case "NetworkLittleEndian":
-			return "nbt", true
-		case "LittleEndian":
-			return "lnbt", true
+		case goNetworkLittleEndian:
+			return typeNBT, true
+		case goLittleEndian:
+			return typeLNBT, true
 		}
 		g.diag(sc, pos, "NBT encoding %q", enc)
-		return "nbt", true
+		return typeNBT, true
 	}
 	if o, ok := g.overrides[name]; ok {
-		return g.fixedType("override:"+name, name, func() any { return o(g) }), true
+		return g.fixedType(overrideKey+name, name, func() any { return o(g) }), true
 	}
 	fn := g.readerMethod(name)
 	if fn == nil || !g.inIOInterface(name) {
@@ -150,7 +150,7 @@ func (g *gen) methodCall(fn *types.Func, recv ast.Expr, c *ast.CallExpr, e *env,
 		g.dynamicCall(place, c, sc)
 		return
 	}
-	if fn.Name() == "Marshal" {
+	if fn.Name() == goMarshal {
 		g.add(sc, e, place, g.methodType(fn))
 		return
 	}

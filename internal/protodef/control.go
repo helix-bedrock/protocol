@@ -68,7 +68,7 @@ func (g *gen) test(x ast.Expr, e *env, sc *scope) (test, bool) {
 			if b, ok := t.Underlying().(*types.Basic); ok && b.Info()&types.IsBoolean != 0 {
 				if p, ok := g.place(x, e); ok {
 					if ref, ok := g.ref(p, sc); ok {
-						return test{ref: ref, keys: []string{"true"}, place: p}, true
+						return test{ref: ref, keys: []string{keyTrue}, place: p}, true
 					}
 				}
 			}
@@ -526,7 +526,7 @@ func loopLimit(cond ast.Expr) ast.Expr {
 func mentionsErr(x ast.Expr) bool {
 	found := false
 	ast.Inspect(x, func(n ast.Node) bool {
-		if id, ok := n.(*ast.Ident); ok && (id.Name == "err" || id.Name == "Err") {
+		if id, ok := n.(*ast.Ident); ok && (id.Name == goErrVar || id.Name == ioErr) {
 			found = true
 		}
 		return !found
@@ -574,7 +574,7 @@ func (g *gen) loop(count any, body []ast.Stmt, e *env, sc *scope) {
 		g.stmts(body, newEnv(e), nsc)
 	})
 	// Name the array after the slice the body reads into, if there is one.
-	name := "entries"
+	name := fieldEntries
 	probe := child(sc, true)
 	g.stmts(body, newEnv(e), probe)
 	var slices []string

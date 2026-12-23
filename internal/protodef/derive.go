@@ -169,7 +169,7 @@ func (g *gen) recordValues(src string, keys []string, sc *scope) {
 		return
 	}
 	for _, k := range keys {
-		if k == "true" || k == "false" {
+		if k == keyTrue || k == keyFalse {
 			return
 		}
 	}

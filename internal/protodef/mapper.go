@@ -104,7 +104,7 @@ func (g *gen) constGroups() map[*types.Const][]*types.Const {
 // isInteger reports whether a ProtoDef type is an integer a mapper can be put over.
 func isInteger(t string) bool {
 	switch t {
-	case "u8", "i8", "lu16", "li16", "lu32", "li32", "i32", "varint", "zigzag32", "varint64", "zigzag64", "lu64", "li64":
+	case typeU8, typeI8, typeLU16, typeLI16, typeLU32, typeLI32, typeI32, typeVarint, typeZigzag32, typeVarint64, typeZigzag64, typeLU64, typeLI64:
 		return true
 	}
 	return false

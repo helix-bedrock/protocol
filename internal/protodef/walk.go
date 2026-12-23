@@ -282,7 +282,7 @@ func (g *gen) funcValueType(f ast.Expr, place string, e *env, sc *scope) any {
 				return t
 			}
 			g.diag(sc, x.Pos(), "IO method value %s", x.Sel.Name)
-			return "void"
+			return typeVoid
 		}
 		if sel, ok := g.p.info.Selections[x]; ok && sel.Kind() == types.MethodVal {
 			fn, ok := sel.Obj().(*types.Func)
@@ -311,7 +311,7 @@ func (g *gen) funcValueType(f ast.Expr, place string, e *env, sc *scope) any {
 		})
 	}
 	g.diag(sc, f.Pos(), "unsupported element function %T", f)
-	return "void"
+	return typeVoid
 }
 
 // inlineLitPlace runs a function literal whose first parameter that is not the IO

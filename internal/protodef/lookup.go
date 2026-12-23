@@ -156,7 +156,7 @@ func onlyReturnsFalse(body []ast.Stmt) bool {
 		return false
 	}
 	id, ok := ret.Results[len(ret.Results)-1].(*ast.Ident)
-	return ok && id.Name == "false"
+	return ok && id.Name == keyFalse
 }
 
 func constKey(v constant.Value) string {

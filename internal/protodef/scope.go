@@ -80,7 +80,7 @@ func (g *gen) add(sc *scope, e *env, place string, typ any) {
 // than the one read (IntegerFunc), which the test compares by bits only.
 func (g *gen) addField(sc *scope, e *env, place string, typ any, converted bool) {
 	name := placeName(place)
-	if e != nil && e.ioName != "" && strings.HasPrefix(place, "L:") {
+	if e != nil && e.ioName != "" && strings.HasPrefix(place, localPlace) {
 		name = e.ioName
 		e.ioName = ""
 	}
@@ -122,7 +122,7 @@ func isSelectorPath(path string) bool {
 
 func (sc *scope) uniq(name string) string {
 	if name == "" {
-		name = "value"
+		name = fieldValue
 	}
 	n := sc.used[name]
 	sc.used[name] = n + 1
@@ -214,7 +214,7 @@ func (g *gen) countRef(x ast.Expr, e *env, sc *scope) (any, bool) {
 	if s, _, _ := sc.owner(p); s != nil {
 		for _, f := range s.fields {
 			if f.Name == r && !f.Anon {
-				f.Name = s.uniq("length")
+				f.Name = s.uniq(fieldLength)
 				for q, n := range s.places {
 					if n == r {
 						s.places[q] = f.Name

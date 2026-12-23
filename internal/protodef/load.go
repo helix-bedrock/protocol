@@ -14,6 +14,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
@@ -33,7 +34,7 @@ type program struct {
 
 // load parses and type-checks the root and packet packages of the module in dir.
 func load(dir string) (*program, error) {
-	modPath, err := modulePath(filepath.Join(dir, "go.mod"))
+	modPath, err := modulePath(filepath.Join(dir, goModFile))
 	if err != nil {
 		return nil, err
 	}
@@ -53,7 +54,7 @@ func load(dir string) (*program, error) {
 	if err != nil {
 		return nil, err
 	}
-	gc := importer.ForCompiler(p.fset, "gc", func(path string) (io.ReadCloser, error) {
+	gc := importer.ForCompiler(p.fset, runtime.Compiler, func(path string) (io.ReadCloser, error) {
 		file, ok := exports[path]
 		if !ok || file == "" {
 			return nil, fmt.Errorf("protodef: no export data for %s", path)
@@ -69,7 +70,7 @@ func load(dir string) (*program, error) {
 	if p.root, err = p.check(dir, modPath, imp); err != nil {
 		return nil, err
 	}
-	if p.packet, err = p.check(filepath.Join(dir, "packet"), modPath+"/packet", imp); err != nil {
+	if p.packet, err = p.check(filepath.Join(dir, packetFolder), modPath+"/"+packetFolder, imp); err != nil {
 		return nil, err
 	}
 	for _, f := range p.files {
@@ -112,7 +113,7 @@ func (p *program) check(dir, path string, imp types.Importer) (*types.Package, e
 // exportData returns the compiled export data of every dependency of the root and
 // packet packages, built by the go command (and so cached between runs).
 func exportData(dir string) (map[string]string, error) {
-	cmd := exec.Command("go", "list", "-export", "-deps", "-f", "{{.ImportPath}}={{.Export}}", ".", "./packet")
+	cmd := exec.Command(goCommand, goList, "-export", "-deps", "-f", "{{.ImportPath}}={{.Export}}", ".", "./"+packetFolder)
 	cmd.Dir = dir
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr

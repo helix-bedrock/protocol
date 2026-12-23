@@ -15,36 +15,36 @@ func (g *gen) helper(name string, c *ast.CallExpr, e *env, sc *scope) bool {
 		return nil
 	}
 	switch name {
-	case "Slice", "SliceMax":
-		g.sliceHelper(c, arg(1), "varint", e, sc)
-	case "SliceUint8Length":
-		g.sliceHelper(c, arg(1), "u8", e, sc)
-	case "SliceUint32Length":
-		g.sliceHelper(c, arg(1), "lu32", e, sc)
-	case "SliceOfLen", "sliceOfLenMax":
+	case helperSlice, helperSliceMax:
+		g.sliceHelper(c, arg(1), typeVarint, e, sc)
+	case helperSliceUint8Length:
+		g.sliceHelper(c, arg(1), typeU8, e, sc)
+	case helperSliceUint32Length:
+		g.sliceHelper(c, arg(1), typeLU32, e, sc)
+	case helperSliceOfLen, helperSliceOfLenMax:
 		g.countedHelper(c, arg(1), arg(2), nil, e, sc)
-	case "FuncSlice", "FuncIOSlice":
-		g.funcSliceHelper(c, arg(1), arg(2), "varint", e, sc)
-	case "FuncSliceUint32Length":
-		g.funcSliceHelper(c, arg(1), arg(2), "lu32", e, sc)
-	case "FuncSliceOfLen", "FuncIOSliceOfLen":
+	case helperFuncSlice, helperFuncIOSlice:
+		g.funcSliceHelper(c, arg(1), arg(2), typeVarint, e, sc)
+	case helperFuncSliceUint32Length:
+		g.funcSliceHelper(c, arg(1), arg(2), typeLU32, e, sc)
+	case helperFuncSliceOfLen, helperFuncIOSliceOfLen:
 		g.countedHelper(c, arg(1), arg(2), arg(3), e, sc)
-	case "Single":
+	case helperSingle:
 		place, ok := g.target(arg(1), e)
 		if !ok {
 			g.diag(sc, c.Pos(), "cannot tell what Single reads into")
 			return true
 		}
 		g.add(sc, e, place, g.marshalerType(g.p.info.TypeOf(arg(1)), sc, c.Pos()))
-	case "OptionalFunc":
+	case helperOptionalFunc:
 		place, ok := g.target(arg(1), e)
 		if !ok {
 			g.diag(sc, c.Pos(), "cannot tell what OptionalFunc reads into")
 			return true
 		}
-		g.add(sc, e, place, option(g.funcValueType(arg(2), place+".val", e, sc)))
+		g.add(sc, e, place, option(g.funcValueType(arg(2), place+optionValueSuffix, e, sc)))
 		g.optionValue(place, sc)
-	case "OptionalMarshaler":
+	case helperOptionalMarshaler:
 		place, ok := g.target(arg(1), e)
 		if !ok {
 			g.diag(sc, c.Pos(), "cannot tell what OptionalMarshaler reads into")
@@ -52,7 +52,7 @@ func (g *gen) helper(name string, c *ast.CallExpr, e *env, sc *scope) bool {
 		}
 		g.add(sc, e, place, option(g.marshalerType(optionalElem(g.p.info.TypeOf(arg(1))), sc, c.Pos())))
 		g.optionValue(place, sc)
-	case "IntegerFunc":
+	case helperIntegerFunc:
 		place, ok := g.target(arg(0), e)
 		if !ok {
 			g.diag(sc, c.Pos(), "cannot tell what IntegerFunc reads into")
@@ -132,6 +132,6 @@ func optionalElem(t types.Type) types.Type {
 // value through Optional.Value, as in if v, ok := x.Value(); ok { ... }.
 func (g *gen) optionValue(place string, sc *scope) {
 	if name := sc.places[place]; name != "" {
-		sc.places[place+".val"] = name
+		sc.places[place+optionValueSuffix] = name
 	}
 }

@@ -41,7 +41,7 @@ func (g *gen) place(x ast.Expr, e *env) (string, bool) {
 			if v.Parent() == v.Pkg().Scope() {
 				return globalPlace + v.Name(), true
 			}
-			return fmt.Sprintf("L:%s@%d", v.Name(), v.Pos()), true
+			return fmt.Sprintf(localPlace+"%s@%d", v.Name(), v.Pos()), true
 		}
 		return "", false
 	case *ast.SelectorExpr:
@@ -91,7 +91,7 @@ func (g *gen) target(x ast.Expr, e *env) (string, bool) {
 	if id, ok := inner.(*ast.Ident); ok {
 		if o := g.obj(id); o != nil {
 			if b := e.lookup(o); b != nil && b.copy {
-				fresh := fmt.Sprintf("L:%s@%d", o.Name(), o.Pos())
+				fresh := fmt.Sprintf(localPlace+"%s@%d", o.Name(), o.Pos())
 				e.vars[o] = &binding{place: fresh}
 				return fresh, true
 			}
@@ -105,7 +105,7 @@ func placeName(place string) string {
 	if place == "" {
 		return ""
 	}
-	if strings.HasPrefix(place, "L:") || strings.HasPrefix(place, globalPlace) {
+	if strings.HasPrefix(place, localPlace) || strings.HasPrefix(place, globalPlace) {
 		place = place[2:]
 		if i := strings.IndexByte(place, '@'); i >= 0 {
 			rest := place[i:]
@@ -136,7 +136,7 @@ func placeName(place string) string {
 	// An element of the value itself, such as x[0] of a [3]int8: ProtoDef compilers use
 	// field names as identifiers, which cannot start with a digit.
 	if name != "" && name[0] >= '0' && name[0] <= '9' {
-		name = "value_" + name
+		name = fieldValue + "_" + name
 	}
 	return name
 }
@@ -211,7 +211,7 @@ func (g *gen) bind(lhs, rhs ast.Expr, e *env, define bool) {
 	if !define {
 		// An assignment of a computed value: the local no longer stands for another value.
 		if b := e.lookup(o); b != nil && b.place != "" {
-			e.vars[o] = &binding{place: fmt.Sprintf("L:%s@%d", o.Name(), o.Pos())}
+			e.vars[o] = &binding{place: fmt.Sprintf(localPlace+"%s@%d", o.Name(), o.Pos())}
 		}
 	}
 }
@@ -260,11 +260,11 @@ func (g *gen) optionalValue(lhs, rhs ast.Expr, e *env) bool {
 		return false
 	}
 	sel, ok := unparen(c.Fun).(*ast.SelectorExpr)
-	if !ok || sel.Sel.Name != "Value" {
+	if !ok || sel.Sel.Name != goOptionalValue {
 		return false
 	}
 	n, ok := pointee(g.p.info.TypeOf(sel.X)).(*types.Named)
-	if !ok || n.Obj().Pkg() != g.p.root || n.Obj().Name() != "Optional" {
+	if !ok || n.Obj().Pkg() != g.p.root || n.Obj().Name() != goOptional {
 		return false
 	}
 	p, ok := g.place(sel.X, e)
@@ -273,7 +273,7 @@ func (g *gen) optionalValue(lhs, rhs ast.Expr, e *env) bool {
 	}
 	if id, ok := unparen(lhs).(*ast.Ident); ok && id.Name != "_" {
 		if o := g.obj(id); o != nil {
-			e.vars[o] = &binding{place: p + ".val", copy: true}
+			e.vars[o] = &binding{place: p + optionValueSuffix, copy: true}
 		}
 	}
 	return true

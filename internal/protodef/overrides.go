@@ -1,6 +1,7 @@
 package protodef
 
 import (
+	"go/constant"
 	"go/types"
 	"strconv"
 )
@@ -13,75 +14,75 @@ func overrides() map[string]func(g *gen) any {
 		// The item encodings end in a length-prefixed user-data blob, which the Reader reads
 		// with a second Reader over the blob, and whose last field is only there for the
 		// shield item (a network ID only known at runtime, /ShieldItemID in bedrock-protocol).
-		"Item": func(g *gen) any {
+		ioItem: func(g *gen) any {
 			return container([]*Field{
-				{Name: "network_id", Type: "zigzag32"},
-				{Name: "count", Type: "lu16"},
-				{Name: "metadata", Type: "varint"},
-				{Name: "block_runtime_id", Type: "zigzag32"},
-				{Name: "extra", Type: g.itemExtra("network_id", "/ShieldItemID")},
+				{Name: fieldNetworkID, Type: typeZigzag32},
+				{Name: fieldCount, Type: typeLU16},
+				{Name: fieldMetadata, Type: typeVarint},
+				{Name: fieldBlockRuntimeID, Type: typeZigzag32},
+				{Name: fieldExtra, Type: g.itemExtra(fieldNetworkID, shieldItemIDPath)},
 			})
 		},
-		"ItemInstance": func(g *gen) any {
+		ioItemInstance: func(g *gen) any {
 			return container([]*Field{
-				{Name: "network_id", Type: "li16"},
-				{Name: "count", Type: "lu16"},
-				{Name: "metadata", Type: "varint"},
-				{Name: "has_stack_id", Type: "bool"},
-				{Name: "stack_id", Type: switchOf("has_stack_id", mapOf("true", "zigzag32"), "void")},
-				{Name: "block_runtime_id", Type: "varint"},
-				{Name: "extra", Type: g.itemExtra("network_id", "/ShieldItemID")},
+				{Name: fieldNetworkID, Type: typeLI16},
+				{Name: fieldCount, Type: typeLU16},
+				{Name: fieldMetadata, Type: typeVarint},
+				{Name: fieldHasStackID, Type: typeBool},
+				{Name: fieldStackID, Type: switchOf(fieldHasStackID, mapOf(keyTrue, typeZigzag32), typeVoid)},
+				{Name: fieldBlockRuntimeID, Type: typeVarint},
+				{Name: fieldExtra, Type: g.itemExtra(fieldNetworkID, shieldItemIDPath)},
 			})
 		},
 		// StackRequestItem names its item, so the shield is found by its identifier.
 		// Variant 0 is no item: it has no identifier, and its user data is empty. The rest of
 		// the item is in each case, so that the shield switch only names a field of its own
 		// container.
-		"StackRequestItem": func(g *gen) any {
+		ioStackRequestItem: func(g *gen) any {
 			return container([]*Field{
-				{Name: "variant", Type: "varint"},
-				{Name: "legacy_variant", Type: "u8"},
-				{Anon: true, Type: switchOf("variant", mapOf(
+				{Name: fieldVariant, Type: typeVarint},
+				{Name: fieldLegacyVariant, Type: typeU8},
+				{Anon: true, Type: switchOf(fieldVariant, mapOf(
 					"0", container([]*Field{
-						{Name: "count", Type: "li16"},
-						{Name: "block_runtime_id", Type: "varint"},
-						{Name: "extra", Type: encapsulated("varint", g.itemUserData("ItemExtraDataWithoutBlockingTick", false))},
+						{Name: fieldCount, Type: typeLI16},
+						{Name: fieldBlockRuntimeID, Type: typeVarint},
+						{Name: fieldExtra, Type: encapsulated(typeVarint, g.itemUserData(typeItemWithoutTick, false))},
 					}),
 					"1", container([]*Field{
-						{Name: "identifier", Type: "string"},
-						{Name: "metadata", Type: "zigzag32"},
-						{Name: "count", Type: "li16"},
-						{Name: "block_runtime_id", Type: "varint"},
-						{Name: "extra", Type: g.itemExtra("identifier", "minecraft:shield")},
+						{Name: fieldIdentifier, Type: typeString},
+						{Name: fieldMetadata, Type: typeZigzag32},
+						{Name: fieldCount, Type: typeLI16},
+						{Name: fieldBlockRuntimeID, Type: typeVarint},
+						{Name: fieldExtra, Type: g.itemExtra(fieldIdentifier, g.rootWord(goShieldName))},
 					}),
 				), nil)},
 			})
 		},
 		// The descriptor type is sent as a string, then turned into an ID that picks the type.
-		"ItemDescriptorCount": func(g *gen) any {
+		ioItemDescriptorCount: func(g *gen) any {
 			return container([]*Field{
-				{Name: "variant", Type: "varint"},
-				{Anon: true, Type: switchOf("variant", mapOf(
-					"0", container([]*Field{{Name: "aux", Type: "zigzag32"}}),
+				{Name: fieldVariant, Type: typeVarint},
+				{Anon: true, Type: switchOf(fieldVariant, mapOf(
+					"0", container([]*Field{{Name: fieldAux, Type: typeZigzag32}}),
 					"1", container([]*Field{
-						{Name: "descriptor_type", Type: "string"},
-						{Name: "descriptor", Type: switchOf("descriptor_type", mapOf(
-							"name", g.rootMarshaler("DefaultItemDescriptor"),
-							"molang", g.rootMarshaler("MoLangItemDescriptor"),
-							"item_tag", g.rootMarshaler("ItemTagItemDescriptor"),
+						{Name: fieldDescriptorType, Type: typeString},
+						{Name: fieldDescriptor, Type: switchOf(fieldDescriptorType, mapOf(
+							g.rootWord(goWordDefault), g.rootMarshaler(goDescriptorDefault),
+							g.rootWord(goWordMoLang), g.rootMarshaler(goDescriptorMoLang),
+							g.rootWord(goWordItemTag), g.rootMarshaler(goDescriptorItemTag),
 						), nil)},
-						{Name: "aux", Type: switchOf("descriptor_type", mapOf("item_tag", "zigzag32"), "void")},
+						{Name: fieldAux, Type: switchOf(fieldDescriptorType, mapOf(g.rootWord(goWordItemTag), typeZigzag32), typeVoid)},
 					}),
 				), nil)},
-				{Name: "count", Type: "zigzag32"},
+				{Name: fieldCount, Type: typeZigzag32},
 			})
 		},
 		// The variant skips the IDs of the PlaceInContainer and TakeOutContainer actions, which
 		// are never sent: variant 7 and up is action ID variant+2.
-		"StackRequestAction": func(g *gen) any {
+		ioStackRequestAction: func(g *gen) any {
 			fields := NewMap()
-			fn, _ := g.p.root.Scope().Lookup("lookupStackRequestAction").(*types.Func)
-			placeIn := g.rootConst("StackRequestActionPlaceInContainer")
+			fn, _ := g.p.root.Scope().Lookup(goLookupStackRequestAction).(*types.Func)
+			placeIn := g.rootConst(goPlaceInContainer)
 			if t := g.lookupTable(fn); t != nil && placeIn >= 0 {
 				for _, k := range t.keys {
 					id, err := strconv.Atoi(k)
@@ -100,9 +101,9 @@ func overrides() map[string]func(g *gen) any {
 				g.diags = append(g.diags, "protodef: lookupStackRequestAction or StackRequestActionPlaceInContainer not found")
 			}
 			return container([]*Field{
-				{Name: "variant", Type: "varint"},
-				{Name: "legacy_id", Type: "u8"},
-				{Name: "action", Type: switchOf("variant", fields, nil)},
+				{Name: fieldVariant, Type: typeVarint},
+				{Name: fieldLegacyID, Type: typeU8},
+				{Name: fieldAction, Type: switchOf(fieldVariant, fields, nil)},
 			})
 		},
 	}
@@ -111,26 +112,26 @@ func overrides() map[string]func(g *gen) any {
 // itemExtra is the user-data blob of an item, with the blocking tick when the field at
 // ref is the shield.
 func (g *gen) itemExtra(ref, shield string) any {
-	g.itemUserData("ItemExtraDataWithBlockingTick", true)
-	g.itemUserData("ItemExtraDataWithoutBlockingTick", false)
+	g.itemUserData(typeItemWithTick, true)
+	g.itemUserData(typeItemWithoutTick, false)
 	return switchOf(ref,
-		mapOf(shield, encapsulated("varint", "ItemExtraDataWithBlockingTick")),
-		encapsulated("varint", "ItemExtraDataWithoutBlockingTick"))
+		mapOf(shield, encapsulated(typeVarint, typeItemWithTick)),
+		encapsulated(typeVarint, typeItemWithoutTick))
 }
 
 func (g *gen) itemUserData(name string, shield bool) string {
-	return g.fixedType("override:"+name, name, func() any {
+	return g.fixedType(overrideKey+name, name, func() any {
 		fields := []*Field{
-			{Name: "nbt_marker", Type: "li16"},
-			{Name: "nbt", Type: switchOf("nbt_marker", mapOf(
-				"0", "void",
-				"-1", container([]*Field{{Name: "version", Type: "u8"}, {Name: "nbt", Type: "lnbt"}}),
-			), "lnbt")},
-			{Name: "can_place_on", Type: arrayOf("lu32", "ShortString")},
-			{Name: "can_destroy", Type: arrayOf("lu32", "ShortString")},
+			{Name: fieldNBTMarker, Type: typeLI16},
+			{Name: fieldNBT, Type: switchOf(fieldNBTMarker, mapOf(
+				"0", typeVoid,
+				"-1", container([]*Field{{Name: fieldVersion, Type: typeU8}, {Name: fieldNBT, Type: typeLNBT}}),
+			), typeLNBT)},
+			{Name: fieldCanPlaceOn, Type: arrayOf(typeLU32, typeShortString)},
+			{Name: fieldCanDestroy, Type: arrayOf(typeLU32, typeShortString)},
 		}
 		if shield {
-			fields = append(fields, &Field{Name: "blocking_tick", Type: "li64"})
+			fields = append(fields, &Field{Name: fieldBlockingTick, Type: typeLI64})
 		}
 		return container(fields)
 	})
@@ -140,11 +141,22 @@ func (g *gen) rootMarshaler(name string) any {
 	o := g.p.root.Scope().Lookup(name)
 	if o == nil {
 		g.diags = append(g.diags, "protodef: no type "+name)
-		return "void"
+		return typeVoid
 	}
 	return g.topMarshalerType(o.Type())
 }
 
+// rootWord returns the value of a string constant of the root package.
+func (g *gen) rootWord(name string) string {
+	c, ok := g.p.root.Scope().Lookup(name).(*types.Const)
+	if !ok || c.Val().Kind() != constant.String {
+		g.diags = append(g.diags, "protodef: no string constant "+name)
+		return ""
+	}
+	return constant.StringVal(c.Val())
+}
+
+// rootConst returns the value of an integer constant of the root package, or -1.
 func (g *gen) rootConst(name string) int {
 	c, ok := g.p.root.Scope().Lookup(name).(*types.Const)
 	if !ok {

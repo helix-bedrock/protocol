@@ -149,20 +149,20 @@ func (g *gen) marshalerType(t types.Type, sc *scope, pos token.Pos) any {
 		t = p.Elem()
 	}
 	ms := types.NewMethodSet(types.NewPointer(t))
-	sel := ms.Lookup(g.p.root, "Marshal")
+	sel := ms.Lookup(g.p.root, goMarshal)
 	if sel == nil {
 		if n, ok := t.(*types.Named); ok {
-			sel = ms.Lookup(n.Obj().Pkg(), "Marshal")
+			sel = ms.Lookup(n.Obj().Pkg(), goMarshal)
 		}
 	}
 	if sel == nil {
 		g.diag(sc, pos, "type %s has no Marshal method", t)
-		return "void"
+		return typeVoid
 	}
 	fn, ok := sel.Obj().(*types.Func)
 	if !ok {
 		g.diag(sc, pos, "Marshal of %s is not a method", t)
-		return "void"
+		return typeVoid
 	}
 	return g.methodType(fn)
 }
@@ -171,7 +171,7 @@ func (g *gen) marshalerType(t types.Type, sc *scope, pos token.Pos) any {
 func (g *gen) funcType(fn *types.Func) string {
 	name := fn.Name()
 	// marshalDataStorePropertyValue reads a DataStorePropertyValue.
-	if rest, ok := strings.CutPrefix(name, "marshal"); ok && rest != "" {
+	if rest, ok := strings.CutPrefix(name, goMarshalFuncPrefix); ok && rest != "" {
 		name = rest
 	}
 	return g.namedBody(fn, exported(name), argumentBinds())
@@ -192,7 +192,7 @@ func (g *gen) collect(sc *scope, run func(*scope)) any {
 	}
 	sc.diags = append(sc.diags, probe.diags...)
 	if len(probe.fields) == 0 {
-		return "void"
+		return typeVoid
 	}
 	return container(probe.fields)
 }

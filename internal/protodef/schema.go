@@ -102,45 +102,45 @@ func container(fields []*Field) any {
 	if fields == nil {
 		fields = []*Field{}
 	}
-	return []any{"container", fields}
+	return []any{formContainer, fields}
 }
 
 func arrayOf(countType string, typ any) any {
 	m := NewMap()
-	m.Set("countType", countType)
-	m.Set("type", typ)
-	return []any{"array", m}
+	m.Set(optCountType, countType)
+	m.Set(optType, typ)
+	return []any{formArray, m}
 }
 
 func arrayCount(count any, typ any) any {
 	m := NewMap()
-	m.Set("count", count)
-	m.Set("type", typ)
-	return []any{"array", m}
+	m.Set(optCount, count)
+	m.Set(optType, typ)
+	return []any{formArray, m}
 }
 
-func option(typ any) any { return []any{"option", typ} }
+func option(typ any) any { return []any{formOption, typ} }
 
 func switchOf(compareTo string, fields *Map, def any) any {
 	m := NewMap()
-	m.Set("compareTo", compareTo)
-	m.Set("fields", fields)
+	m.Set(optCompareTo, compareTo)
+	m.Set(optFields, fields)
 	if def != nil {
-		m.Set("default", def)
+		m.Set(optDefault, def)
 	}
-	return []any{"switch", m}
+	return []any{formSwitch, m}
 }
 
 func encapsulated(lengthType, typ string) any {
 	m := NewMap()
-	m.Set("lengthType", lengthType)
-	m.Set("type", typ)
-	return []any{"encapsulated", m}
+	m.Set(optLengthType, lengthType)
+	m.Set(optType, typ)
+	return []any{typeEncapsulated, m}
 }
 
 func mapper(typ any, mappings *Map) any {
 	m := NewMap()
-	m.Set("type", typ)
-	m.Set("mappings", mappings)
-	return []any{"mapper", m}
+	m.Set(optType, typ)
+	m.Set(optMappings, mappings)
+	return []any{formMapper, m}
 }

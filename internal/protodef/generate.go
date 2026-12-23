@@ -51,8 +51,8 @@ func Generate(dir string) (*Schema, error) {
 	if err != nil {
 		return nil, err
 	}
-	ioObj, ok1 := p.root.Scope().Lookup("IO").(*types.TypeName)
-	readerObj, ok2 := p.root.Scope().Lookup("Reader").(*types.TypeName)
+	ioObj, ok1 := p.root.Scope().Lookup(goIO).(*types.TypeName)
+	readerObj, ok2 := p.root.Scope().Lookup(goReader).(*types.TypeName)
 	if !ok1 || !ok2 {
 		return nil, fmt.Errorf("protodef: protocol.IO or protocol.Reader not found")
 	}
@@ -92,7 +92,7 @@ func Generate(dir string) (*Schema, error) {
 		if obj == nil {
 			return nil, fmt.Errorf("protodef: packet type %s not found", pk.GoName)
 		}
-		sel := types.NewMethodSet(types.NewPointer(obj.Type())).Lookup(p.packet, "Marshal")
+		sel := types.NewMethodSet(types.NewPointer(obj.Type())).Lookup(p.packet, goMarshal)
 		if sel == nil {
 			return nil, fmt.Errorf("protodef: packet %s has no Marshal method", pk.GoName)
 		}
@@ -100,7 +100,7 @@ func Generate(dir string) (*Schema, error) {
 		if !ok {
 			return nil, fmt.Errorf("protodef: Marshal of packet %s is not a method", pk.GoName)
 		}
-		name := g.namedBody(fn, "packet_"+pk.Name, receiverBinds())
+		name := g.namedBody(fn, typePacketPrefix+pk.Name, receiverBinds())
 		ids.Set(fmt.Sprint(pk.ID), pk.Name)
 		params.Set(pk.Name, name)
 		packetTypes.Set(name, nil)
@@ -111,7 +111,7 @@ func Generate(dir string) (*Schema, error) {
 
 	out := NewMap()
 	for _, n := range declaredNatives() {
-		out.Set(n, "native")
+		out.Set(n, formNative)
 	}
 	for _, n := range al.Keys() {
 		v, _ := al.Get(n)
@@ -128,9 +128,9 @@ func Generate(dir string) (*Schema, error) {
 		v, _ := g.named.Get(n)
 		out.Set(n, v)
 	}
-	out.Set("mcpe_packet", container([]*Field{
-		{Name: "name", Type: mapper("varint", ids)},
-		{Name: "params", Type: switchOf("name", params, nil)},
+	out.Set(typePacket, container([]*Field{
+		{Name: fieldName, Type: mapper(typeVarint, ids)},
+		{Name: fieldParams, Type: switchOf(fieldName, params, nil)},
 	}))
 	for _, n := range packetTypes.Keys() {
 		v, _ := g.named.Get(n)
@@ -160,7 +160,7 @@ func (g *gen) packets() ([]Packet, error) {
 	for _, f := range g.p.files {
 		for _, d := range f.Decls {
 			fd, ok := d.(*ast.FuncDecl)
-			if !ok || fd.Name.Name != "init" || fd.Recv != nil || fd.Body == nil {
+			if !ok || fd.Name.Name != goInit || fd.Recv != nil || fd.Body == nil {
 				continue
 			}
 			if g.p.info.Defs[fd.Name] == nil || g.p.info.Defs[fd.Name].Pkg() != g.p.packet {
